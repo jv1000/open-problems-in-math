@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the associated preprint and this repository."
+title: "Open Problems in Mathematics: verification code"
+authors:
+  - family-names: Voitle
+    given-names: Jennifer
+version: v1.0
+date-released: 2026-12-16
+repository-code: "https://github.com/jv1000/open-problems-in-math"
+license: MIT
+keywords:
+  - nonnegative integer rank
+  - matrix factorization
+  - verification

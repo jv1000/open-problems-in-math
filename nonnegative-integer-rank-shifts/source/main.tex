@@ -1,0 +1,1858 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,booktabs}
+\usepackage[letterpaper,textwidth=6.15in,textheight=9in,centering,headsep=17pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{143E62}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfusetitle,bookmarksnumbered=true]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\rk}{\operatorname{rank}_{\N}}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\bvec}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\density}{\operatorname{dens}}
+\newcommand{\smallprime}{\ell}
+\newcommand{\supp}{\operatorname{supp}}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\raggedbottom
+\title[Nonnegative integer rank under shifts]{Exceptional growth and sharp dimensions\\
+for nonnegative integer rank under shifts}
+\author{Jennifer Voitle}
+% Keep the affiliation below the byline without changing the running heads.
+\makeatletter
+\let\IEPMsetauthors\@setauthors
+\renewcommand{\@setauthors}{%
+  \vspace{-4pt}\IEPMsetauthors\vspace{-6pt}%
+}
+\makeatother
+\dedicatory{Independent researcher}
+\date{16 December 2026}
+\thanks{Preprint. This work has not been refereed. AI systems were used extensively for mathematical discovery, proofs, writing and checking. See the disclosure at the end.}
+\subjclass[2020]{Primary 15A23. Secondary 15B36, 11N25}
+\keywords{Nonnegative integer rank, factor rank, matrix factorization, lattices, density}
+\hypersetup{pdftitle={Exceptional growth and sharp dimensions for nonnegative integer rank under shifts},pdfauthor={Jennifer Voitle},
+pdfkeywords={Nonnegative integer rank, factor rank, matrix factorization, lattice bases, natural density}}
+\begin{document}
+\begin{abstract}
+Fix a nonnegative integer matrix and repeatedly add one to every entry.
+Its nonnegative integer rank can detect primality even for a symmetric
+matrix of order three. We prove that in every dimension the resulting
+rank sequence agrees with a periodic sequence outside a set of natural
+density zero. If the rank sequence is not eventually periodic, the number
+of disagreements up to $x$ is asymptotic either to $Cx/\log x$ or to
+$C(\log x)^j$, with $C>0$ and $j$ a positive integer. Every exponent
+occurs. If $m_j$ is the product of the first $j$ primes, the least
+matrix order realizing exponent $j$ is $2+m_j/2$. For symmetric inputs
+the minimum is $2+m_j$, attainable even with integral Gram matrices.
+Sampling along arithmetic progressions preserves these minima with one
+exception. The symmetric minimum for $j=1$ falls from four to three.
+We also prove a sharp dimension bound from the spacing of the indices
+at which the smaller rank occurs.
+\end{abstract}
+\maketitle
+\vspace{-14pt}
+
+\section{Introduction}
+Let $\N=\{0,1,2,\ldots\}$. For $X\in\N^{u\times v}$ its \emph{nonnegative integer rank} $\rk X$ is the least $r$ such that $X=AB$ with $A\in\N^{u\times r}$ and $B\in\N^{r\times v}$. We call the inner dimension of a factorization its \emph{width}. Symmetry of $X$ imposes no symmetry requirement on the factors. Write $\rank X$ for the ordinary rank, and $J=\1\1\tr$ for the all-ones matrix of the required size. Fix $M\in\N^{u\times v}$. We study
+\begin{equation}\label{eq:sequence}
+     R(c)=\rk\bigl(M+(ac+b)J\bigr),\qquad a\in\Z_{>0},\quad b\in\Z,
+\end{equation}
+for nonnegative integers $c$ large enough that the shift is nonnegative.
+
+The addition of a single constant to every entry can make the integer rank record primality. For example, for all $c\ge0$,
+\begin{equation}\label{eq:prime}
+ \rk\left(\bvec{3&2&1\\2&3&4\\1&4&7}+cJ\right)
+ =\begin{cases}3&\text{if }2c+5\text{ is prime},\\2&\text{otherwise}.\end{cases}
+\end{equation}
+In this example the middle column is the average of the outer two,
+which are linearly independent. Thus both ordinary rank and nonnegative
+real rank remain two. Over the nonnegative integers, Proposition~\ref{prop:prime}
+identifies the width-two products, up to a simultaneous permutation of
+the inner coordinates, with the ordered splittings $2c+5=pq$ with
+$p,q>1$. How far can order three go? Can every pattern of rank changes in higher dimensions already occur in order three, perhaps after sampling the smaller matrix along an arithmetic progression?
+
+The numerical rank values alone would give a trivial obstruction. We therefore compare only the positions of the smaller value. We prove below that every sequence~\eqref{eq:sequence} eventually takes at most two consecutive values. When both recur, write $r$ for the smaller one, and call $c$ \emph{marked} if $R(c)=r$. Throughout, we may discard finitely many indices. A sequence is \emph{eventually periodic} if some positive shift preserves its values at all sufficiently large indices.
+
+\begin{theorem}[Sharp spacing bound]\label{thm:main}
+Suppose \eqref{eq:sequence} is not eventually periodic. Let $m\ge2$ have least prime factor $\ell$. If all sufficiently large marked indices belong to a single residue class modulo $m$, then
+\[
+            r>m/\ell,\qquad \min(u,v)\ge 2+m/\ell.
+\]
+For each $m$ there is a strictly positive symmetric matrix of order $2+m/\ell$ attaining the bound with $a=1$, $b=0$ and all marked indices divisible by $m$.
+\end{theorem}
+
+\begin{corollary}[Strict hierarchy]\label{cor:hierarchy}
+For every $d\ge3$ there is a positive symmetric matrix of order $d$ whose marked indices under consecutive shifts cannot agree, up to finitely many exceptions, with those of any matrix having fewer than $d$ rows or fewer than $d$ columns under any sampling~\eqref{eq:sequence}.
+\end{corollary}
+\begin{proof}
+Take $m=2(d-2)$. The construction of Theorem~\ref{thm:main} gives a nonperiodic pattern, so any matrix reproducing its tail is subject to the lower bound with this same $m$.
+\end{proof}
+
+The distinction already occurs for a positive matrix of order four. For
+\begin{equation}\label{eq:four}
+ M_4=\bvec{72&72&72&72\\72&76&72&60\\72&72&76&60\\72&60&60&144}
+\end{equation}
+the smaller rank is three and occurs exactly at $4\mid c$ with $18+c/4$ composite. Thus the positions of the smaller rank cannot be reproduced in order three. Section~\ref{sec:examples} gives the complete calculation.
+
+There is also a restriction on the frequency of rank changes. We use natural density on $\N$, so a set $S$ has density $\delta$ if $|S\cap[0,x)|/x\to\delta$.
+\begin{theorem}[Density]\label{thm:density}
+Every sequence~\eqref{eq:sequence} agrees with a periodic sequence outside a set of natural density zero. In the nonperiodic case there is a periodic set $P$ containing all sufficiently large marked indices such that the unmarked indices in $P$ have density zero. The set $P$ is a finite union of residue classes, each with a modulus whose every proper positive divisor is less than $r$.
+\end{theorem}
+The nonperiodic sequence in~\eqref{eq:prime} has a constant approximation. The matrix in~\eqref{eq:four} instead has marked indices of density $1/4$. In Section~\ref{sec:inverse} we show that at lower rank two the periodic set is either full or a union of one class per prime in a finite set. All such choices occur in order three. Section~\ref{sec:smith} gives a higher-rank criterion under extra lattice hypotheses.
+
+\subsection*{Exceptional growth and dimension}
+Let $E(x)$ count indices $0\le c\le x$ in $P$ at which the larger
+rank occurs, ignoring a fixed initial segment. The set $P$ is unique
+because distinct periodic sets differ on a set of positive density.
+In~\eqref{eq:prime} the exceptions arise from primes, whereas
+Proposition~\ref{prop:powers} gives an example with exceptions exactly
+at $c=2^n-4$, $n\ge2$. Theorem~\ref{thm:count} shows that the only
+possible asymptotic forms in the nonperiodic case are
+\[
+ E(x)\sim Cx/\log x \qquad\text{or}\qquad
+ E(x)\sim C(\log x)^j,\quad j\in\Z_{\ge1}.
+\]
+Here $C$ is positive and is rational in the first alternative.
+For the second, the product $m_j$ of the first $j$ primes controls
+the least order. Theorems~\ref{thm:logdimension} and~\ref{thm:sym}
+give the following values for strictly positive inputs.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Exponent $j$ & 1 & 2 & 3 & 4 & 5\\
+\midrule
+$m_j$ & 2 & 6 & 30 & 210 & 2310\\
+Unrestricted, either sampling & 3 & 5 & 17 & 107 & 1157\\
+Symmetric, consecutive & 4 & 8 & 32 & 212 & 2312\\
+Symmetric, affine allowed & 3 & 8 & 32 & 212 & 2312\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Relation to earlier work}
+Factor rank over semirings and its dependence on the coefficient system are studied in \cite{GP,BKS}. Gouveia and Wiebe relate nonnegative integer factorizations to affine semigroups \cite{GWslack}. Their rank-two paper \cite[Example 2.4]{GWtwo} includes the all-ones shifts of
+$\left(\begin{smallmatrix}2&1&0\\1&1&1\\0&1&2\end{smallmatrix}\right)$, all of nonnegative integer rank three. The initial matrix also appears in \cite[Example 5.2 of the preprint]{GWslack}. Their Theorem~2.10 in \cite{GWtwo} reduces the rank-two decision for an individual matrix of ordinary rank two to an instance of order three. In our question, a single fixed matrix must realize the entire tail of a sequence. The instance in the individual reduction is free to depend on its input. The two conclusions are compatible.
+
+\subsection*{Proof strategy}
+After reducing to the case where both constant directions lie in the appropriate cones, a marked index gives two primitive integral vectors $s,t$ with a positive pairing $h=t\tr s$. Their associated shifts have the form $qu+pv+huv$. We minimize $h$ while permitting signed intermediate factors. A lattice enlargement then restricts the common divisors of $p,q,h$. This gives the spacing bound. A separate argument using the prime divisors of an affine function gives the density result. No computational enumeration is needed in these proofs.
+
+The counting argument redistributes large prime factors by a change
+of lattice and records the remaining prime exponents in finitely many
+states. For symmetric inputs one can exchange the two sides of a
+factorization independently at selected primes. This local operation
+leads to the stronger dimension bound in Section~\ref{sec:switch}.
+The constructions of Section~\ref{sec:face} attain it.
+
+\section{Reduction to two constant directions}\label{sec:geometry}
+Write $X(x)=M+xJ$ and let $D$ be its fixed mixed difference matrix,
+\[
+ D_{ij}=M_{i+1,j+1}-M_{i+1,1}-M_{1,j+1}+M_{11}.
+\]
+Put $k=\rank D$. If a dimension is one, take $k=0$.
+
+\begin{lemma}\label{lem:width}
+For all sufficiently large integers $x$,
+\[
+             k+1\le\rank X(x)\le\rk X(x)\le k+2 .
+\]
+The ordinary rank is constant on this tail.
+\end{lemma}
+\begin{proof}
+Subtract the first row from every other row and then the first column from every other column. The resulting matrix has the form
+\begin{equation}\label{eq:border}
+              \bvec{x+\beta&v_0\\ u_0&D}.
+\end{equation}
+Bordering a nonsingular $k$-minor of $D$ gives a determinant affine in $x$ with nonzero leading coefficient. Use the empty minor for $k=0$. All minors in~\eqref{eq:border} are affine, proving the assertion about ordinary rank.
+
+Pad $D$ with a zero first row and zero first column. The padded matrix has an integral factorization $PQ$ of width $k$, allowing signs, by taking a basis of the lattice generated by its columns. Add a suitable integer to each column of $P$ and to each row of $Q$ to make both factors nonnegative. The resulting product $P'Q'$ still has mixed difference matrix $D$, since each added term depends on at most one of the two indices. Consequently $X(x)-P'Q'$ has entries $x+f_i+g_j$ for fixed integers $f_i,g_j$. For $d=\min_i f_i$ write this as $(f_i-d)+(x+d+g_j)$. Both summands are nonnegative for large $x$, and each has integer rank at most one.
+\end{proof}
+
+If $R$ is not eventually periodic, its ordinary rank is therefore eventually $r=k+1$, and both integer ranks $r,r+1$ recur. Moreover $r\ge2$, since the nonzero columns of a nonnegative integral matrix of ordinary rank one are integral multiples of the same primitive nonnegative vector. Here and below a lattice element is primitive when it is not a positive integer multiple, by a factor greater than one, of another lattice element.
+
+\begin{lemma}\label{lem:convex}
+If $R$ is not eventually periodic, then for all sufficiently large $x$ some convex combination of the rows of $X(x)$ is a positive constant row. The analogous assertion holds for columns.
+\end{lemma}
+\begin{proof}
+The row differences span a fixed space whose image modulo the constant row $e=\1\tr$ has dimension $k$. The difference space thus has dimension $k$ or $r$. If it has dimension $r$, it equals the entire row space for large $x$, and contains $e$ by subtracting the same row at two shifts. The same conclusions hold for the column differences if their dimension is $r$.
+
+We first give two observations for any side having a fixed row space $W$ containing $e$, working with the transpose if necessary. Project the rows to $W/\R e$. Their images are fixed. If zero is outside their convex hull, the integer rank is eventually $r$. To see this, set $L=W\cap\Z^v$, using the ambient row length in place of $v$ after transposition. The lattice $L/\Z e$ is free since $e$ is primitive. Choose a primitive integral functional strictly positive on all projected rows by strict separation and rational approximation. Extend it to a basis of the dual lattice. Add multiples of this first functional to the remaining basis elements until all are strictly positive on the projected rows. Lift the dual vector basis to $L$, adding multiples of $e$ so that all lifts are nonnegative. These lifts together with $e$ form a lattice basis. Each row has positive integral coefficients off $e$, independent of $x$. Its coefficient on $e$ increases by one per shift. This gives width $r$ for all large $x$.
+
+If zero is in the projected hull, the corresponding convex combination of the rows is a positive multiple of $e$ for large $x$. If the row differences span $W$, their lattice contains $\eta e$ for some integer $\eta>0$. At a marked index write $X(x)=AB$ at width $r$. The coordinates of $\eta e$ in the independent rows of $B$ are integral by the difference lattice and nonnegative by the convex combination. Adding their multiples to the rows of $A$ gives width $r$ at $x+a\eta$, hence at the sampled index $c+\eta$. In each residue class modulo $\eta$ the marks then form a tail or are absent, proving eventual periodicity. Thus neither difference space can have dimension $r$.
+
+Both difference spaces now have dimension $k$. In~\eqref{eq:border} this gives $u_0=Dz$ and $v_0=y\tr D$ for rational $y,z$. Subtracting $(x+\beta-v_0z)J$ from $X(x)$ produces a fixed matrix of rank $k$, by elimination in~\eqref{eq:border}. Its row and column spaces are the corresponding difference spaces. Adding back the constant term gives fixed row and column spaces on the tail, each containing the constant direction since the rank is $k+1$. Apply the first observation to both sides.
+\end{proof}
+
+\section{Descent and the spacing obstruction}\label{sec:spacing}
+Fix a sufficiently large marked index $c_0$, put $x_0=ac_0+b$ and $X=X(x_0)$. Assume throughout this section that $R$ is not eventually periodic. A \emph{certificate} consists of integral factors $A,B$ of width $r$ with $AB=X$, primitive columns $s,t\in\N^r$, and positive integers $p,q,h$ satisfying
+\begin{equation}\label{eq:certificate}
+ As=p\1,\qquad t\tr B=q\1\tr,\qquad t\tr s=h .
+\end{equation}
+The factors may be signed, subject to the condition that
+\[
+ A+u\1 t\tr\ge0,\qquad B+vs\1\tr\ge0
+\]
+entrywise for all sufficiently large integers $u,v$. Thus a certificate gives width $r$ after any sufficiently large such pair of changes, with product
+\begin{equation}\label{eq:bilinear}
+               X+(qu+pv+huv)J.
+\end{equation}
+
+\begin{lemma}\label{lem:minor}
+A certificate exists. Moreover $h$ divides the absolute value $\Delta$ of any fixed nonzero $k$-minor of $D$.
+\end{lemma}
+\begin{proof}
+Start with nonnegative factors at width $r$. By Lemma~\ref{lem:convex}, $\1$ is a nonnegative combination of the columns of $A$ and $\1\tr$ of the rows of $B$. The coordinates in these independent sets are rational. Scaling to primitive integral columns gives the first two equations in~\eqref{eq:certificate}. The resulting $t\tr$ is a positive scalar times a convex combination of rows of $A$ by uniqueness of coordinates in $B$. Each of these rows pairs to $p$ with $s$, so $h>0$.
+
+For any certificate, take the differences from the first row of $A$ and first column of $B$ at the indices of the chosen minor, obtaining matrices $C$ of size $k\times r$ and $E$ of size $r\times k$. Then $|\det CE|=\Delta$, $Cs=0$ and $t\tr E=0$. As $r=k+1$, the signed maximal minors of $C$ form an integral vector spanning its kernel. It is an integer multiple of $s$ by primitivity. Likewise the signed minors of $E\tr$ form an integer multiple of $t$. Cauchy--Binet expresses $\det CE$ as their scalar product, so $h\mid\Delta$.
+\end{proof}
+
+\begin{lemma}[Positive coordinates]\label{lem:positive}
+Let $L$ be a free abelian group of rank $r\ge1$. Suppose a primitive functional $s\in L^*$ and a primitive vector $w\in L$ satisfy $s(w)=n\ge r$. There is a basis of $L$ on which $s$ has strictly positive values and in which all coordinates of $w$ are strictly positive.
+\end{lemma}
+\begin{proof}
+Choose coordinates in which $s$ is the first coordinate and $w=(n,z)$. Rank one is immediate. In rank two change the last coordinate by a multiple of the first to put it in $[1,n-1]$, using primitivity. For $r\ge3$, unimodular operations put the tail in the form $(g,0,\ldots,0)$, with $\gcd(g,n)=1$. Add an integral combination of the first two coordinates to the third to make it one. Use this one to make each other tail coordinate one. All operations preserve the first coordinate. In either case the tail is positive and its sum is less than $n$. Now add the first basis vector to every other basis vector. The first coordinate of $w$ drops by the sum of the tail and remains positive, while every basis vector has value one under $s$.
+\end{proof}
+
+\begin{lemma}[Descent]\label{lem:descent}
+Choose a certificate minimizing $h$ at this fixed mark $c_0$ among all certificates, including signed ones, and put $g=\gcd(p,q,h)$. For each prime $l\mid g$ one has $h/l<r$. In particular every proper positive divisor of $g$ is less than $r$.
+\end{lemma}
+\begin{proof}
+Suppose instead that $l\mid g$ and $h/l\ge r$. In the space of rational rows of length $r$ take
+\[
+                  \Lambda=\Z^r+\Z(t\tr/l).
+\]
+The functional $z\mapsto zs$ takes integral values since $l\mid h$ and has content one already on $\Z^r$. The row $t\tr/l$ is primitive in $\Lambda$, as is seen by extending $t\tr$ to a basis of $\Z^r$ and dividing just this row by $l$. The pairing is $h/l$. By Lemma~\ref{lem:positive} there is a basis matrix $U$ of rows of $\Lambda$ such that
+\[
+                  s'=Us>0,\qquad (t')\tr=(t\tr/l)U^{-1}>0.
+\]
+Both new directions are primitive. The factors $A'=AU^{-1}$ and $B'=UB$ are integral. Indeed the rows of $A$ lie in $\Lambda$, and every row of $\Lambda$ multiplies $B$ to an integral row since $l\mid q$. We have $A'B'=X$, with constants $p,q/l,h/l$ in~\eqref{eq:certificate}. Positivity of the new directions ensures that all signs can be restored by large shifts, even if the factors now have negative entries. This is a certificate with smaller pairing.
+\end{proof}
+
+\begin{lemma}[Residues]\label{lem:residues}
+For $g=\gcd(p,q,h)$ and any $D_1\ge1$, the image of $qu+pv+huv$ modulo $D_1$ consists exactly of the multiples of $\gcd(D_1,g)$. The variables may both be required to exceed any fixed bound.
+\end{lemma}
+\begin{proof}
+Necessity is immediate. Work modulo a prime power dividing $D_1$. Divide the modulus, the coefficients and the target by the largest common power of that prime dividing both the modulus and $g$. If the remaining modulus is one, there is no constraint. If $q$ or $p$ is now a unit, set $v=0$ or $u=0$ respectively and solve a linear congruence. Otherwise $h$ is a unit. Set $v=1$ and use that $q+h$ is a unit. Combine the solutions by the Chinese remainder theorem and take large positive representatives.
+\end{proof}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{thm:main}]
+Take a minimal certificate as in Lemma~\ref{lem:descent}. Set $w=g/\gcd(g,a)$. For every integer $j$, $g$ divides $ajw$. Apply Lemma~\ref{lem:residues} with modulus $am$ and target $ajw$. By~\eqref{eq:bilinear}, there are arbitrarily late marked indices congruent to $c_0+jw$ modulo $m$. Here the rank is exactly $r$ because the ordinary rank is $r$ on the tail. The spacing hypothesis gives $m\mid w$ and hence $m\mid g$. In particular $\ell\mid g$, and Lemma~\ref{lem:descent} gives $m/\ell\le h/\ell<r$. Both $r$ and $r+1$ recur, so each dimension is at least $r+1$.
+\end{proof}
+
+\section{Sharpness and explicit examples}\label{sec:examples}
+We first construct a family in which a single integer controls the spacing. All bounds on shifts below are for consecutive shifts of the displayed matrices.
+
+\begin{lemma}\label{lem:projection}
+Let $k,m,L$ be positive integers, let $r=k+1$ and let $W$ have rows $0$, the $k$ coordinate rows and $-L\1\tr$ in that order. Set
+\[
+                    X_N=NJ+mWW\tr,\qquad N>mL.
+\]
+Then $X_N$ has order $r+1$ and ordinary rank $r$. In every width-$r$ nonnegative integral product $X_N=AB$ there are strictly positive primitive columns $t,s$ of length $r$ and positive integers $p,q$ such that
+\begin{align}
+ A&=p\1 t\tr+WC,& B&=qs\1\tr+EW\tr,\label{eq:factors}\\
+ Cs&=0,& t\tr E&=0,\nonumber\\
+ CE&=mI_k,& N&=pqh,\qquad h=t\tr s.\label{eq:relations}
+\end{align}
+Here $C,E$ are integral and $h\mid m$, $h\ge r$. Conversely any such data giving nonnegative factors yield the desired product.
+\end{lemma}
+\begin{proof}
+The matrix $[\1\ W]$ has independent columns, and $X_N$ is its product with the diagonal matrix $\operatorname{diag}(N,m,\ldots,m)$ and its transpose. In a width-$r$ factorization the column space of $A$ and the row space of $B$ are thus prescribed. The first row of $A$ and first column of $B$ give the constant terms $pt\tr$ and $qs$. These are strictly positive since the zero row of $W$ is a convex combination with strictly positive weights of its remaining rows, proportional to $L,\ldots,L,1$. A zero in the first row of $A$ would force a zero column, and similarly for $B$. Taking out the gcds gives primitive $t,s$. Subtracting the first row or column from the following $k$ proves integrality of $C,E$.
+
+Comparing coefficients gives~\eqref{eq:relations} and the two annihilation identities. The endomorphism $EC$ equals multiplication by $m$ on $\operatorname{im}E=\ker t\tr$ and kills $s$. Thus
+\[
+                        EC=mI_r-\frac{m}{h}st\tr.
+\]
+The entries of $st\tr$ have gcd one, so $h\mid m$. Also $h$ is a sum of $r$ positive integers. The converse follows by multiplication.
+\end{proof}
+
+\begin{proof}[Proof of sharpness in Theorem~\ref{thm:main}]
+Take $k=m/\ell$, $L=m$ and $N=m(m+1)+c$ in Lemma~\ref{lem:projection}. The initial matrix is positive and symmetric. Since $k$ is the largest proper divisor of $m$ and $h\ge k+1$, every width-$r$ product has $h=m$. Thus $m\mid c$ and $N/m=pq$.
+
+In fact $p,q>1$. Let $z$ be the sum of the rows of $C$. It is nonzero by independence and satisfies $zs=0$, so some $z_j\ge1$. The last row of $A$ gives $mz_j\le pt_j$. Since $t\tr s=m$ and $s,t$ are positive, $t_j\le m-k<m$, whence $p>1$. Transposition gives $q>1$.
+
+Conversely, whenever $N=mpq$ and $p,q\ge m^2$, take
+\[
+ t=(m-k,1,\ldots,1)\tr,\quad s=\1,\quad C=[-\1\mid I_k],\qquad
+ E=\bvec{-\1\tr\\ mI_k-J_k},
+\]
+where $J_k$ is the all-ones matrix of order $k$. These choices satisfy the identities of the lemma. The negative entries of $WC$ and $EW\tr$ have magnitude at most $m^2$, as one checks on the coordinate rows and the last row of $W$. The factors are nonnegative.
+
+If $P$ were an eventual period, choose a large prime $z\ge m^2$ so that $c=mz-m(m+1)$ lies past the cutoff. Its rank is $r+1$. Advancing by $mzjP$ for large positive $j$ changes the cofactor to $z(1+jP)$, giving width $r$ by the preceding construction. This is a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:four}
+For $M_4$ in~\eqref{eq:four}, $\rk(M_4+cJ)=3$ exactly when $4\mid c$ and $18+c/4$ is composite. Otherwise the rank is four. No matrix of order three reproduces the marked pattern under affine sampling.
+\end{proposition}
+\begin{proof}
+Use $k=2$, $m=4$, $L=3$ and $N=72+c$ in Lemma~\ref{lem:projection}. We have $h=4$, as before. The argument with the row sum $z$ now gives $3\le pt_j\le 2p$, and its transpose gives $q\ge2$. Thus $4\mid c$ and $18+c/4=pq$ is composite.
+
+For sufficiency use $t=(2,1,1)\tr$, $s=\1$ and either pair in the table below in~\eqref{eq:factors}.
+\[
+\begin{array}{c@{\qquad}c@{\qquad}c}
+\text{lower bounds on }(p,q)&C&E\\[3pt]
+ (2,9)&\bvec{1&0&-1\\0&-1&1}&\bvec{2&1\\-2&-3\\-2&1}\\[8pt]
+ (3,3)&\bvec{2&-1&-1\\0&2&-2}&\bvec{1&0\\-1&1\\-1&-1}
+\end{array}
+\]
+Direct multiplication verifies the identities and nonnegativity at each indicated pair. Increasing either factor preserves the signs. Every even composite at least 18 splits as two times an integer at least nine, and every odd composite has a splitting with both factors at least three.
+
+For nonperiodicity take any proposed period $P$ and large prime $z$. Advancing from $4(z-18)$ by $4zP$ replaces the cofactor $z$ by $z(1+P)$. Theorem~\ref{thm:main} with $m=4$ now rules out order three.
+\end{proof}
+
+\begin{remark}\label{rem:frontier}
+The two pairs displayed above and the transpose $(9,2)$ give exactly the three minimal pairs for the factor inequalities in~\eqref{eq:factors} with $k=2,m=4,L=3$. Indeed if $p=2$ the positive entry of $z$ forces one $t_j=2$ and hence $s=\1$. Permuting the three inner coordinates gives $t=(2,1,1)\tr$ and $z=(1,-1,0)$ since $3z_j\le2t_j$. Write $v=E\1$. Then $Cv=4\1$, $v_1-v_2=8$ and $v_3=8-3v_1$. If $\max v_i\le2$, these imply $v=(2,-6,2)\tr$. Every integral row of sum zero pairs with $v$ to a multiple of eight, contradicting $Cv=4\1$. The last column of $B$ therefore gives $q\ge9$. Transposition supplies the other bound.
+\end{remark}
+
+\begin{proposition}\label{prop:prime}
+The identity~\eqref{eq:prime} holds. With $n=2c+5$, the width-two products, modulo simultaneous interchange of the two inner coordinates, are in bijection with ordered proper splittings $n=pq$ with $p,q>1$.
+\end{proposition}
+\begin{proof}
+Put $v=(-1,1,3)\tr$. The shifted matrix is $X=(nJ+vv\tr)/2$, of ordinary rank two. Given a width-two factorization $AB=X$, let $a$ be the second row of $A$ minus the first, and $b$ the second column of $B$ minus the first. Then $Ab=v$, $aB=v\tr$ and $ab=2$. Both $a$ and $b$ must have entries of each sign. Their two products in $ab$ must therefore be positive integers summing to two. After a common permutation, $a=b\tr=(1,-1)$. The two columns of $A$ differ by $v$, and the two rows of $B$ differ by $v\tr$. If their respective sums are $P$ and $Q\tr$, then $2AB=PQ\tr+vv\tr$, whence $PQ\tr=nJ$. Thus $P=p\1$ and $Q=q\1$ with $pq=n$. The factors are
+\[
+         A=\tfrac12[\,p\1+v\mid p\1-v\,],\qquad
+         B=\tfrac12\bvec{q\1\tr+v\tr\\q\1\tr-v\tr}.
+\]
+They are integral and nonnegative precisely for odd $p,q\ge3$, and then give the required product. The normalization of the permutation was unique. This proves both assertions.
+\end{proof}
+
+\section{Density of the lower rank}\label{sec:density}
+The local calculation in Lemma~\ref{lem:residues} shows that a certificate gives many recurring residue classes. We show that it gives almost every index in one full arithmetic progression. The proof uses only elementary divisibility and counting.
+
+\begin{lemma}\label{lem:divisors}
+Let $f(j)=\alpha j+\beta$ be integral with $\alpha>0$ and $f(j)>0$ for $j\ge0$. Fix $h\ge1$ and a positive bound $T$. For all $j$ outside a set of density zero, one can reserve a prime divisor $z>T$ of $f(j)$ coprime to $h$ so that every unit class modulo $h$ is represented by a divisor $d>T$ of $f(j)/z$ coprime to $h$.
+\end{lemma}
+\begin{proof}
+In the finite group $G=(\Z/h\Z)^\times$, let $S$ consist of classes for which the sum of reciprocals of primes in that class diverges. These classes generate $G$. Otherwise take a class $b$ outside the subgroup they generate. The set of primes coprime to $h$ outside that subgroup has convergent reciprocal sum. Call them bad primes. Every positive integer in class $b$ must have a bad prime factor. Yet the density of integers in class $b$ avoiding the first $K$ bad primes is
+\[
+           \frac1h\prod_{i\le K}(1-1/p_i),
+\]
+bounded below by a positive constant. The upper density of integers divisible by any remaining bad prime is at most $\sum_{i>K}1/p_i$, tending to zero. This is impossible. The same argument excludes finitely many bad primes.
+
+The set $S$ is nonempty by divergence of the sum of reciprocals of all primes. For completeness, convergence would bound $\prod_{p\le x}(1-1/p)^{-1}$ uniformly, whereas expanding gives at least $\sum_{n\le x}1/n$. We use the trivial group for $h=1$.
+
+Every element of $G$ is a nonempty product of elements of $S$, since $G$ is finite. Choose one such word for every element, including the identity. Let $K_0$ exceed all their lengths. For each class in $S$ the eligible primes greater than $T$ and coprime to $h\alpha$ can be split into $K_0$ disjoint sets, each with divergent reciprocal sum, by distributing successive blocks of reciprocal sum at least one. For any finite subset $F$ of one such set, the density of $j$ with $f(j)$ avoiding $F$ is $\prod_{p\in F}(1-1/p)$ by the Chinese remainder theorem. Consequently, for almost all $j$, every one of the finitely many sets supplies a distinct prime factor. Reserve one prime and use the others to form the chosen words.
+\end{proof}
+
+\begin{lemma}\label{lem:typical}
+Fix a certificate at $c_0$ with constants $p,q,h$ and let $w=g/\gcd(g,a)$ for $g=\gcd(p,q,h)$. Almost all indices $c=c_0+wj$, $j\ge0$, are marked, in the sense of relative natural density one in this progression.
+\end{lemma}
+\begin{proof}
+By~\eqref{eq:bilinear}, it suffices to find, for almost every $j$, a splitting
+\begin{equation}\label{eq:CRT}
+ f(j)=pq+hawj=P Q,\qquad P\equiv p\pmod h,\quad Q\equiv q\pmod h,
+\end{equation}
+with both factors larger than a fixed sufficiently large bound. Then $u=(P-p)/h$ and $v=(Q-q)/h$ give $qu+pv+huv=awj$.
+
+We give the local divisibility details because either residue in~\eqref{eq:CRT} may be a nonunit. For each prime power $l^e\parallel h$, write $\lambda=\min(\nu_l(p),\nu_l(q),e)$. Since $g\mid aw$, we have
+\[
+                  f(j)\equiv pq\pmod{l^{e+\lambda}}.
+\]
+Work with rationals having denominators prime to $l$. Choose $P_lQ_l=f(j)$ in this ring with $P_l\equiv p$ and $Q_l\equiv q$ modulo $l^e$. If $\lambda=\nu_l(p)<e$, take $P_l=p$ and $Q_l=f(j)/p$. Division loses exactly $\lambda$ powers of $l$, so the second congruence holds. Use the symmetric construction if $\lambda=\nu_l(q)<e$. When $\lambda=e$ the number $f(j)$ is divisible by $l^{2e}$, so take $P_l=l^e$ and $Q_l=f(j)/l^e$.
+
+Define the positive integers
+\[
+ U=\prod_{l\mid h}l^{\nu_l(P_l)},\qquad
+ V=\prod_{l\mid h}l^{\nu_l(Q_l)},\qquad
+ R_0=f(j)/(UV).
+\]
+Then $R_0$ is integral and coprime to $h$. For each $l^e\parallel h$, the ratio $P_l/U$ is a unit modulo $l^e$. Combine these ratios into one unit class modulo $h$. Apply Lemma~\ref{lem:divisors} to get a large divisor $d$ in that class, leaving a reserved large prime in $R_0/d$. This is possible even though the requested class depends on $j$, since the lemma supplies every class at once. Now put $P=Ud$, $Q=V(R_0/d)$. For each $l^e\parallel h$ the ratio $P/P_l$ is congruent to one modulo $l^e$ and so is its inverse $Q/Q_l$. Both congruences in~\eqref{eq:CRT} follow. The reserved prime and the size of $d$ make both factors large.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:density}]
+For an eventually periodic sequence the conclusion is immediate. Otherwise take a minimal certificate at each sufficiently late marked index $c_0$. Its step $w$ divides the fixed integer $\Delta$ of Lemma~\ref{lem:minor}. Hence the classes $c_0\bmod w$ form a finite collection. Let $P$ be their union. It contains all late marks by construction. By Lemma~\ref{lem:typical} the unmarked indices in each class have density zero. The same holds for their finite union. Every proper divisor of $w$ is a proper divisor of $g$ and so is smaller than $r$ by Lemma~\ref{lem:descent}.
+\end{proof}
+
+\begin{corollary}
+The density of the marked set of a nonperiodic sequence~\eqref{eq:sequence} is rational and positive. Its reduced denominator divides the gcd of the absolute values of the nonzero maximal-rank minors of $D$.
+\end{corollary}
+\begin{proof}
+The determinant argument in Lemma~\ref{lem:minor} applies to every such minor. Thus each modulus appearing in the union divides their gcd. There is at least one class, and the density is unchanged by the exceptional set.
+\end{proof}
+
+\section{Which classes recur at lower rank two?}\label{sec:inverse}
+
+Call a residue class \emph{recurring} if it contains infinitely many marked indices. Write $P$ for the periodic set in Theorem~\ref{thm:density}, viewed on the integers. This set is unique, since two distinct periodic sets differ on a set of positive density. For any modulus $D_1$, a class recurs exactly when it meets $P$. Indeed a nonempty intersection contains a full progression, and the exceptional indices have density zero. We give the complete list of such $P$ when $r=2$.
+
+\begin{theorem}\label{thm:primeclasses}
+Suppose \eqref{eq:sequence} is not eventually periodic and has lower rank two, in any dimensions. Either $P=\Z$ or there is a finite nonempty set $S$ of primes and one residue $b_l$ for each $l\in S$ such that
+\begin{equation}\label{eq:union}
+             P=\bigcup_{l\in S}(b_l+l\Z).
+\end{equation}
+Every such choice, including the full set, occurs for consecutive shifts of a positive symmetric matrix of order three.
+\end{theorem}
+
+\noindent\textit{The empty set outside the nonperiodic hypothesis.}
+The matrix $NJ+uu\tr$ for $u=(-1,1,2)\tr$ has width three
+at every admissible $N$ (that is, $N\ge2$). Indeed $d(u)=1$, so
+Proposition~\ref{prop:smith} with $d_1=1$ rules out width two by its
+necessity argument, which applies for every $N>0$ here. Thus the set
+of width-two indices is the empty union. It cannot occur as $P$ in
+Theorem~\ref{thm:primeclasses}, which assumes both ranks recur.
+
+\begin{proof}[Proof of necessity]
+Use the minimal certificates of Section~\ref{sec:spacing}. If one has step $w=1$, its progression fills $P$. Otherwise every step is a prime $l$, by Lemma~\ref{lem:descent} with $r=2$. For the certificate at $c_0$, we have $l\mid g$, whence $h/l<2$. Thus $h=g=w=l$, $l\mid p,q$, and $l\nmid a$.
+
+Reduce the factorization modulo $l$. Both $s$ and $t$ are nonzero over the field by primitivity. Every row of $A$ annihilates $s$, as does $t\tr$. In dimension two this annihilator is the line spanned by $t\tr$. Since $t\tr B=0$ modulo $l$, we obtain
+\[
+             M+(ac_0+b)J=AB\equiv0\pmod l .
+\]
+Thus all occurrences of this prime as a step force the same residue
+$c_0\equiv-a^{-1}(M_{11}+b)\pmod l$. There are only finitely many possible primes by Lemma~\ref{lem:minor}. Taking the union in the proof of Theorem~\ref{thm:density} proves necessity.
+\end{proof}
+
+\begin{remark}
+The conclusion about recurring classes also follows without Section~\ref{sec:density}. For each late mark the proof of the spacing bound gives arbitrarily late marks in every class modulo $D_1$ intersecting its progression. Conversely all late marks belong to the union of those progressions. This proves the recurrence assertion for every modulus at once, independently of the assertion about frequency.
+\end{remark}
+
+\begin{proposition}[Two primes in one matrix]\label{prop:two}
+Let $w=(0,1,-2)\tr$. For every $c\ge0$ the matrix
+\[
+       M+cJ=(54+c)J+6ww\tr,\qquad
+       M=\bvec{54&54&54\\54&60&42\\54&42&78}
+\]
+has nonnegative integer rank two precisely when
+\[
+       3\mid c\quad\text{or}\quad
+       \bigl(2\mid c\ \text{ and }\ 27+c/2\text{ is composite}\bigr).
+\]
+Its other rank is three. The recurring classes modulo six are $0,2,3,4$, and the marked set has density $2/3$.
+\end{proposition}
+\begin{proof}
+Put $N=54+c$. Apply Lemma~\ref{lem:projection} with $k=1$, $m=6$ and $L=2$. Width two forces $h\mid\gcd(N,6)$ and $h\ge2$. When $3\nmid N$ the only possibility is $h=2$. Then $t=s=\1$ and $C=(z,-z)$, $E=(y,-y)\tr$ with $zy=3$. Nonnegativity on the last row and column gives $p\ge2|z|$, $q\ge2|y|$. Hence $N/2=pq$ is composite.
+
+Conversely, when $N=3Q$, take row $i$ of $A$ and column $j$ of $B$ to be
+\[
+       (2+w_i,1-w_i),\qquad (Q+2w_j,Q-4w_j)\tr .
+\]
+When $N=2pq$ and $2\le p\le q$, use
+\[
+       (p+w_i,p-w_i),\qquad (q+3w_j,q-3w_j)\tr .
+\]
+Here $q\ge\sqrt{27}>5$, so both constructions are nonnegative. Multiplication gives the desired entries. The only missing indices in $2\Z\cup3\Z$ on the nonnegative axis have $N=2z$ with $z$ prime. These have density zero, for instance by Lemma~\ref{lem:divisors} with modulus one. The four classes follow. No positive integer $D_1$ is an eventual period, since increasing $2z-54$ by $2zD_1$ replaces $z$ by $z(1+D_1)$.
+\end{proof}
+
+\begin{proof}[Proof of realization in Theorem~\ref{thm:primeclasses}]
+For the full set use~\eqref{eq:prime}. Its exceptions have density zero by Lemma~\ref{lem:divisors}. Given any proposed period $D_1$, replacing a large prime $2c+5$ by $(2c+5)(1+2D_1)$ contradicts periodicity.
+
+For~\eqref{eq:union}, set $m=\prod_{l\in S}l$ and $w=(0,1,-m)\tr$. Choose $N_0>m^2$ with $N_0\equiv-b_l\pmod l$ for all $l\in S$, using the Chinese remainder theorem. Take
+\[
+                    X_N=NJ+mww\tr,\qquad N=N_0+c .
+\]
+By Lemma~\ref{lem:projection}, every mark has $N=hpq$ with $h\mid m$ and $h\ge2$. Moreover $p,q>1$ by the last-row and last-column argument in the sharpness proof, using $t_j,s_j\le h-1<m$.
+
+For $l\in S$ and $N=lpq$, we obtain $N+mw_iw_j$ by multiplying the row and column
+\[
+       ((l-1)p-w_i,p+w_i),\qquad
+       (q-(m/l)w_j,q+(m/l)(l-1)w_j)\tr .
+\]
+Both are nonnegative for $p,q\ge m^2$. Almost every $N$ divisible by $l$ permits such a split by Lemma~\ref{lem:divisors} applied to $N/l$ along that progression with modulus one. For the weaker assertion of recurrence alone, fix any class containing a multiple of $l$ and choose $p$ large and coprime to the class modulus. The linear congruence for $q$ then has arbitrarily large solutions.
+
+Finally, take $N=lz$ for a large prime $z>m$. Only $h=l$ is possible, precluding a mark. Replacing $z$ by $z(1+jD_1)$ with $j$ sufficiently large gives a mark in the same class modulo any proposed period $D_1$. Hence the sequence is nonperiodic and the support is exactly~\eqref{eq:union}.
+\end{proof}
+
+\begin{corollary}[Density determines the primes]\label{cor:recover}
+For nonperiodic sequences with lower rank two, the possible densities are $1$ and
+\[
+               1-\prod_{l\in S}(1-1/l)
+\]
+for finite nonempty sets of primes $S$. Each density less than one determines $S$, the least period $\prod_{l\in S}l$ of $P$, and $P$ up to translation.
+\end{corollary}
+\begin{proof}
+The Chinese remainder theorem gives the density, and simultaneously translates all the residues to zero. If two products agree, cancel common primes from the two index sets. The largest remaining prime divides the denominator of its own product and cannot divide any remaining numerator or the other denominator. Thus the sets were equal. A period of $P$ must be divisible by every $l\in S$, since translation preserves its complement and that complement projects onto exactly the $l-1$ allowed residues modulo $l$. The product is itself a period.
+\end{proof}
+
+\section{A higher-rank calculation}\label{sec:smith}
+
+In a class with full difference lattices, one Smith invariant controls the recurring classes in all ranks. Let $r=k+1$ with $k\ge1$. Take integer matrices $U,V$ with $k$ columns each. Require that the row differences of each generate $\Z^k$ and that zero lie in the interior of each row convex hull. Let $F$ be a nonsingular integral $k\times k$ matrix with largest Smith invariant $d_k$.
+
+\begin{proposition}\label{prop:smith}
+Let $X_N=NJ+UFV\tr$ with $N=N_0+ac$, $a>0$ integral and $N_0$ integral. For large $c$ the ordinary rank is $r$. Width $r$ over $\N$ is possible only when
+\begin{equation}\label{eq:smith}
+                        \gcd(N,d_k)\ge r.
+\end{equation}
+Outside a set of indices of density zero this condition suffices. In any fixed residue class of $c$, width $r$ occurs infinitely often exactly when the class contains an index fulfilling~\eqref{eq:smith}.
+\end{proposition}
+\begin{proof}
+By Smith normal form, absorb unimodular changes of coordinates into $U,V$ to assume $F=\operatorname{diag}(d_1,\ldots,d_k)$ with $d_i\mid d_{i+1}$. The hypotheses are preserved. Both $[\1\ U]$ and $[\1\ V]$ have full column rank. As in Lemma~\ref{lem:projection}, any width-$r$ product has the form
+\[
+         A=p\1 t\tr+UC,\quad B=qs\1\tr+EV\tr,
+         \qquad Cs=0,\quad t\tr E=0,\quad CE=F.
+\]
+Indeed, the column and row spaces first give this form over $\Q$. The differences generate the entire integer lattice, so the coefficients $C,E$ are integral and the constant terms are integral too. The latter are strictly positive by taking convex combinations with positive weights on every row of $U$ and $V$, respectively. Such weights exist by interiority, since a small negative multiple of the average remains in each hull. Extract the gcds $p,q$ to obtain primitive positive $t,s$. Then $N=hpq$, $h=t\tr s\ge r$, and
+\[
+                  EF^{-1}C=I_r-st\tr/h .
+\]
+As $d_kF^{-1}$ is integral and $st\tr$ has content one, $h\mid d_k$.
+
+Conversely, take any $h\mid d_k$ with $h\ge r$. Let $s=\1$, $t=(h-k,1,\ldots,1)\tr$, and write $e_i$ for the coordinate columns in dimension $r$. The rows of $C$ are
+\[
+ (e_{i+1}-e_1)\tr\quad(1\le i< k),\qquad
+               \sum_{i=1}^k(e_{i+1}-e_1)\tr .
+\]
+The columns of $E$ are
+\[
+ d_i(e_{i+1}-e_r)\quad(1\le i< k),\qquad
+             (d_k/h)(he_r-\1).
+\]
+These satisfy all three identities above. Thus $N=hpq$ gives nonnegative factors whenever both $p,q$ exceed a fixed bound. For each $h$, on the progression $h\mid N$ if nonempty, $N/h$ is a positive integral affine function after discarding a prefix and reindexing. Lemma~\ref{lem:divisors} with modulus one supplies the splitting outside a density-zero set. There are finitely many $h$, and~\eqref{eq:smith} is exactly the union of these progressions. Intersecting with any fixed residue class proves the last claim.
+\end{proof}
+
+\subsection*{Reading the periodic set from a matrix}
+The set in~\eqref{eq:smith} can be empty, for instance if $d_k<r$.
+Then width $r$ is absent on the tail and Lemma~\ref{lem:width} gives eventual
+width $r+1$. For a nonperiodic sequence $P$ is always nonempty.
+
+We return to lower rank two. The next test computes the set in Theorem~\ref{thm:primeclasses} directly from the entries, under the nonperiodicity assumption.
+
+\begin{corollary}\label{cor:direct}
+Suppose \eqref{eq:sequence} is not eventually periodic and $r=2$. There is a unique rational $\alpha$ such that $H=M-\alpha J$ has rank one. If $\alpha\notin\Z$, then $P=\Z$. Otherwise write $H=muv\tr$ with $m>0$ integral and $u,v$ primitive integral columns. Set $d(u)=\gcd_i|u_i-u_1|$ and similarly for $v$. Then
+\[
+ P=\begin{cases}
+ \Z &\text{if }d(u)>1\text{ or }d(v)>1,\\
+ \{c\in\Z:\gcd(ac+b+\alpha,m)>1\}&\text{if }d(u)=d(v)=1 .
+ \end{cases}
+\]
+\end{corollary}
+\begin{proof}
+Existence follows from the end of Lemma~\ref{lem:convex}. Uniqueness follows since a nonzero mixed difference gives a $2\times2$ minor with nonzero linear coefficient in the shift. At a mark set $x=ac+b$. For any certificate,
+\[
+             X(x)-(pq/h)J=A(I_r-st\tr/h)B
+\]
+has rank one, so $x+\alpha=pq/h$. If $P$ is proper, the proof of Theorem~\ref{thm:primeclasses} gives $h\mid p,q$ for a minimal certificate. Hence $\alpha$ is integral.
+
+For integral $\alpha$, extracting the content of $H$ gives the claimed decomposition since $H$ is an integral matrix of rank one. Both $u$ and $v$ are nonconstant. Each takes both signs. Otherwise, after a possible transposition and simultaneous change of signs, $u\ge0$. With $N=ac+b+\alpha$ and $v_* = \min_j v_j$, the expression
+\[
+         (N\1+mv_*u)\1\tr + mu(v-v_*\1)\tr
+\]
+would give width two for every sufficiently large $c$. Thus when both gcds are one, Proposition~\ref{prop:smith} applies with $k=1$ and $F=(m)$.
+
+If $l$ is a prime divisor of $d(u)$, every $u_i$ is congruent to $u_1\ne0$ modulo $l$ by primitivity. Fix any index class $c\equiv c_*\pmod{D_1}$. Choose a large positive $p\equiv-u_1\pmod l$ coprime to $aD_1$, prescribing residue one at the other prime divisors of $aD_1$. Choose arbitrarily large $q$ with $pq\equiv ac_*+b+\alpha\pmod{aD_1}$. At $N=pq$, take the factor row and column
+\[
+ \big((p+u_i)/l,((l-1)p-u_i)/l\big),\qquad
+             \big(q+(l-1)mv_j,q-mv_j\big)\tr .
+\]
+They are nonnegative integral for sufficiently large choices and multiply to $N+mu_iv_j$. Thus every class recurs, so $P=\Z$. The argument for $d(v)>1$ follows by transposition.
+\end{proof}
+
+\section{How many exceptions?}\label{sec:exceptions}
+For a sequence that is not eventually periodic, call the unmarked indices in $P$ \emph{exceptions}, and let $E(x)$ count them through index $x$, ignoring any fixed initial segment. Two positive matrices of order three illustrate the range of this function. In~\eqref{eq:prime}, $E(x)$ counts odd primes up to $2x+5$ apart from a bounded error. In the next example the gaps between successive exceptions double.
+
+\begin{proposition}[Powers of two]\label{prop:powers}
+For every integer $c\ge0$,
+\[
+ \rk\left(\bvec{5&4&3\\3&4&5\\1&4&7}+cJ\right)=
+ \begin{cases}3&\text{if }c+4\text{ is a power of two},\\
+ 2&\text{otherwise}.\end{cases}
+\]
+Thus $P=\Z$ and, counting from zero, $E(x)=\lfloor\log_2(x+4)\rfloor-1$.
+\end{proposition}
+\begin{proof}
+Put $N=c+4$. In the coordinates $(x,y)\mapsto(x-y,x,x+y)$ the rows are $(N,b)$ for $b=-1,1,3$. They span the displayed plane. The two generator rows of any width-two factorization span the same plane and their slopes have opposite signs. Write them as $(qA,y),(qB,-w)$, where $q$ is the gcd of the middle entries, $\gcd(A,B)=1$, and all five parameters are positive integers. In their lattice the vectors with first coordinate zero are the multiples of $(0,By+Aw)$. The difference $(0,2)$ belongs to this lattice. Thus $By+Aw=2$, forcing $A=B=y=w=1$.
+
+Consequently $p=N/q$ is integral, and the coefficients for row $b$ are $(p+b)/2$ and $(p-b)/2$. These are nonnegative integers for all three rows exactly when $p$ is odd and at least three. Conversely any such divisor $p$ works with $q=N/p$, since $(q,\pm1)$ represent nonnegative rows. The ordinary rank is two and width three is automatic. The infinite set of powers of two has density zero, so the sequence cannot be eventually periodic.
+\end{proof}
+
+\subsection*{An exact finite list at lower rank two}
+The preceding matrix has $u=(-1,1,3)\tr$ in $NJ+uv\tr$, so $d(u)=2$. When both difference gcds are one, the exceptional shifts have a different form. We first record the elementary splitting observation used twice below.
+
+\begin{lemma}\label{lem:split}
+Let $T\ge2$ be integral. If $n>T^3$ has no factorization into two integers both greater than $T$, then $n=ez$ for $1\le e\le T$ and a prime $z>T^2$.
+\end{lemma}
+\begin{proof}
+If all prime factors are at most $T$, multiply them one at a time until the product first exceeds $T$. It is at most $T^2$, leaving a cofactor greater than $T$. Otherwise any prime factor exceeding $T$ must have cofactor at most $T$.
+\end{proof}
+
+Take $X_N=NJ+muv\tr$, where $m\ge1$ is integral, $u,v$ are integral columns each taking both signs, and $d(u)=d(v)=1$. For $w=u,v$ write $L_w=-\min_i w_i$, $R_w=\max_i w_i$, and $S_w=L_w+R_w$. For $h\mid m$, $h\ge2$, set
+\[
+ T_h=\min_{w\in\{u,v\}}\min\{j\in\Z_{>0}:
+          \lceil L_w/j\rceil+\lceil R_w/j\rceil\le h\}.
+\]
+Define the finite set
+\begin{equation}\label{eq:shortlist}
+ \mathcal D=\{d\ge1:\ \gcd(d,m)>1,\quad
+         d<hT_h\text{ for every }h\ge2\text{ dividing }\gcd(d,m)\}.
+\end{equation}
+Here and below, divisors and cofactors are positive integers.
+
+\begin{theorem}[Exceptions with full difference lattices]\label{thm:shortlist}
+Let $X_N=NJ+muv\tr$ with $m\ge1$ integral and $u,v$ integral columns each taking strictly positive and strictly negative values, with $d(u)=d(v)=1$. For all sufficiently large $N$, width two occurs precisely when $\gcd(N,m)>1$ and $N$ is not $dz$ with $d\in\mathcal D$ and $z$ prime. For consecutive shifts the sequence is eventually periodic exactly when every prime $l\mid m$ satisfies $l\ge\min(S_u,S_v)$.
+\end{theorem}
+\begin{proof}
+By the proof of Proposition~\ref{prop:smith}, a width-two factorization has $N=hpq$, $2\le h\mid m$, with positive primitive $s,t$, $t\tr s=h$, and
+\[
+ A=p\1 t\tr+uC,\quad B=qs\1\tr+Ev\tr,\quad
+ C=\gamma(s_2,-s_1),\quad E=\delta(t_2,-t_1)\tr,\quad \gamma\delta h=m .
+\]
+Indeed the two kernel equations give these forms with integral $\gamma,\delta$ by primitivity. The two extreme entries of $u$ require $t_1,t_2$ to be at least $\lceil L_u/p\rceil,\lceil R_u/p\rceil$ in some order, since $|\gamma|,s_1,s_2\ge1$. Now $t_1+t_2\le h$, so $p\ge T_h$. Likewise $q\ge T_h$.
+
+Conversely, given $N=hpq$, a smaller factor $p\ge T_h$ suffices when $q$ is large. Transpose if needed so $u$ attains the minimum. Take
+\[
+ s=\1,\quad t_1=\lceil L_u/p\rceil,\quad t_2=h-t_1,\quad
+             \gamma=1,\quad\delta=m/h .
+\]
+This gives $A\ge0$ by the defining inequality and $B\ge0$ for all sufficiently large $q$, uniformly in $p$ since $t_1,t_2\le h$. The product is $X_N$ by direct multiplication. We do not need $t$ to be primitive in this construction.
+
+Choose $T\ge2$ larger than all these thresholds, including all $T_h$. Suppose $\gcd(N,m)>1$ but width two fails. Fix any $h\mid\gcd(N,m)$ with $h\ge2$. Lemma~\ref{lem:split} applied to $N/h$ gives $N=dz$ with $d\le mT$ and $z$ prime, for all sufficiently large $N$. Thus $z$ tends to infinity and $\gcd(N,m)=\gcd(d,m)$. If some $h'\ge2$ dividing this gcd satisfies $d/h'\ge T_{h'}$, the split $(d/h',z)$ works. Therefore $d\in\mathcal D$. Conversely, for $d\in\mathcal D$ and large prime $z$, every possible $h$ divides $d$, and at least one factor of $dz/h$ in any split is at most $d/h<T_h$. This precludes width two.
+
+Finally $T_l=1$ exactly when $l\ge\min(S_u,S_v)$. If this holds for all prime divisors of $m$, the list is empty. Otherwise a violating prime $l$ itself belongs to the list. In this case infinitely many indices are deleted from a periodic set, with zero density by the prime number theorem. No eventually periodic set can differ from that periodic set in this way.
+\end{proof}
+
+\begin{corollary}[Affine sampling]\label{cor:sample}
+Under the hypotheses of Theorem~\ref{thm:shortlist} let $N=ac+B_0$,
+$a\in\Z_{>0}$, $B_0\in\Z$. Here $B_0$ is the entire constant term in
+$N$, and $x$ bounds the sampling index $c$. Put $g_0=\gcd(B_0,a)$ once for the whole sample. Keep precisely the $d\in\mathcal D$ with $\gcd(d,a)=g_0$, obtaining $\mathcal D_a$. If the retained list is empty, the sampled sequence is eventually periodic.
+This includes the case where the sampled periodic set
+$\{c:\gcd(ac+B_0,m)>1\}$ is empty, so the lower width is eventually absent. If $\mathcal D_a\ne\varnothing$, the sampled sequence is not eventually periodic and
+\[
+             E(x)\sim\left(\sum_{d\in\mathcal D_a}
+                  \frac{a}{d\,\varphi(a/g_0)}\right)\frac{x}{\log x},
+\]
+where $\varphi$ denotes Euler's totient.
+\end{corollary}
+\begin{proof}
+For a large prime $z$ the congruence $dz\equiv B_0\bmod a$ is possible only for the indicated gcd. In that case it selects one reduced class modulo $a/g_0$. Apply the prime number theorem for fixed arithmetic progressions \cite[\S11.3]{MV} up to $(ax+B_0)/d$. Distinct $d$ give disjoint tails by unique factorization. The exceptions have density zero and are infinite exactly when a class survives.
+\end{proof}
+
+\begin{example}\label{ex:halves}
+In Proposition~\ref{prop:two} one has $T_2=2$ and $T_3=T_6=1$, hence $\mathcal D=\{2\}$. The leading coefficient for consecutive shifts is $1/2$. Sampling at $c=3j$ misses the exceptions altogether. This is why the spread test alone needs the consecutive-shift hypothesis.
+
+A second example is $(18+c)J+6uu\tr$ for $u=(1,2,-1)\tr$. Write $N=18+c$. The same list $\{2\}$ applies. For all $c\ge0$ the exact test is $3\mid N$ or $N=2pq$ with $p\ge2$, $q\ge6$. Indeed when $3\mid N$ use $h=3$, $p=1$, $s=\1$, $t=(1,2)\tr$, $\gamma=1$, $\delta=2$ in the construction above. When $3\nmid N$ the only possible $h$ is two, so $s=t=\1$ and $|\gamma\delta|=3$. The bounds on the two factors are $2|\gamma|,2|\delta|$. Thus the simpler test using compositeness of $N/2$ alone on even nonmultiples of three misses the early obstructions $N/2=10,25$. To see that these are the only ones, observe that a composite integer with no split of sizes at least two and six has both factors at most five in its least-prime-factor split. In the range from nine up, excluding multiples of three, this leaves exactly ten and twenty-five.
+\end{example}
+
+\section{A dichotomy for the number of exceptions}\label{sec:counting}
+We return to arbitrary dimensions and affine sampling. Assume throughout this section that~\eqref{eq:sequence} is not eventually periodic. Write $\Delta_*$ for the gcd of the absolute values of the nonzero $k$-minors of $D$ and $\omega(n)$ for the number of distinct prime divisors of $n$.
+
+\begin{theorem}[Exception counts]\label{thm:count}
+Exactly one of the following holds, with natural logarithms.
+\begin{enumerate}
+\item $E(x)\sim Cx/\log x$ for a positive rational $C$.
+\item $E(x)\sim C(\log x)^j$ for a positive real $C$ and an integer $1\le j\le\omega(\Delta_*)$.
+\end{enumerate}
+In particular $E(x)=O(x/\log x)$ in every dimension. Both cases occur. Every positive integer $j$ occurs in the second case.
+\end{theorem}
+
+There are two issues in going from density zero to a precise count. We first show that the allocation of large prime factors between two sufficiently large factors is immaterial. We then keep track of small factors exactly, since some of their exponents can be unbounded.
+
+\subsection*{Moving units between the factors}
+\begin{lemma}[Unit transfer]\label{lem:unit}
+Fix a certificate $A,B,s,t,p,q,h$ at $X$ as in~\eqref{eq:certificate}. The factors $A,B$ may be signed, subject to the eventual sign conditions of Section~\ref{sec:spacing}. There is a constant $T$ such that for every unit $u\bmod h$, and all $P_1,Q_1>T$ satisfying
+\[
+             P_1\equiv up,\qquad Q_1\equiv u^{-1}q\pmod h ,
+\]
+the matrix $X+((P_1Q_1-pq)/h)J$ has a nonnegative integral factorization of width $r$.
+\end{lemma}
+\begin{proof}
+Treat a row of $A$ as a column $a_i$, and a column of $B$ as $b_j$. Replace them by
+\[
+ a_i'=a_i+\frac{P_1-p}{h}t,\qquad b_j'=b_j+\frac{Q_1-q}{h}s.
+\]
+Their pairings give exactly the claimed matrix. Fix a positive representative $u$ and put
+\[
+ F_u=I_r+\frac{u-1}{h}ts\tr,\qquad K=F_u\Z^r+\Z t .
+\]
+Since $a_i'-F_u a_i$ is an integral multiple of $t$, we have $a_i'\in K$. Also $b_j'\in K^*$ since $t\tr b_j'=Q_1$ and
+$F_u\tr b_j'=b_j+((uQ_1-q)/h)s$ are integral. It remains to choose a basis of $K$ in which the coordinates of all $a_i'$ and the evaluations of all $b_j'$ are eventually nonnegative.
+
+We use four sets of coordinates defined by
+\[
+ I=\{s_j,t_j>0\},\quad B_0=\{s_j=0<t_j\},\quad
+ C_0=\{t_j=0<s_j\},\quad Z=\{s_j=t_j=0\}.
+\]
+Here $I$ is nonempty since $h>0$. Write $e_j$ for the original coordinate columns. Projection onto $C_0\cup Z$ maps $K$ onto the full integer lattice there, with lifts $F_u e_j$ for $C_0$ and $e_j$ for $Z$. Its kernel projects onto the $I$-coordinates as
+\[
+        L=F_{u,I}\Z^I+\Z t_I,\qquad
+        F_{u,I}=I_{|I|}+\frac{u-1}{h}t_I s_I\tr .
+\]
+Indeed $F_u$ leaves the $C_0\cup Z$ coordinates unchanged and $t$ vanishes there. The kernel of this second projection is exactly $\Z^{B_0}$. To see integrality, if $F_u x+jt$ with $x\in\Z^r$ and $j\in\Z$ is supported on $B_0$, pairing with $s$ gives $u s\tr x+jh=0$. Hence $h\mid s\tr x$. Conversely $F_u e_j=e_j$ for $j\in B_0$.
+
+The content of $s_I\tr$ on $L$ is $\gcd(u\sigma,h)=\sigma$, where $\sigma$ is the gcd of the original entries of $s_I$. Similarly $t_I$ has content $\tau=\gcd_{j\in I}t_j$ in $L$. For the latter assertion, $u t_I=F_{u,I}t_I\in\tau L$ and $\gcd(u,\tau)=1$ give $t_I\in\tau L$. Conversely, if $t_I\in dL$, then $d\mid h$ by pairing with $s_I$. Choose $v$ with $uv\equiv1\bmod h$. We have $F_{v,I}L\subseteq\Z^I$, since $F_{v,I}F_{u,I}=F_{uv,I}$ is integral and $F_{v,I}t_I=vt_I$. Thus $d$ divides all entries of $vt_I$, hence of $t_I$.
+
+After these two contents are removed, the pairing is $h/(\sigma\tau)\ge |I|$ by the original positive entries. Lemma~\ref{lem:positive} gives a basis of $L$ with strictly positive evaluations under $s_I$ and strictly positive coordinates of $t_I$. Lift it to the first kernel, adjoin the $e_j$ on $B_0$, and append the lifts on $C_0\cup Z$ described above. The two projections show that this is a basis of $K$. Subtract large nonnegative integer multiples of the $B_0$ vectors from one lifted $I$ vector. This makes all $B_0$ coordinates of $t$ positive without altering any evaluation by $s$.
+
+The coordinates of $t$ are now positive on $I\cup B_0$, and the $C_0\cup Z$ coordinate forms are unchanged. The evaluations of $s$ are positive on $I\cup C_0$ (on $C_0$ they are $us_j$), and the $B_0\cup Z$ basis vectors are unchanged. The unchanged coordinates of $a_i'$ and evaluations of $b_j'$ were already nonnegative by the certificate condition. All others become nonnegative with $P_1,Q_1$ sufficiently large. Use the coordinates of the $a_i'$ as rows and the evaluations of the $b_j'$ as columns. Taking a maximum over the finitely many units proves the lemma.
+\end{proof}
+
+\subsection*{The possible exceptional integers}
+By Lemma~\ref{lem:convex} there is a rational $\alpha$ with $\rank(M-\alpha J)=k$. It is unique by the bordered minor in~\eqref{eq:border}. Let $d$ be its positive reduced denominator and put
+\[
+      N(c)=d(ac+b+\alpha)=A_0 c+B_1,\qquad
+      A_0=da,\quad B_1=d(b+\alpha).
+\]
+At any certificate the identity $X-(pq/h)J=A(I_r-st\tr/h)B$ gives rank $k$, since $A,B$ have full inner rank. Consequently
+\begin{equation}\label{eq:normal}
+          d\mid h,\qquad h\mid\Delta_*,\qquad pq=(h/d)N(c).
+\end{equation}
+Write $\mathcal L$ for the set of primes dividing $\Delta_*$. Split $N(c)=S R_0'$ uniquely with $S$ supported on $\mathcal L$ and $R_0'$ coprime to $\Delta_*$.
+
+\begin{lemma}\label{lem:rough}
+There is a fixed integer $T\ge2$ such that at every sufficiently large exceptional index either $R_0'\le T^3$ or $R_0'=ez$ with $e\le T$ and $z>T^2$ prime.
+\end{lemma}
+\begin{proof}
+Use the finite union of progressions in the proof of Theorem~\ref{thm:density}, retaining one certificate giving each progression. Take $T$ above all their unit-transfer bounds. On any one progression write $c=c_0+wj$ with $j\ge0$. In the proof of Lemma~\ref{lem:typical}, the local construction works for every $j$ up to the point of selecting a large divisor in a specified unit class. In its notation,
+\[
+       f(j)=(h/d)N(c)=UVR_0,\quad \gcd(R_0,h)=1 .
+\]
+The ratios $P_l/U$ specify a unit $v\bmod h$, with $Uv\equiv p$ and $VR_0 v^{-1}\equiv q$ modulo $h$ by the local equalities. These congruences hold even when $U,V$ are nonunits. For any $b_1b_2=R_0$, the factors $Ub_1,Vb_2$ therefore satisfy the unit-transfer congruences with $u=b_1v^{-1}\bmod h$.
+
+Since $h\mid\Delta_*$ and $UV$ is supported on primes of $h$, we have $R_0'\mid R_0$. Any split of $R_0'$ into two factors exceeding $T$ extends to one of $R_0$ by assigning the remaining factor to either side. Lemma~\ref{lem:unit} then marks the index, because $(f(j)-pq)/h=awj$. Apply Lemma~\ref{lem:split} to $R_0'$.
+\end{proof}
+
+\subsection*{Exact tests on the remaining integers}
+The following finiteness argument needs no bound on how far one must search to obtain a table. For each $d\mid h\mid\Delta_*$ and pair of residues modulo $h$, collect the pairs $(p,q)$ of those residues from certificates with \emph{nonnegative} factors at late marked indices. Retain only the coordinatewise minimal pairs. There are finitely many because increasing first coordinates of incomparable pairs force decreasing second coordinates.
+
+A late index is marked if and only if some $(h/d)N(c)$ splits into two positive factors congruent to and at least as large, respectively, as one retained pair for $h$. Necessity uses Lemma~\ref{lem:minor} and the fact that every pair dominates a minimal one. Sufficiency follows by increasing the two constants by multiples of $h$ in~\eqref{eq:bilinear} from the retained witness. The factors stay nonnegative and~\eqref{eq:normal} gives the required index.
+
+Increase $T$ to exceed all retained coordinates and $L=A_0\Delta_*$. Lemma~\ref{lem:rough} still holds by its proof. Membership of $N$ in the sampled progression, and of its index in $P$, is determined by $N\bmod L$ once $N$ is large, since $P$ has period dividing $\Delta_*$. Given a prime factorization of $N$, the exact test above can be performed with finitely many states. For each $h$ start from the ordered pair $(1,1)$, and first process the prime factors of $h/d$, with multiplicity. Process each further prime factor of $N$ by assigning it to either factor. Keep the set of all resulting tuples
+\[
+          \big(p\bmod h,\ q\bmod h,\ \min(p,T),\ \min(q,T)\big).
+\]
+Multiplication by a prime updates the residues and capped sizes exactly, so merging equal tuples loses no information. Also keep $N\bmod L$ separately.
+
+Consider separately each possible bounded $R_0'$ and each possible $e$ in Lemma~\ref{lem:rough}, all coprime to $\Delta_*$. In the latter case impose $ez>T^3$ to keep the alternatives disjoint. The prime $z$ is unique and its action is fixed by its reduced class modulo $L$, since $z>T^2$. Process the primes of $S=\prod_{l\in\mathcal L}l^{n_l}$ in fixed order. On a finite state space the powers of a fixed transition map are eventually periodic as maps. Hence each $n_l$ admits a finite disjoint partition into singletons and arithmetic progressions extending to infinity, on each of which its action is constant. Taking products gives finitely many disjoint boxes of exponents. For each fixed choice of the other data, each box either yields only exceptions or yields none, apart from a finite initial segment. This procedure tests the complement of the full union of possible witnesses, including overlaps.
+
+\subsection*{Counting the boxes}
+\begin{proof}[Proof of Theorem~\ref{thm:count}, apart from realization]
+Consider first an accepted box with $R_0'=ez$ and one reduced class for $z\bmod L$. For each fixed $U=eS$, the prime number theorem in arithmetic progressions \cite[\S11.3]{MV} counts primes up to $(A_0x+B_1)/U$ with contribution asymptotic to
+\[
+                \frac{A_0}{\varphi(L)U}\,\frac{x}{\log x}.
+\]
+The fixed lower cutoffs on $z$ do not change this asymptotic. For $U\le\sqrt x$, the normalized count is bounded by a constant times $1/U$ using $\pi(y)=O(y/\log y)$. The reciprocals are summable, since the exponents range over finitely many primes. For $U>\sqrt x$ with $U\le A_0x+B_1$ there are $O((1+\log x)^{|\mathcal L|})$ possible values of $U$, each contributing $O(\sqrt x)$ before normalization. This proves termwise summation is valid. The sum of reciprocals in the box is rational by geometric series. Thus any such box gives the first alternative with positive rational leading constant after summing all such boxes.
+
+For a fixed bounded $R_0'$ consider a box with $j$ free exponents $n_l=b_l+d_l i_l$, $i_l\in\N$. If $j=0$ it contributes at most one integer. Otherwise we count points satisfying
+\[
+              \sum_{l\ \mathrm{free}} d_l i_l\log l\le\log x+O(1).
+\]
+The count is asymptotic to $(\log x)^j/(j!\prod_{l\ \mathrm{free}}(d_l\log l))$, where the product is of the weights $d_l\log l$. Indeed the union of the unit cubes based at admissible integer points contains this simplex and is contained in the simplex obtained by increasing its right side by the sum of the weights. These contributions are negligible in the first alternative. If no box with a free prime occurs, infinitely many exceptions are required by nonperiodicity. The largest $j$ among the remaining accepted boxes is therefore positive and gives the second alternative. Section~\ref{sec:realization} supplies the examples.
+\end{proof}
+
+\subsection*{A sharper restriction at lower rank two}
+\begin{corollary}\label{cor:onelog}
+Suppose the lower rank is two. The only possible exponent in the logarithmic alternative of Theorem~\ref{thm:count} is $j=1$. In this case $\alpha$ is integral, and in the notation of Corollary~\ref{cor:direct} the product $d(u)d(v)$ is a positive power of a single prime $l$. Apart from finitely many exceptions, every exceptional $N$ has the form $e l^i$ with $e$ in a fixed finite set. The coefficient of $\log x$ is a positive rational multiple of $1/\log l$.
+\end{corollary}
+\begin{proof}
+First let $d>1$. Factor the integral rank-one matrix $d(M-\alpha J)$ as $muv\tr$ with primitive integral $u,v$. All entries are congruent to the same unit modulo $d$, since $\alpha$ has reduced denominator $d$. Thus $m$, the $u_i$ and the $v_j$ are units modulo $d$, with the $u_i$ constant modulo $d$ and likewise the $v_j$. Also $N=N(c)$ is a unit modulo $d$ and $N+mu_iv_j\equiv0\bmod d$.
+
+To avoid any assumption on divisors at a particular mark, work first at an auxiliary integer $N_*=p_*q_*$ with positive $p_*\equiv-u_1\bmod d$, $q_*\equiv mv_1\bmod d$. For $(N_*J+muv\tr)/d$, take as factor row and column
+\[
+ \frac{1}{d}\big(p_*+u_i,(d-1)p_*-u_i\big),\qquad
+ \frac{1}{d}\big(q_*+(d-1)mv_j,q_*-mv_j\big)\tr .
+\]
+These are integral with $s=(1,1)\tr$, $t=(1,d-1)\tr$ and constants $p_*,q_*,h=d$ in~\eqref{eq:certificate}. The two directions are positive, so signs can be restored. The proof of Lemma~\ref{lem:unit} uses only the certificate identities and signs, and applies to this auxiliary matrix whether or not it lies on the sampled progression. Any splitting $N=PQ$ has both factors units modulo $d$ and $PQ\equiv p_*q_*\bmod d$. Hence if $P,Q$ are sufficiently large, unit transfer gives width two. By Lemma~\ref{lem:split}, all late exceptions have $N=ez$ with $e$ bounded and $z$ prime. Infinitely many such exceptions require a box with a free prime in the counting proof, since eventually $z\notin\mathcal L$ and the part of $N$ coprime to $\Delta_*$ is unbounded. This is the first alternative.
+
+For integral $\alpha$, Theorem~\ref{thm:shortlist} and Corollary~\ref{cor:sample} settle the case $d(u)=d(v)=1$. Otherwise take any prime $l\mid d(u)$, transposing if needed. The factorization at the end of Corollary~\ref{cor:direct}, with fixed auxiliary $p_*\equiv-u_1\bmod l$ and arbitrary positive $q_*$, gives a certificate for $p_*q_*J+muv\tr$ with $s=(1,1)\tr$, $t=(1,l-1)\tr$ and constants $p_*,lq_*,h=l$. Lemma~\ref{lem:unit} therefore gives width two at $N=PQ$ whenever $l\nmid P$ and both factors exceed a constant $T'$. Indeed the required new constants are $P,lQ$, with the second congruence automatic.
+
+Write $N=l^i R$ with $l\nmid R$. If $l^i>T'$, an exception needs $R\le T'$. If $l^i\le T'$, a split of $R$ into two factors larger than $T'$ would suffice. By Lemma~\ref{lem:split} this latter case gives only bounded $N$ or a bounded multiple of a prime. In the logarithmic alternative only finitely many such exceptions can occur, by the same free-prime argument. Thus all late exceptions have bounded part coprime to $l$. Two distinct choices of $l$ would bound $N$ itself, which is impossible. In the counting boxes only the exponent of this one prime can then vary without bound. Each infinite progression of exponents contributes $1/(d_l\log l)$ to the leading coefficient.
+\end{proof}
+
+\section{Sharp dimensions for logarithmic growth}\label{sec:realization}
+
+The prime matrix~\eqref{eq:prime} realizes the first alternative of Theorem~\ref{thm:count}. The second gives another way to read a lower bound on both dimensions from the sequence. Let $p_i$ be the $i$th prime in increasing order and write $m_j=p_1\cdots p_j$.
+
+\begin{theorem}[Sharp dimension for a logarithmic exponent]\label{thm:logdimension}
+If $E(x)\sim C(\log x)^j$ with $C>0$ and $j\ge1$ for a nonperiodic sequence~\eqref{eq:sequence}, then
+\[
+        r>m_j/2,\qquad \min(u,v)\ge 2+m_j/2 .
+\]
+Each bound is attained for every $j$ by a strictly positive square matrix with consecutive shifts. In particular the least orders for exponents one, two and three are $3,5,17$.
+\end{theorem}
+
+\begin{proof}[Proof of the lower bound]
+For $j=1$ use $r\ge2$. For $j\ge2$ take a box with $j$ unbounded exponents in the counting proof. Advancing all $j$ exponents together gives a sequence of exceptional indices along which $N(c)$ is divisible by arbitrarily high powers of each prime in a common set $S$ of size $j$. All these primes divide $\Delta_*$. Pass to an infinite subsequence in one class modulo $\Delta_*$. This class lies in $P$, whose period divides $\Delta_*$. Hence the class has arbitrarily late marks. Choose one such mark $c_0$ and minimize $h$ over certificates at that fixed mark, allowing signed factors as in Section~\ref{sec:spacing}. Keep this one certificate throughout the subsequence and use $p,q,h$ for its constants. In particular every $l\in S$ divides $N(c_0)$.
+
+We claim every $l\in S$ divides $h$. Otherwise use the local decomposition from Lemma~\ref{lem:rough} for this fixed certificate and the exceptional subsequence past $c_0$. It applies since $w\mid h\mid\Delta_*$. Write
+\[
+           (h/d)N(c)=UVR_0 .
+\]
+Every allocation of $R_0$ between $U$ and $V$ satisfies the congruences of Lemma~\ref{lem:unit} for some unit. Since $l\nmid h$, its entire prime power $l^\nu$ in $N(c)$ belongs to $R_0$. Both $l^\nu$ and $UV(R_0/l^\nu)$ tend to infinity, the latter because $S$ contains a second prime. First assign $R_0/l^\nu$ to $U$, then give $l^\nu$ to the smaller of the two resulting factors. Both final factors tend to infinity. Unit transfer marks these exceptions, a contradiction.
+
+Now $l\mid h$ and $l\mid pq$ by~\eqref{eq:normal}. The proof of Lemma~\ref{lem:descent} uses only $l\mid h$ and $l\mid q$ for the enlargement there, and transposition covers $l\mid p$. Hence $h/l<r$ for every $l\in S$. Using the smallest prime of $S$ gives
+\[
+        r> h/\min S\ \ge\prod_{l\in S\setminus\{\min S\}}l
+                    \ \ge\ p_2\cdots p_j .
+\]
+Both dimensions are at least $r+1$ since the larger rank recurs.
+\end{proof}
+
+\begin{proposition}\label{prop:alllogs}
+For every $m\ge2$ with least prime divisor $l$, set $k=m/l$, $r=k+1$. There is a strictly positive integral matrix of order $k+2$ with ordinary rank $r$ at every shift, $P=\Z$, and $E(x)\sim C_m(\log x)^{\omega(m)}$ with $C_m>0$.
+\end{proposition}
+\begin{proof}
+Write $e_i$ for the coordinate rows of length $k$. Let $V$ have rows $0,e_1,\ldots,e_k,-\1\tr$. Set
+\[
+ b_1=m e_1,\qquad b_i=e_i-i e_1\quad(2\le i\le k).
+\]
+Let $U$ have the $k+2$ rows
+\[
+        e_1,\qquad e_1+b_i\quad(1\le i\le k),\qquad
+        e_1-\sum_{i=1}^k b_i .
+\]
+The rows of each matrix are distinct and zero is interior to each row hull. For $U$ the last $k+1$ rows form a simplex. Give the last row weight $t=(1+1/m)/(k+1)$, the row $e_1+b_1$ weight $t-1/m>0$, and all other simplex vertices weight $t$. Their barycentre is zero. The rows of $U$ generate $\Z^k$, and their differences generate exactly the kernel of
+\[
+           \chi(y)=\sum_{i=1}^k i y_i \pmod m .
+\]
+Indeed the $b_i$ lie in this kernel and $[\Z^k:\sum_i\Z b_i]=m$ by the determinant. The kernel has the same index since $\chi$ is onto.
+
+Use $X_N=NJ+UV\tr$, $N=H+1+c$, where $H$ is the largest sum of absolute entries of a row of $U$. It is positive since $UV\tr\ge-HJ$. The augmented matrices $[\1\ U]$ and $[\1\ V]$ have full column rank, so $\rank X_N=r$. The number of columns gives width at most $r+1$.
+
+\emph{Necessity.} In any width-$r$ product $X_N=AB$, the row space forces
+\[
+                  B=q s\1\tr+FV\tr ,
+\]
+where the zero row and coordinate rows of $V$ give integral constant column and integral $F$. The constant column is strictly positive because it is a positive weighted average of all columns of $B$ by interiority, and $B$ has no zero row. Extract its gcd $q$, so $s$ is primitive positive. Coefficient comparison gives $AF=U$ and $As=p\1$ with $p=N/q$ integral. A positive weighted average of all rows of $A$ annihilates $F$, so its one-dimensional left kernel has a primitive positive integral generator $t\tr$. Put $h=t\tr s\ge r$.
+
+The map from integral rows $x$ to $xF$ is onto $\Z^k$ since its image contains the rows of $U$. Its kernel is $\Z t\tr$. Hence
+\[
+        \psi(xF)=xs\bmod h
+\]
+is a well-defined surjective character to $\Z/h\Z$, by primitivity of $s$. It takes the common value $p$ on the rows of $U$. It factors through $\chi$, so $h\mid m$. But $h\ge k+1$ exceeds every proper divisor of $m$, giving $h=m$. Since the rows of $U$ generate, $p$ is a unit modulo $m$. If $p=1$, every row of $A$ would be a coordinate row by $As=\1$ and $s>0$. This permits at most $r$ distinct rows of $AF=U$, whereas there are $r+1$. Thus $N$ must have a divisor $p>1$ coprime to $m$.
+
+\emph{Sufficiency above a fixed threshold.} Suppose $N=pq$, $\gcd(p,m)=1$, $q\ge1$. For $1\le i\le k$ let $r_i$ represent $pi\bmod m$ in $\{1,\ldots,m-1\}$. These representatives are distinct. Sort them as
+\[
+        0=z_0<z_1<\cdots<z_k<z_{k+1}=m,\qquad
+        z_{\pi(i)}=r_i,\quad s_j=z_j-z_{j-1}\ (1\le j\le r).
+\]
+With $f_j$ the coordinate columns of length $r$, take $F$ to have column $i$ equal to $f_{\pi(i)}-f_{\pi(i)+1}$. Then $B=qs\1\tr+FV\tr\ge0$, since $s_j\ge1$ and the sum of the columns of $F$ telescopes to $f_1-f_r$. For each row $y$ of $U$, solve $xF=y$ by successive differences. Integral solutions exist and differ by constant integral rows. They satisfy
+\[
+        xs-mx_r=\sum_{j=1}^k z_j(x_j-x_{j+1})
+        =\sum_i r_i y_i\equiv p\chi(y)\equiv p\pmod m .
+\]
+Since $\sum s_j=m$, add a constant to make $xs=p$. The entries of $x$ differ by at most $H$ and their weighted average is $p/m$, so all are nonnegative once $p\ge mH$. These rows form $A$ with $As=p\1$, $AF=U$, as required.
+
+\emph{Counting.} Every $N$ supported on the prime divisors of $m$ fails to have width $r$. Conversely any failure has coprime part less than $mH$, by using that whole part for $p$. The simplex count of Section~\ref{sec:counting} bounds the number of failures above and below by positive constant multiples of $(\log x)^{\omega(m)}$. Thus they have density zero but are infinite, so $P=\Z$ and the sequence is not eventually periodic. The alternatives already proved in Theorem~\ref{thm:count} give the claimed asymptotic.
+\end{proof}
+Taking $m=m_j$ proves sharpness in Theorem~\ref{thm:logdimension} and completes the realization in Theorem~\ref{thm:count}.
+
+\begin{example}
+For $m=2$ we recover Proposition~\ref{prop:powers} up to row and column permutations. For $m=6$ the construction gives
+\[
+ \bvec{8&9&8&8&7\\8&15&8&8&1\\8&7&9&8&8\\8&6&8&9&9\\8&8&7&7&10}.
+\]
+Every shift with $8+c=2^i3^j$ has integer rank five. The other exceptions, if any, have part coprime to six below $42$. The exception count is asymptotic to a positive constant times $(\log x)^2$. No matrix with four rows or four columns can have this growth, even after affine sampling.
+\end{example}
+
+\section{The symmetric question and lower rank two}\label{sec:sym}
+We impose symmetry on the input alone. The two factors are independent. Let
+$n_{\rm sym}^{\,1}(j)$ be the least order in the logarithmic alternative of
+Theorem~\ref{thm:count} for strictly positive symmetric integral matrices
+under consecutive shifts. Let $n_{\rm sym}^{\,\mathrm{aff}}(j)$ allow any
+sampling in~\eqref{eq:sequence}. The distinction matters already in order three.
+
+\begin{theorem}[Symmetric dimensions]\label{thm:sym}
+For $j=1$ the two minima are respectively four and three. For $j\ge2$,
+\[
+ n_{\rm sym}^{\,1}(j)=n_{\rm sym}^{\,\mathrm{aff}}(j)=2+m_j .
+\]
+More precisely, if $j\ge2$ and a maximal logarithmic box has free primes
+$S$, then $r>\prod_{\ell\in S}\ell$. For every set of at least two primes
+this last bound is attained with those free primes and consecutive shifts.
+\end{theorem}
+
+We prove the first obstruction and the sampled example here. The next
+section proves the bound for several primes. Section~\ref{sec:face}
+constructs all remaining examples, including order four.
+
+\subsection*{Consecutive shifts and arithmetic progressions}
+Can a symmetric matrix of order three exhibit logarithmic growth?
+Theorem~\ref{thm:f13} rules this out for consecutive shifts, in fact
+for every symmetric input of lower rank two. The example following
+Proposition~\ref{prop:f14} shows how a progression of step four changes
+the answer.
+
+Suppose for now that the logarithmic alternative holds at lower rank
+two. Corollaries~\ref{cor:direct} and~\ref{cor:onelog} force
+\begin{equation}\label{eq:twosym}
+ X_N=NJ+\mu uu\tr,\quad N=ac+B,\quad
+ \mu\in\Z\setminus\{0\},\qquad D_u=d(u)=\ell^\kappa,\quad \kappa\ge1,
+\end{equation}
+where $u$ is primitive and takes both signs. Indeed symmetry makes the
+two primitive vectors proportional, hence equal up to sign. The offset
+$\alpha$ is integral and $B=b+\alpha$. Also $P=\Z$. At least three
+distinct values occur, since two distinct rows suffice as generators if
+there are only two. Thus $S=\max u-\min u\ge2D_u$ and $\ell\nmid u_1$.
+This establishes the general reduction, including repeated coordinates.
+A symmetric matrix of order three in the nonperiodic setting necessarily
+has $r=2$, by Lemma~\ref{lem:width} and the order bound. No assumption on
+the distance between an adjacent pair has been made.
+
+\begin{lemma}[Exact coefficient test]\label{lem:twoexact}
+Let $N>0$ and $X_N\ge0$ have the form in~\eqref{eq:twosym} with $u$
+primitive of both signs. The following test works with any $D_u\ge1$.
+Width two is possible exactly when there are primitive positive columns
+$s,t$ of length two, positive integers $p,q$ and nonzero signed integers
+$g,f$ such that, with $K(x_1,x_2)\tr=(x_2,-x_1)\tr$,
+\begin{gather}
+ h=t\tr s\ge2,\qquad pq=hN,\qquad gf=\mu h,\qquad
+ h\mid |\mu|D_u^2,\quad h\mid gD_u,\quad h\mid fD_u,\label{eq:twoid}\\
+ a_i=(pt+gu_iKs)/h,\qquad b_i=(qs+fu_iKt)/h
+                  \quad\text{belong to }\N^2\text{ for all }i.\label{eq:tworows}
+\end{gather}
+Here $a_i$ is the transpose of a factor row, $b_i$ a factor column. Moreover
+\[
+       (p,h)=(g,h),\quad (q,h)=(f,h),\qquad
+       ph\ge |g|s_1s_2 S,\quad qh\ge |f|t_1t_2 S ,
+\]
+where parentheses denote gcds.
+\end{lemma}
+\begin{proof}
+The spaces of the factors are prescribed by $\1,u$, since the rank is two.
+Write $a_i=a_0+u_i a$, $b_i=b_0+u_i b$ with rational coefficients.
+Both constant vectors are strictly positive by averaging with positive
+weights giving average slope zero, and by full rank. Write them as
+positive multiples of primitive $t,s$ respectively. Comparing the four
+coefficients gives $a_0\tr b_0=N$, $a\tr b_0=a_0\tr b=0$,
+$a\tr b=\mu$. The integers $a_i\tr s=p$ and $t\tr b_i=q$ give the
+constant terms in~\eqref{eq:tworows}. Orthogonality gives the other
+terms, initially with rational $g,f$. Since $g u_i Ks$ and $f u_i Kt$
+are integral, primitivity gives $g,f\in\Z$. Differences give the two
+divisibilities by $h$, whose product gives $h\mid |\mu|D_u^2$.
+The dot products give $pq=hN$, $gf=\mu h$, and prove the converse.
+Reducing the first numerator modulo $h$, the gcd with $h$ of all entries
+over all $i$ is the same for $pt$ and $gu_iKs$, giving the first gcd
+identity. The second follows in the same way. For $g>0$ we need
+$pt_1\ge g s_2(-\min u)$ and $pt_2\ge g s_1\max u$.
+Multiply by $s_1,s_2$ and add. Changing sign exchanges the extremes.
+Transposition gives the last inequality.
+\end{proof}
+
+\begin{lemma}[One unit]\label{lem:oneunit}
+In~\eqref{eq:twosym} suppose $\ell\mid N$ and $(N,|\mu|)=1$.
+If width two occurs, after transposition if necessary
+\[
+     h\ge2,\quad h\mid D_u,\quad (p,\ell)=1,\quad p\mid N,\quad
+     g\mid\mu,\qquad f=h\mu/g .
+\]
+With three or more distinct values of $u$ one has $p>1$.
+\end{lemma}
+\begin{proof}
+For any prime $l\ne\ell$ with $l^a\parallel h$, $a>0$, the power $l^a$ divides both $g$ and $f$, hence
+both $p$ and $q$ and so also $N$ to at least that power. It divides
+$|\mu|$ as well, a contradiction. Put $h=\ell^e$. The valuations of
+$g,f$ sum to $e$, whereas those of $p,q$ sum to more than $e$. The gcd
+identities show the two pairs of valuations agree when capped at $e$.
+One capped valuation is therefore $e$ and the other zero. Orient so $p$
+is a unit. Then $h\mid D_u$ by $h\mid gD_u$, and $h\mid f$ and $h\mid q$.
+If $p=1$, each $a_i$ with $a_i\tr s=1$ must be a coordinate vector.
+There are too few such vectors.
+\end{proof}
+
+\begin{proposition}[An even-parameter criterion]\label{prop:f14}
+Let $u$ consist of three distinct odd entries of both signs with some pair
+differing by two. Set $H=\max_i|u_i|$. For even $N>0$, $NJ+uu\tr$
+admits a width-two product over $\N$ exactly when $N=pQ$ with $p$ odd and $p,Q\ge H$.
+The same test holds for $NJ-uu\tr$, an extension of the positive-sign statement.
+\end{proposition}
+\begin{proof}
+Here $D_u=2$ and $u$ is primitive. Lemma~\ref{lem:oneunit} forces
+$h=2$, $s=t=\1$, $g=\pm1$, $f=\pm2$, $q=2Q$.
+The inequalities in~\eqref{eq:tworows} are exactly the two asserted bounds.
+Conversely take $g=1$, $f=2\mu$ in those formulas. Oddness gives integrality.
+\end{proof}
+
+For $u=(-1,1,3)\tr$ consider the positive matrix
+\[
+ M=8J+uu\tr=\bvec{9&7&5\\7&9&11\\5&11&17}.
+\]
+At $M+4cJ$ write $N=4(c+2)$. If $N$ has odd part greater than one,
+take this part as $p$ and the full power of two as $Q\ge4$. The factor
+rows are $((p+u_i)/2,(p-u_i)/2)$ and columns are $(Q+u_i,Q-u_i)\tr$.
+If $N$ is a power of two there is no such divisor. Hence the integer
+rank is three exactly at
+\[
+        c=2^i-2\quad(i\ge1),\qquad E(x)=\lfloor\log_2(x+2)\rfloor .
+\]
+The failures are infinite of density zero, so $P=\Z$ and the sequence is
+nonperiodic. Order two is impossible because $r\ge2$ and $r+1$ recurs.
+Under consecutive shifts of this same $M$, all sufficiently large $N=2z$
+with $z$ an odd prime fail the test.
+
+\begin{theorem}[Consecutive symmetric shifts at lower rank two]\label{thm:f13}
+For consecutive symmetric shifts with $r=2$ and a nonperiodic sequence,
+$E(x)\sim Cx/\log x$ with $C>0$ rational.
+\end{theorem}
+\begin{proof}
+Assume the logarithmic alternative and use~\eqref{eq:twosym}. If
+$\ell\mid\mu$, every sufficiently large exceptional $N$ would have
+the form $e\ell^i$ with $e$ bounded, by Corollary~\ref{cor:onelog}.
+Such integers admit splits $N=\ell UV$ with both $U,V$ tending to infinity.
+Use $h=\ell$, $s=\1$, $t=(1,\ell-1)\tr$, $p=\ell U$, $q=\ell V$,
+$g=\ell$, $f=\mu$ in Lemma~\ref{lem:twoexact}. This marks them all.
+This exclusion also holds after affine sampling.
+
+Now $\ell\nmid\mu$. If $\ell=2$, take $N=2z$ for a sufficiently large
+odd prime $z\nmid\mu$. Lemma~\ref{lem:oneunit} forces $p=z$ and $q=2h$.
+The second spread inequality gives
+\[
+ 2D_u\ \ge\ 2h\ \ge\ |\mu/g|\,t_1t_2 S\ \ge\ 2D_u .
+\]
+Thus $t_1=t_2=1$, $|f|=h$ and equality holds in both component bounds
+on $b_i$. Consequently $2s_1,2s_2$ are the two extremes $-\min u,\max u$
+in some order. Both extremes are odd, a contradiction.
+
+For odd $\ell$, choose a large prime $N=z\nmid\mu D_u$ with
+$z\not\equiv-\mu u_1^2\bmod\ell$. Such reduced classes exist. The first
+argument of Lemma~\ref{lem:oneunit} again gives $h=\ell^e$. Orient so
+$z\mid q$. Then $p\mid h$, $q=(h/p)z$, $p\mid g$ and $(h/p)\mid f$
+by the gcd identities. Hence $h\ge S\ge2D_u$ by the first spread
+inequality. Since $h\mid gD_u,fD_u$, both $g$ and $f$ are divisible by
+$\ell$, and so are $p$ and $h/p$. Write $g=p g_0$ and $f=(h/p) f_0$.
+Dividing the two numerators in~\eqref{eq:tworows} by $p$ and $h/p$
+respectively and reducing modulo $\ell$ gives
+\[
+     t\equiv-g_0u_1 Ks,\qquad z s\equiv-f_0u_1 Kt .
+\]
+Since $K^2=-I$, $g_0 f_0=\mu$ and $s$ is primitive, this forces the
+excluded residue for $z$. In both cases the prime number theorem for
+fixed progressions supplies $\gg x/\log x$ failures in $P=\Z$.
+Theorem~\ref{thm:count} now proves the assertion.
+\end{proof}
+
+\subsection*{An effective test for every sample in the remaining family}
+The next result distinguishes an absent prime tail from a prime tail
+that has simply not been seen yet. It also gives the exact leading
+constant without an unknown table of minimal witnesses.
+
+\begin{proposition}\label{prop:sampletest}
+Assume~\eqref{eq:twosym}, at least three distinct entries, and
+$\ell\nmid\mu$. Put $H=\max_i|u_i|$ and choose an integer
+$T\ge\max(2,\ell H,|\mu|(\ell-1)H)$. Apart from a finite prefix all
+failures of width two are given by the following disjoint tests.
+\begin{enumerate}
+\item For $1\le e\le T^2$ test $N=ez$ with $z$ a large prime. Use
+$L=\operatorname{lcm}(a,|\mu|D_u^2)$. For each reduced class of $z\bmod L$
+with $ez\equiv B\bmod a$, try all $h,s,t,g,f$ in~\eqref{eq:twoid}
+subject to $gf=\mu h$ and the stated shape and divisibility conditions.
+Try each $p\mid he$ and set $q=(he/p)z$. Keep the class as a failure
+if no choice passes~\eqref{eq:tworows}, testing $b_i$ only for integrality.
+Each kept class contributes $a/(e\varphi(L))$ to the coefficient of
+$x/\log x$.
+\item For $1\le e<T$ coprime to $\ell|\mu|$, test $N=e\ell^i$ at large $i$.
+Use the restrictions of Lemma~\ref{lem:oneunit}, take $p\mid e$ and
+$q=hN/p$, and test only $a_i$ in~\eqref{eq:tworows} (with the row index
+independent of the exponent). If no choice works, retain all large
+exponents satisfying $e\ell^i\equiv B\bmod a$. Each retained tail of
+one class modulo a period $d$ of this condition contributes $1/(d\log\ell)$
+to the coefficient of $\log x$.
+\end{enumerate}
+If any prime class survives, its group of tests gives the leading
+term. Otherwise the second test gives the leading term, or the sample
+is eventually of width two if both tests are empty.
+\end{proposition}
+\begin{proof}
+Write $N=\ell^i R$, $(R,\ell)=1$. Whenever $N=pQ$ with $p,Q\ge T$
+and $(p,\ell)=1$, choose $s=\1$, $h=\ell$, $g=1$, $f=\mu\ell$,
+$q=\ell Q$, and $1\le t_1<\ell$ representing $-u_1/p\bmod\ell$,
+$t_2=\ell-t_1$. The numerators are divisible and the bounds ensure
+nonnegativity. If $\ell^i<T$ and $R>T^3$, a failure therefore requires
+$R=e'z$ by Lemma~\ref{lem:split}, $e'\le T$, giving the first list.
+If $\ell^i\ge T$, a failure needs $R<T$. If a prime $l\mid(R,|\mu|)$
+exists, split $N=lUV$ with $U,V$ large using powers of $\ell$ on both
+sides. The integral construction at the start of the preceding proof
+with $l$ in place of $\ell$ works. This leaves precisely the candidates
+of the second list.
+
+In the first list transpose to put the large prime in $q$. All remaining
+choices are finite, integrality depends only on the class, and the large
+factor makes the omitted inequalities automatic. In the second list
+the omitted column is automatically integral and eventually positive.
+The powers modulo $a$ are eventually periodic by finiteness. Distinct
+large-prime representations are disjoint by unique factorization, and
+the second list has bounded prime support. Counting as in
+Corollary~\ref{cor:sample} and counting the exponent progressions proves
+the formulas. In either infinite case the failures have density zero,
+so $P=\Z$ and they are exactly the exceptions on the tail.
+\end{proof}
+
+For each such family, allowing $N$ to range over all sufficiently large
+integers, we can choose a progression with logarithmic growth. Restrict to
+multiples of a fixed $\ell^b\ge T$, starting late enough for positivity.
+There is no prime tail by the splitting argument with $\ell^i\ge T$,
+and the pure powers all fail by Lemma~\ref{lem:oneunit}. Together with
+the reductions above, this characterizes which symmetric families at
+lower rank two can exhibit logarithmic growth on \emph{some} sample.
+
+
+\subsection*{Which residue classes occur?}
+We ask whether the remaining slope choices can fill gaps left by the simplest slopes
+on $N=\ell z$ for prime $z$. The proof of Theorem~\ref{thm:f13} bypassed
+this question for odd $\ell$ by using $N=z$. We now answer it directly.
+Even the choice of a smaller pairing or a different divisor of the
+multiplicity cannot enlarge the following interval.
+
+\begin{proposition}[Exact interval on prime multiples]\label{prop:interval}
+Assume~\eqref{eq:twosym}, with at least three distinct entries of $u$
+and $\ell\nmid\mu$. Write $D=D_u$, $\varepsilon=\operatorname{sgn}(\mu)$,
+$L=-\min_i(\varepsilon u_i)$, $R=\max_i(\varepsilon u_i)$,
+$H=\max(L,R)$. For any $Q=\ell^a$, $a\ge1$, and any prime
+$z>|\mu|H\max(D,H)$, let $c_z$ be the integer in $\{1,\ldots,D-1\}$
+satisfying
+\[
+                 c_z|\mu|u_1\equiv z\pmod D.
+\]
+Then $X_{Qz}$ has width two precisely when
+\[
+                \left\lceil L/Q\right\rceil\le c_z
+                     \le D-\left\lceil R/Q\right\rceil .
+\]
+The threshold for $z$ is uniform in $a$. All reduced residue classes
+of $z$ pass exactly when $Q\ge H$. In particular $Q=\ell$ always
+misses a reduced class.
+\end{proposition}
+\begin{proof}
+The size condition ensures strict positivity. Apply
+Lemma~\ref{lem:oneunit} to $N=Qz$. After orientation, $p=z$ since
+$p>1$ divides $Qz$ and is prime to $\ell$. Thus $q=hQ$ and $h\mid D$.
+Interchanging the two inner coordinates if needed makes $g>0$, since
+the interchange reverses both signs in the terms involving $K$.
+Put $v=|\mu|/g$, a positive integer. Then $f=\varepsilon hv$.
+Writing $c=c_z$, integrality of the first factor in~\eqref{eq:tworows}
+at $u_1$ yields
+\[
+             s_1\equiv t_2vc,\qquad
+             s_2\equiv t_1v(D-c)\pmod h ,
+\]
+because $g u_1$ is a unit modulo $h$ and $h\mid D$.
+The crucial point is $0<s_i<h$, a consequence of $t\tr s=h$ with
+both directions strictly positive. The two right sides are positive
+representatives of the indicated classes. Consequently
+\[
+     s_1\le t_2 v c,\qquad s_2\le t_1 v(D-c).
+\]
+On the other hand, the extreme entries of the second factor require
+$Q s_1\ge v t_2 L$ and $Q s_2\ge v t_1 R$.
+Cancelling the common factors gives the required interval independently
+of all the slopes.
+
+Conversely take $h=D$, $p=z$, $q=DQ$, $g=|\mu|$, $f=\varepsilon D$,
+$t=(1,1)\tr$ and $s=(c,D-c)\tr$. The two directions are primitive
+since $c$ is a unit modulo $D$. The factor rows and columns are
+\[
+ a_i\tr=\frac1D\big(z+|\mu|u_i(D-c),\ z-|\mu|u_i c\big),
+ \qquad b_j=\binom{Qc+\varepsilon u_j}{Q(D-c)-\varepsilon u_j}.
+\]
+The congruence, the bound on $z$ and the interval ensure integrality
+and nonnegativity. Multiplication gives $Qz+\mu u_i u_j$.
+
+As $z$ runs over reduced classes, so does $c$. Both $1$ and $D-1$
+are units, possibly equal. They test the two endpoints, proving the
+claim about $H$. Finally $L+R\ge2D$ and $\ell\nmid LR$, so
+$H>D\ge\ell$. This excludes at least one class at $Q=\ell$.
+\end{proof}
+
+For consecutive $N$ the number of failures with $N=Qz\le x$ for each
+fixed $Q$ is
+\[
+  \frac{\#\{c\in(\Z/D\Z)^\times:\ Qc<L\ \text{or}\ Q(D-c)<R\}}
+       {Q\varphi(D)}\,\frac{x}{\log x}+o(x/\log x),
+\]
+using representatives $1\le c<D$ and the prime number theorem in fixed
+progressions. At $Q=\ell$ the coefficient is positive. This gives a
+second proof of the prime obstruction for $\ell\nmid\mu$, simultaneously
+for even and odd primes. For $u=(-1,1,3)\tr$, $\mu=1$, the sole class
+fails at $Q=2$ and passes at $Q=4$, exactly the change behind the
+sampled example.
+
+\section{Symmetry permits independent transpositions at primes}\label{sec:switch}
+
+The reason for the larger bound is arithmetic. Transposing an entire
+factorization exchanges $p$ and $q$. Symmetry permits this exchange at
+just one prime, leaving the other primes undisturbed, provided the
+pairing is large enough to recover positive coordinates. We include
+the integral gluing argument.
+
+For a prime $l$ write $\Z_{(l)}$ for rationals with denominator prime
+to $l$. A local lattice is the span of a rational basis over this ring.
+Its dual uses the ordinary dot product with values in $\Z_{(l)}$.
+Suppose local lattices $K_l$ equal $\Z_{(l)}^r$ except at finitely many
+primes. There is a rational lattice $K$ whose localizations are exactly
+these $K_l$, and membership in $K$ or its dual may be tested locally.
+Indeed choose $D>0$ with
+$D\Z_{(l)}^r\subseteq K_l\subseteq D^{-1}\Z_{(l)}^r$ at every prime,
+using the denominators of basis matrices and their inverses. In
+$D^{-1}\Z^r/D\Z^r\simeq(\Z/D^2\Z)^r$ prescribe the subgroup in each
+prime component given by $K_l/D\Z_{(l)}^r$. The Chinese remainder
+theorem gives their product. Its preimage works, and the dual assertion
+follows by testing integrality of dot products. A vector or functional
+primitive everywhere locally is primitive globally.
+
+\begin{lemma}[Local transposition]\label{lem:switch}
+Let $X=AB$ be symmetric of rank $r$ with a certificate
+as in~\eqref{eq:certificate}, possibly signed, and $h\ge r$.
+For each $l^e\parallel h$ choose $(p_l,q_l)$ to be either $(p,q)$
+or $(q,p)$, independently. If $P_1,Q_1$ are sufficiently large positive
+integers with
+\[
+  P_1\equiv u_l p_l,\qquad Q_1\equiv u_l^{-1}q_l
+                       \pmod {l^e}\qquad(l^e\parallel h)
+\]
+for local units $u_l$, then $X+((P_1Q_1-pq)/h)J$ has width $r$ or less.
+The threshold can be chosen uniformly for this certificate.
+\end{lemma}
+\begin{proof}
+Use columns $a_i,b_i$ as in Lemma~\ref{lem:unit}. There is a rational
+invertible symmetric matrix $F$ with $b_i=F a_i$. Indeed $B=FA\tr$
+by equality of row spaces, and $A(F-F\tr)A\tr=0$ gives symmetry by full
+column rank. Also $Ft=(q/p)s$ by pairing against the spanning $a_i$.
+Introduce the columns
+\[
+     a_i(P)=a_i+(P-p)t/h,\qquad b_i(Q)=b_i+(Q-q)s/h .
+\]
+Their pairings have exactly the required shift. Define
+\[
+     C=F^{-1}+(1-p/q)tt\tr/h.
+\]
+It is symmetric, $Cs=t$, and it agrees with $F^{-1}$ on $\ker t\tr$,
+mapping that hyperplane onto $\ker s\tr$. Since $s\tr t=h>0$, it is
+invertible. Directly,
+\[
+               Cb_i=a_i(q),\qquad C^{-\mathsf T}a_i=b_i(p).
+\]
+The second identity also follows by subtracting $(q-p)t/h$ in the first.
+
+At a prime of $h$, use $L_l=\Z_{(l)}^r$ in the original orientation,
+$L_l=C\Z_{(l)}^r$ in the reversed orientation. Then
+\[
+ a_i(p_l)\in L_l,\quad b_i(q_l)\in L_l^*,\quad
+ t\in L_l,\quad s\in L_l^* .
+\]
+The last two are primitive in the indicated lattices, since in the
+reversed orientation $C^{-1}t=s$ and $C\tr s=t$. Choose a positive
+integer representative of $u_l$ and put
+\[
+        D_l=I+(u_l-1)ts\tr/h,\qquad K_l=D_l L_l .
+\]
+The matrix acts by $u_l$ on $t$ and fixes $\ker s\tr$. Thus $t,s$ remain
+primitive in $K_l,K_l^*$, respectively, since $u_l$ is a local unit.
+The differences
+\begin{align*}
+ a_i(P_1)-D_l a_i(p_l)&=(P_1-u_l p_l)t/h,\\
+ D_l\tr b_i(Q_1)-b_i(q_l)&=(u_l Q_1-q_l)s/h
+\end{align*}
+are local integral multiples of $t,s$. This gives membership of
+$a_i(P_1)$ and $b_i(Q_1)$ in $K_l$ and $K_l^*$. At primes away from
+$h$ take the standard lattice, where the original formulas give membership.
+
+Glue these lattices. Lemma~\ref{lem:positive} applies to $t\in K$ and
+$s\in K^*$ because $h\ge r$. In the resulting basis the coordinates of
+$a_i(P_1)$ and the evaluations of $b_i(Q_1)$ are integral and eventually
+positive, since their leading directions are strictly positive. They
+give the two factors. Fix one representative per residue and one basis
+per choice. Only finitely many choices occur.
+\end{proof}
+
+\begin{proposition}[A necessary small pairing]\label{prop:smallpair}
+Suppose a symmetric sequence has exceptional indices along which $N(c)$
+from Section~\ref{sec:counting} has valuations tending to infinity at
+every prime of a set $S$ of size at least two dividing $\Delta_*$.
+Pass to any infinite such subsequence in one class modulo $\Delta_*$.
+At any sufficiently late fixed mark $c_0$ of this class, \emph{every}
+certificate satisfies
+\[
+                  \prod_{l\in S}l\ \mid\ h,\qquad h<r .
+\]
+\end{proposition}
+\begin{proof}
+The class is in $P$ and has arbitrarily late marks by density. Fix any
+one of their certificates. Since $c\equiv c_0\bmod\Delta_*$, the
+local argument of Lemma~\ref{lem:typical} applies to
+$f=(h/d)N(c)=pq+ha(c-c_0)$, since $\gcd(p,q,h)\mid h\mid\Delta_*$.
+The first part of the lower-bound proof of Theorem~\ref{thm:logdimension}
+gives $l\mid h$ for every $l\in S$. Explicitly, if $l\nmid h$, both the
+full $l$-part of $f$ and its complementary factor tend to infinity.
+The $l$-part can be given to the smaller side after allocating the other
+factors as in Lemma~\ref{lem:rough}. Lemma~\ref{lem:unit} would give a
+mark. This reasoning uses no minimality.
+
+Suppose $h\ge r$. At each $l^e\parallel h$ use the local splitting of
+Lemma~\ref{lem:typical}, say $P_lQ_l=f$ with $P_l\equiv p$,
+$Q_l\equiv q\bmod l^e$. At each of two distinct primes of $S$ the
+larger valuation is at least half the valuation of $f$, hence tends
+to infinity. Swap the local factors where necessary so the first
+prime puts its larger valuation on the left and the second on the
+right. Swap the corresponding residues $p,q$ with them. Assign the
+prime powers of $f$ at primes of $h$ according to these valuations
+and all remaining factors to the left. This produces integers
+$P_1Q_1=f$ with both factors tending to infinity. Locally $P_1/P_l$
+is now a unit $u_l$ for the oriented pair, and $Q_1/Q_l=u_l^{-1}$.
+Thus Lemma~\ref{lem:switch} applies, contradicting exceptionality.
+\end{proof}
+
+A box of maximal dimension in the logarithmic case supplies the
+subsequence by advancing all its free exponents together. This proves
+the lower bound in Theorem~\ref{thm:sym} for $j\ge2$, including affine
+sampling. In particular the pairing of a minimal certificate at the
+selected mark is strictly below the rank. At $r=m_j+1$ the primes must
+be exactly the first $j$ and the pairing must be $m_j$.
+
+\begin{corollary}[Interior obstruction]\label{cor:interior}
+Suppose $X(x)$ is symmetric and, on the tail, the positive constant
+row given by Lemma~\ref{lem:convex} is obtainable using strictly positive
+weights on all rows. In the nonperiodic case no logarithmic exponent
+greater than one can occur.
+\end{corollary}
+\begin{proof}
+At an actual width-$r$ product the positive average of the rows of $A$
+has every coordinate positive by full rank and nonnegativity. It is
+proportional to $t\tr$ by uniqueness in the independent rows of $B$.
+Symmetry gives the same conclusion for $s$. Hence $h\ge r$ for this
+certificate, contrary to Proposition~\ref{prop:smallpair}.
+\end{proof}
+
+
+\subsection*{The face dimension and equality}
+There is a sharper obstruction. At a fixed mark in
+Proposition~\ref{prop:smallpair}, take the convex hull of the rows of
+$X$. Its dimension is $r-1$, and its unique constant point is
+$(pq/h)\1\tr$. Indeed in the $a_i$ coordinates the affine hull is
+$s\tr a=p$, the constant direction is $t$ and the point is $(p/h)t$.
+It belongs to the hull by Lemma~\ref{lem:convex}. Let $c_F$ be the
+codimension within the hull of the smallest face containing this point.
+This face and its codimension are invariant under translating the rows
+by constant rows. Equivalently take the row points $a_i$ translated by
+$-(p/h)t$ in $\ker s\tr$. The face is the one containing zero in its
+relative interior.
+
+We recall the elementary face facts needed below. Starting in the affine
+hull, if the point is on the relative boundary, a supporting hyperplane
+through it cuts out a proper face. Repeat inside that face until the
+point is relatively interior. Each cut can be combined with the preceding
+one by adding a sufficiently small positive multiple of the new defining
+functional to the old one, extending linearly and preserving strict
+inequalities on the finitely many previously excluded points. This gives
+one functional vanishing on the final face and strictly positive elsewhere
+on the list. Relative interior implies every face containing the point
+contains this entire face, by extending a segment a little past the point.
+All these statements apply also to repeated points. In particular the
+space $W_a$ spanned by the original $a_i$ on the face has dimension
+$r-c_F$, contains $t$, and is rational. In its annihilator there is a
+relatively open cone of forms positive on all the off-face $a_i$.
+
+\begin{theorem}[Face dimension bound]\label{thm:codim}
+Under Proposition~\ref{prop:smallpair} one has
+\[
+              1\le c_F\le r-h,\qquad
+              r\ge c_F+\prod_{l\in S}l .
+\]
+In particular at the symmetric minimum for $j\ge2$ the face is a facet.
+\end{theorem}
+\begin{proof}
+The interior case is excluded by the proof of Corollary~\ref{cor:interior}
+using an actual product at the mark. Put $k_0=r-h\ge1$.
+Assume $c_F>k_0$ and carry out the local splittings and gluing in
+Proposition~\ref{prop:smallpair} and Lemma~\ref{lem:switch}. These steps
+do not use $h\ge r$ until the last basis choice. We show how to replace
+that choice.
+
+In the glued lattice $K$ the annihilator
+$D=K^*\cap W_a^\perp$ is a direct summand of rank $c_F$.
+Indeed the quotient is a finitely generated torsion-free abelian group,
+hence free. For each prime $l\mid h$, select $k_0$ independent classes
+in $D/lD$ whose span in $K^*/lK^*$ avoids the nonzero class of $s$.
+This is possible since $c_F>k_0$, even if $s$ belongs to the indicated
+subspace. Lift the lists simultaneously by the Chinese remainder theorem.
+They can be made strictly positive on the off-face points by adding to
+each a sufficiently large multiple of $h$ times a fixed integral form
+in the open cone. Such a form exists by rational approximation and
+scaling. 
+
+Saturate their span, taking $D'$ to be its rational span intersected
+with $K^*$. At every $l\mid h$ the selected reductions still span
+the reduction of $D'$, since they are independent and $D'$ is a direct
+summand of rank $k_0$. Choose a basis of $D'$ positive off the face.
+For this, divide the first chosen form by its content, extend it to
+a basis and add large multiples of it to the other basis elements.
+Let $K_0\subset K$ be the common kernel of $D'$. It is a direct summand
+of rank $h$, and $t$ is primitive in it. The restriction of $s$ is
+primitive too. A prime dividing its content would divide $s\tr t=h$,
+and would put $s$ in the span of $D'$ modulo that prime, contrary to
+the choice of reductions. This last equivalence follows by extending
+the basis of $D'$ to a basis of $K^*$.
+
+Use Lemma~\ref{lem:positive} in $K_0$. Append lifts dual to the chosen
+basis of $D'$, adding large multiples of $t$ to the lifts to make all
+evaluations by $s$ positive. The new final $k_0$ coordinate forms on
+$K$ are precisely the chosen forms of $D'$. They annihilate $t$ and
+are nonnegative on every $a_i(P_1)$, independently of $P_1$. All other
+coordinates and all right-factor evaluations become positive. There
+are only finitely many glued lattices, so this gives width $r$ along the
+exceptional subsequence, a contradiction.
+\end{proof}
+
+\begin{corollary}[Rigidity at the sharp rank]\label{cor:rigid}
+Suppose $j\ge2$, $r=m_j+1$ and fix the class and mark of
+Proposition~\ref{prop:smallpair} from a maximal box. Then $\alpha$
+is integral. For every certificate there, after orientation and
+permutation, with $m=m_j$,
+\[
+ h=m,\quad t=\binom{\1_m}{0},\quad s=\binom{\1_m}{b},\quad b>0,
+ \qquad (p,m)=1,\quad m\mid q .
+\]
+In the $b_i$ coordinates let $W_b$ be the span of the points on the
+corresponding face. Then
+\[
+  s\tr(W_a\cap\Z^r)=\Z,\qquad t\tr(W_b\cap\Z^r)=m\Z.
+\]
+The symbols $s,t$ and the face lattices refer to the chosen certificate.
+\end{corollary}
+\begin{proof}
+We have $h=m$, $S$ the prime divisors of $m$ and $c_F=1$. The reduced
+denominator $d$ of $\alpha$ divides $h$, and $N(c)$ is coprime to $d$.
+Since the valuations of $N(c)$ along the subsequence grow at every prime of $h$, $d=1$.
+The linear maps from $a_i$ to the rows of $X$ and from $b_i$ to the
+columns of $X$ are isomorphisms onto their images. Thus symmetry
+identifies the two face index sets. A zero of $t$ gives a nonnegative
+coordinate on all $a_i$ by the sign condition in a certificate. It
+vanishes at their constant point and hence on the entire facet. There
+is room for at most one such coordinate, and likewise for $s$.
+Since $h<r$, orient so $t$ has a zero, last. Thus $W_a$ is the last
+coordinate hyperplane. At least $m-1$ products $s_i t_i$ are positive
+and their sum is $m$. Since $m\ge6$, at least one is one. This gives
+the first content assertion.
+
+Repeat the lattice construction in the proof of Lemma~\ref{lem:switch}
+up to the final choice of basis. Here $h=r-1$, so it suffices that
+$s\tr(K\cap W_a)=\Z$. Indeed use the proof of
+Theorem~\ref{thm:codim} with $K_0=K\cap W_a$ and a primitive supporting
+form of the facet as the sole final coordinate. At any prime where
+there is no transposition the local content is a unit by the first
+assertion. The unit change $D_l$ preserves $W_a$ since $t\in W_a$,
+and scales $s\tr$ by a unit. At a transposed prime the content before
+this scaling is that of $t\tr$ on the local $W_b$ lattice. Indeed
+$C W_b=W_a$ by $Cb_i=a_i+(q-p)t/h$, equality of dimensions and
+$t\in W_a$, and $s\tr C=t\tr$. These local content tests suffice,
+since any prime dividing the global content divides $h$.
+
+At each prime of the squarefree $h$, $pq=hN(c_0)$ is divisible by
+the square of that prime. The local splitting can place an unbounded
+valuation on a side whose residue is zero, leaving the other residue
+unchanged up to a unit. If both residues vanish either assignment
+is possible, leaving at least one power on the other side. If two
+distinct primes could place their large valuations on opposite sides
+without transposition, the original orientation would work everywhere
+and yield a contradiction as above. Thus all primes force the same
+side, and no prime divides both $p$ and $q$.
+If any prime had unit content on $W_b$, transposing at just that prime
+would now put unbounded valuations on opposite sides with unit
+restriction content everywhere. This is again impossible.
+Therefore every prime of $m$ divides the second content, which divides
+$t\tr s=m$ since $s\in W_b$. This proves equality. The face points
+$b_i$ give $m\mid q$, hence $(p,m)=1$. A zero of $s$ would make
+$W_b$ a coordinate hyperplane and force unit content by the same
+product count as on the first side. Thus $s>0$, and all $m$ positive
+products must be one.
+\end{proof}
+
+\begin{corollary}[An index read directly from the input]\label{cor:index}
+Under Corollary~\ref{cor:rigid}, put $H_0=M-\alpha J$. Let $\Lambda$ be
+the lattice generated by its rows and $\Lambda_0$ the lattice generated
+by their differences. Then
+\[
+             \Lambda/\Lambda_0\simeq\Z/m_j\Z,\qquad
+                         m_j^2\mid\Delta_* .
+\]
+In particular $H_0$ cannot be entrywise nonnegative.
+\end{corollary}
+\begin{proof}
+Write $m=m_j$. The differences span the row space by the reduction
+in Lemma~\ref{lem:convex}. The quotient is finite cyclic, generated by
+any one row, with order $D$ equal to the gcd of the coefficient sums
+of all integral relations between the rows. Indeed a sum-zero
+combination is exactly a combination of differences. Subtracting
+$(pq/h)J$ from $X$ gives $H_0$. A relation with coefficient sum $b$
+therefore gives $\sum_i b_i a_i=(bp/h)t$ by independence in $B$,
+where $b_i$ are its coefficients. Since $t$ is primitive and $p$
+is a unit modulo $h=m$, $m\mid b$ and hence $m\mid D$.
+
+Choose coordinates $y_i$ of the rows in a basis of $\Lambda$ and
+write $Y$ for the matrix with these rows. They generate $\Z^{r-1}$,
+so $Y$ has an integral left inverse $V$. By symmetry and equality of
+column spaces,
+\[
+ H_0=YFY\tr,\qquad F=V H_0 V\tr
+\]
+with $F$ integral symmetric and nonsingular. Let $\chi$ be the quotient
+map on the coordinate lattice to $\Z/D\Z$, normalized to take the
+value one at all $y_i$. If $D\ge r$, work in the lattice
+\[
+          K=\{(z,y)\in\Z\oplus\Z^{r-1}:\ z\equiv\chi(y)\pmod D\}.
+\]
+Use the vectors $(1,y_i)$ and the functionals
+$(z,y)\mapsto N(c_0)z+y\tr F y_i$ with the $y_i$ here read as columns.
+Their evaluations give $X$. The functional $(z,y)\mapsto z$ is primitive
+on $K$, and $(D,0)$ is primitive in $K$ by the defining congruence.
+The pairing is $D$. Lemma~\ref{lem:positive} supplies a basis giving
+both directions strictly positive, hence a signed certificate with
+$p=1$, $q=DN(c_0)$, $h=D$. This contradicts
+Proposition~\ref{prop:smallpair}. Therefore $m\mid D<r=m+1$ and $D=m$.
+
+Finally let $Y'$ consist of differences from the first row. The
+maximal minors of $Y'$ have gcd $D$ by the lattice index formula
+(equivalently put the difference matrix in Smith normal form).
+The mixed matrix is $Y'F(Y')\tr$, so its maximal minors are pairwise
+products of these determinants times $\det F$. Thus
+$\Delta_*=D^2|\det F|$. A nonnegative $H_0$ would have a zero row
+because some convex combination of its rows is zero. Such a row
+forces $D=1$, a contradiction.
+\end{proof}
+
+
+\section{A sharp symmetric construction on a face}\label{sec:face}
+
+We now force exactly one zero in the two constant directions together.
+It prevents the independent choices of orientation in Section~\ref{sec:switch}.
+The construction works for every integer $m\ge2$, with no squarefreeness
+assumption. Put $n=m-1$, $r=m+1$ and use columns $e_i$ in $\Z^n$.
+Choose a symmetric integral unimodular matrix $G$ with
+\begin{equation}\label{eq:weight}
+           G w=\1,\qquad w=(1,2,\ldots,n)\tr .
+\end{equation}
+For $n=1$ take $G=(1)$. Otherwise set $V=[w,e_2,\ldots,e_n]$ and
+\[
+ D_0=\begin{pmatrix}
+ \sum_{i=1}^n i&\1\tr\\ \1&\operatorname{diag}(0,1,\ldots,1)
+ \end{pmatrix},\qquad G=V^{-\mathsf T}D_0V^{-1}.
+\]
+Here the lower diagonal block has size $n-1$. Expansion in the second
+row gives determinant $-1$ for $D_0$, and $V$ has determinant one.
+The first column of $D_0$ is $V\tr\1$, proving~\eqref{eq:weight}.
+
+We take the $m+2$ points $(y_i,d_i)$ in $\Z^n\times\Z$ to be
+\begin{equation}\label{eq:points}
+    (e_1,0),\ldots,(e_n,0),\quad(-\1,0),\quad(0,1),\quad(e_1,m).
+\end{equation}
+The first $m$ are the vertices of a simplex with average zero in the
+face $d_i=0$. The last two are on the same side. Define
+\begin{equation}\label{eq:family}
+ X_N(i,j)=N+y_i\tr G y_j-d_i d_j,\qquad
+ H=\max_i\|G y_i\|_1,\quad T=m(2m-1+H).
+\end{equation}
+Start at $N_0=H+m^2+1$, or at any positive integer giving strict
+positivity, and let $N=N_0+c$. Write $S_m$ for the prime divisors of
+$m$, $j=|S_m|$, and $R_m(N)$ for the largest divisor of $N$ coprime
+to $m$.
+
+\begin{theorem}[Symmetric realization]\label{thm:real}
+The ordinary rank of $X_N$ is $r$, and its nonnegative integer rank
+is $r$ or $r+1$. The following two statements hold.
+\begin{enumerate}
+\item If every prime of $m$ divides $N$, any width-$r$ product, after
+possibly transposing and permuting its inner coordinates, has
+\[
+ h=m,\qquad t=\binom{\1_m}{0},\qquad s=\binom{\1_m}{b},\qquad
+  p\mid N,\quad p>1,\quad (p,m)=1,\quad q=mN/p ,
+\]
+where the displayed directions are columns with $m$ initial ones
+and $b>0$ integral.
+\item Whenever $R_m(N)\ge T$, there is an explicit width-$r$ product.
+\end{enumerate}
+Consequently $P=\Z$, the sequence is nonperiodic, and for an effectively
+specified positive integer $B_m$,
+\begin{equation}\label{eq:realcount}
+ E(x)=\frac{B_m}{j!\prod_{l\mid m,\ l\ {\rm prime}}\log l}
+                 (\log x)^j+O_m\big((1+\log x)^{j-1}\big).
+\end{equation}
+Here the starting shift is fixed, with the implied constant allowed to depend on it.
+\end{theorem}
+
+\begin{proof}
+Let $Y$ have rows $(y_i\tr,d_i)$, let $F=\operatorname{diag}(G,-1)$
+and $Z=[\1\ Y]$. The row differences of $Y$ generate the lattice
+\[
+ \left\{(y,d)\in\Z^m:\ \1\tr y+d\equiv0\bmod m\right\}.
+\]
+Indeed all points have coordinate sum one modulo $m$, the first $n$
+points and $(0,1)$ give every coordinate unit, and the difference to
+$(-\1,0)$ has coordinate sum of absolute value $m$. Differences of
+coordinate units generate the sum-zero lattice. In particular $Z$ has
+full column rank, so $X_N=Z\operatorname{diag}(N,F)Z\tr$ has rank $r$.
+The order supplies the upper bound $r+1$. Strict positivity at the
+proposed start follows from $|y_i\tr G y_j|\le H$ and $d_i d_j\le m^2$.
+
+\smallskip\noindent\emph{Pairing restrictions.}
+In any nonnegative width-$r$ product write
+\[
+ A=ZL,\qquad B=RZ\tr,\qquad LR=\operatorname{diag}(N,F)=D_N
+\]
+with invertible rational $L,R$, by full rank. The first row of $L$
+and first column of $R$ are averages over the first $m$ rows and
+columns of the factors. They are nonnegative and pair to $N>0$.
+Write them as $(p/h)t\tr$ and $(q/h)s$ for primitive nonnegative
+directions, where $h=t\tr s$. Indeed the other rows of $L$ annihilate
+$s$ and the other columns of $R$ are annihilated by $t\tr$. Thus
+$As=p\1$, $t\tr B=q\1\tr$ force integral $p,q>0$ and $pq=hN$.
+The minor argument of Lemma~\ref{lem:minor} gives $h\mid m^2$.
+To see the minor explicitly, differences from $(0,1)$ to the $n$
+coordinate points and $(-\1,0)$ have determinant of absolute value $m$
+by adding the first $n$ differences to the last. The corresponding
+mixed minor has absolute determinant $m^2$ because $F$ is unimodular.
+One can permute $(0,1)$ to the first position.
+
+Take integral columns $u,v$ with $u\tr s=t\tr v=1$. Write
+\[
+       u\tr L^{-1}=(1/p,z\tr),\qquad R^{-1}v=\binom{1/q}{z'} ,
+\]
+where the second expression denotes the column with tail $z'$.
+The first entries follow from $Ls=p e_1$ and $t\tr R=q e_1\tr$
+in the augmented coordinates. The entries of $u\tr B$ and $Av$ are
+therefore $N/p+z\tr F Y_i\tr$ and $N/q+Y_iFz'$, where $Y_i$ is row $i$.
+Since the points include all coordinate units,
+\[
+  Fz=\eta-(N/p)\1,\qquad Fz'=\eta'-(N/q)\1
+                       \quad(\eta,\eta'\in\Z^m).
+\]
+Also $mN/p,mN/q$ are integral by the point $(-\1,0)$.
+Equivalently $h\mid mq,mp$. Now
+\[
+ u\tr v=(1/p,z\tr)D_N\binom{1/q}{z'}
+       =1/h+(\eta-(N/p)\1)\tr F^{-1}(\eta'-(N/q)\1).
+\]
+Multiply by $h$. Using $N/p=q/h$, $N/q=p/h$ gives
+\begin{equation}\label{eq:discriminant}
+ \gcd(p,q,h)\mid 1+\rho N,\qquad \rho=\1\tr F^{-1}\1 .
+\end{equation}
+This restriction also holds when some primes of $m$ are absent from $N$.
+When all are present, $h\mid m^2$ implies $\gcd(p,q,h)=1$.
+Together with $h\mid mp,mq$ this forces $h\mid m$.
+
+\smallskip\noindent\emph{The zero direction.}
+If $t_j=0$, column $j$ of $A$ vanishes on the first $m$ rows because
+its average there is zero. In the coordinates of $Z$ it must therefore
+be a positive multiple of the height column $(d_i)_i$, since the face
+affinely spans $d=0$ and no column is zero. Likewise $s_k=0$ forces
+row $k$ of $B$ to be a positive multiple of the height row.
+Both events together are impossible. In $R D_N^{-1} L=I_r$ the entry
+$(k,j)$ would be a strictly negative product, from the last diagonal
+entry $-1$ of $D_N^{-1}$. Independence permits at most one such column
+or row on either side. Since $h\le m<r$, there is exactly one zero,
+and the other $m$ products $t_i s_i$ must all be one. Thus $h=m$.
+Transpose and permute to put the zero last in $t$.
+
+Now take $u$ in the preceding calculation to be the first coordinate
+column. The last column of $L$ is a positive multiple of the last
+coordinate column, so $u\tr L^{-1}$ has last entry zero. At the point
+$(0,1)$ the corresponding entry of $u\tr B$ equals $N/p$. Hence
+$p\mid N$, $h\mid q$, and $\gcd(p,h)=1$. If $p=1$, the positivity
+of $s$ forces every row of $A$ to be a coordinate row. There are $r+1$
+distinct rows of $X_N$ because the points are distinct and
+$D_N Z\tr$ has full row rank. This contradiction proves part one.
+
+\smallskip\noindent\emph{Constructing the factors.}
+Let $N=PQ$ with $(P,m)=1$, $P\ge T$. Choose $m\le b<2m$ with
+$b\equiv P\bmod m$. Put $\pi(i)$ equal to the representative of $Pi$
+in $\{1,\ldots,m-1\}$ for $1\le i\le n$. It defines a permutation.
+Let $E$ be the $m\times n$ matrix with column $i$ equal to
+$f_{\pi(i)}-f_{\pi(i)+1}$ for coordinate columns $f_j$ of length $m$.
+Define a column of $B$ and a row of $A$ by
+\begin{equation}\label{eq:witness}
+ B_{:j}=\bvec{Q\1_m+E y_j\\ bQ-d_j},\qquad
+ A_{i:}=(x_i\tr,d_i),\qquad
+ E\tr x_i=G y_i,\quad \1\tr x_i=P-bd_i .
+\end{equation}
+The upper block of $B$ is nonnegative. Indeed $E e_i$ is a difference
+of two units, $E(-\1)=f_m-f_1$ and $E0=0$. The last entry is
+nonnegative by $b\ge m$.
+
+Solve the consecutive difference equations first, fixing the last
+coordinate temporarily at zero. All solutions differ by constants,
+and the integer solution satisfies
+\[
+ \1\tr x_i-m(x_i)_m=\sum_{k=1}^{m-1} k((x_i)_k-(x_i)_{k+1})
+  \equiv P w\tr G y_i=P\1\tr y_i\equiv P-bd_i\pmod m .
+\]
+Thus an integral constant realizes the required sum. The range of the
+coordinates is at most $H$, while their mean is at least
+$(P-m(2m-1))/m\ge H$. This proves nonnegativity. Multiplying gives
+$Q(P-bd_i)+y_i\tr G y_j+d_i(bQ-d_j)=X_N(i,j)$.
+Taking $P=R_m(N)$ proves part two.
+
+\smallskip\noindent\emph{An exact finite formula for the leading coefficient.}
+Consider each $1\le e<T$ coprime to $m$ and $N=e\prod_{l\in S_m}l^{i_l}$
+with every $i_l\ge1$. Part one forces $p\mid e$. For each such $p>1$
+enumerate all $r$-column nonnegative integral matrices $A$ of full
+column rank with $m+2$ rows, entries at most $p$, and
+$A\binom{\1_m}{b}=p\1$ for some $1\le b\le p$.
+The bounds follow from $As=p\1$ and the last column being nonzero.
+Retain only matrices with column space that of $Z$. Put
+\[
+   C_A=(A\tr A)^{-1}A\tr YFY\tr,\qquad
+   B=(N/p)\binom{\1_m}{b}\1\tr+C_A .
+\]
+This is the unique possible right factor, and its product with $A$
+is $X_N$, by the column space condition. It is integral exactly when
+$C_A$ is integral and then eventually nonnegative as $N$ grows.
+Let $B_m$ count the $e$ for which no such integral $C_A$ occurs.
+This is a finite calculation and $e=1$ is counted. The notation $B_m$ refers to the chosen realization at this modulus.
+
+Thus each counted $e$ contributes an entire set of positive exponent tuples up to
+finitely many indices. Its count is
+$(\log x)^j/(j!\prod_{l\in S_m}\log l)+O_m((1+\log x)^{j-1})$
+by the unit-cube comparison of Section~\ref{sec:counting}, since the
+simplex intercept changes by a bounded amount. Missing any prime leaves
+at most $j-1$ free exponents and only finitely many possible $e$ by
+part two. This proves~\eqref{eq:realcount}. The failures are infinite
+of density zero, so the periodic approximation is full and the
+sequence is nonperiodic.
+\end{proof}
+
+\begin{example}[A sharp order-four matrix]\label{ex:fournew}
+For $m=2$, $G=(1)$ and $N=8+c$, the matrix at $c=0$ is
+\[
+        \bvec{9&7&8&9\\7&9&8&7\\8&8&7&6\\9&7&6&5}.
+\]
+The integer rank is four exactly when $8+c$ is a power of two. Indeed
+part one of Theorem~\ref{thm:real} excludes width three at every such
+power. Otherwise write $N=PQ$ with $P$ the odd part and $Q$ the power
+of two. Use $b=1$ for even $N$ and $b=3$ for odd $N$. Explicit factors are
+\[
+ A=\frac12\bvec{P+1&P-1&0\\P-1&P+1&0\\P-b&P-b&2\\
+ P-2b+1&P-2b-1&4},\qquad
+ B=\bvec{Q+1&Q-1&Q&Q+1\\Q-1&Q+1&Q&Q-1\\
+ bQ&bQ&bQ-1&bQ-2}.
+\]
+Their entries are nonnegative integers since $P\ge3$ for even
+nonpowers and $P\ge9$ for odd inputs. They multiply to $X_N$ by
+\eqref{eq:witness}. Thus, counting from zero,
+$E(x)=\lfloor\log_2(x+8)\rfloor-2$ for $x\ge0$.
+\end{example}
+
+Taking $m=m_j$ for $j\ge2$ and using Example~\ref{ex:fournew} for
+$j=1$ completes the proof of Theorem~\ref{thm:sym}. For any prescribed
+prime set use its product as $m$. The full set of positive exponent tuples for $e=1$
+gives all those primes simultaneously.
+
+\subsection*{Sharpness even for integral Gram matrices}
+The negative height term made the zero argument immediate. A positive
+height term has a different obstruction.
+
+\begin{corollary}[Gram realization]\label{cor:gram}
+Every minimum in Theorem~\ref{thm:sym} can be attained with a
+positive semidefinite perturbation that is a Gram matrix of integral
+vectors. The input and every nonnegative shift are then integral Gram
+matrices as well.
+\end{corollary}
+\begin{proof}
+The sampled example in Section~\ref{sec:sym} already has this property.
+For $m=2$ or $m\ge4$ we will take $F=\operatorname{diag}(G,1)$ where
+$G=U\tr U$ for an integral unimodular $U$ satisfying $Gw=\1$.
+The case $m=3$ is unnecessary since we need only $m=2$ and products
+of at least two distinct primes. For $m=2$ take $G=(1)$.
+
+For $n=m-1\ge3$ construct a primitive column $v$ of squared length
+$D=n(n+1)/2$. For $n=2k-1$, use $k,k-1$ followed by $k-1$ ones.
+For $n=2k$, use $k,k$ followed by $k$ ones. Pad by zeros in both
+cases. The lengths fit, and the squared sums are $2k^2-k$ and
+$2k^2+k$ respectively. The pairs of a primitive vector and primitive
+functional $(w,\1\tr)$ and $(v,v\tr)$ have the same pairing $D$.
+In dimension at least three both pairs have the same integral normal
+form. Indeed put the functional first by unimodular coordinates, and
+use the Euclidean algorithm on the tail of the vector to obtain
+$(D,g,0,\ldots,0)\tr$ with $\gcd(D,g)=1$. Add a combination of the
+first two coordinates to the third to make it one. Clear the second
+using this one and interchange the two tail coordinates. The functional
+has stayed fixed. Composing one change with the inverse of the other
+gives $Uw=v$ and $v\tr U=\1\tr$, as required.
+
+Replace $-d_i d_j$ by $+d_i d_j$ in~\eqref{eq:family}.
+Use $bQ+d_j$ in~\eqref{eq:witness}, keeping the same bounds.
+The calculation through~\eqref{eq:discriminant} is unchanged with this
+new $F$. If both directions have a zero, the corresponding entry of
+$R D_N^{-1}L$ is now positive. Thus the indices coincide and the
+two height multipliers have product one. Removing this common inner
+coordinate leaves a width-$m$ product for $(N+y_i\tr G y_j)_{ij}$.
+This is impossible by Proposition~\ref{prop:smith}. Indeed the $y_i$
+include zero and all coordinate units, their hull has zero in its
+interior, and the largest Smith invariant of $G$ is one, less than $m$.
+The necessity part of that proposition holds for every $N>0$ by its
+full-rank proof. Hence exactly one zero is forced as before. All the
+remaining arguments, including the finite leading coefficient test
+with the new $F$, apply without further change. This proves sharpness. Finally $NJ$
+is itself the Gram matrix of equal all-ones rows of length $N$.
+
+For example, the positive-height version at $m=2$ works already for
+$N\ge4$. At a nonpower use $P$ odd, $Q$ the full power of two, $b=1$
+in~\eqref{eq:witness}, and the positive last entry $Q+d_j$. Since
+$P\ge3$, these factors are nonnegative. The exceptional $N$ are
+exactly the powers of two.
+\end{proof}
+
+\section{Further questions}\label{sec:open}
+For lower rank $r\ge3$, which periodic sets occur without the hypotheses
+of Proposition~\ref{prop:smith}? At lower rank two,
+Theorem~\ref{thm:primeclasses} restricts simultaneous classes at one prime.
+The separately sharp bounds for spacing and logarithmic growth also
+leave open their joint optimum.
+
+In the symmetric case with $j\ge2$ and $r=m_j+1$, the pairing is forced
+at the selected marks. Are the facet and index tests in Section~\ref{sec:switch}, together with additional conditions on the integral form $F$, sufficient for a logarithmic sample? Can sharpness coexist with a prescribed value of $|\det F|$? Which leading constants occur at the minimum order?
+
+The leading term in~\eqref{eq:realcount} counts contributions from
+several possible values of the cofactor $R_m(N)$. Even a fixed leading
+constant leaves room for different exceptional sets when some prime
+exponents vanish. Which sets of small cofactors and which patterns on
+these lower-dimensional parts of the exponent space are possible?
+
+\section*{Research process and disclosure of AI use}
+Jennifer Voitle directed this investigation, selected the questions
+and coordinated successive rounds of conjecture, proof and critical
+testing. Two AI systems, OpenAI's ChatGPT (called Astra in the project)
+and Anthropic's Claude (called Fable), were used extensively. Their
+roles included mathematical discovery, proof construction, searches
+for counterexamples, programming, literature searches, drafting and
+revision. The mathematical arguments and the text were largely generated
+by AI systems.
+
+For provenance, Fable proposed the spread criterion in
+Theorem~\ref{thm:shortlist}, the general upper bound on exception counts,
+and the second example in Example~\ref{ex:halves}. Fable also observed
+the empty-set example in Section~\ref{sec:inverse}, posed the consecutive
+order-three question (project conjecture F13) and gave the positive-sign
+case of Proposition~\ref{prop:f14} (project proposition F14). In an
+early check Fable independently obtained the powers-of-two pattern of
+Proposition~\ref{prop:powers} and conjectured the form of the dichotomy.
+Astra developed the general counting and dimension arguments, the local
+transposition and the sharp constructions. Section~\ref{sec:sym}
+incorporates Astra's proof of the even-parameter criterion, its extension
+to negative sign and the interval criterion prompted by Fable's question
+about other slopes.
+
+Fable reported reconstructing the arguments and reproducing the fourteen
+finite checks for the internal version underlying this preprint. Some
+results and hints were available to that system before its review of
+Sections~\ref{sec:sym}--\ref{sec:face}. In a final review of the full draft
+on 16 December 2026, Fable reported using separately written code to check
+the order-three examples by exhaustive search over finite ranges of shifts.
+These were AI-assisted checks.
+The proofs do not depend on the experimental runs. This preprint has
+not undergone external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{BKS} L.~B. Beasley, S.~J. Kirkland and B.~L. Shader,
+\emph{Rank comparisons}, Linear Algebra Appl. \textbf{221} (1995), 171--188.
+\href{https://doi.org/10.1016/0024-3795(93)00242-R}{doi:10.1016/0024-3795(93)00242-R}.
+\bibitem{GWslack} J.~Gouveia and A.~Wiebe,
+\emph{A Yannakakis-type theorem for lifts of affine semigroups},
+SIAM J. Appl. Algebra Geom. \textbf{9} (2025), 825--847.
+\href{https://doi.org/10.1137/24M1683470}{doi:10.1137/24M1683470}.
+Preprint \href{https://arxiv.org/abs/2407.14764}{arXiv:2407.14764}.
+\bibitem{GWtwo} J.~Gouveia and A.~Wiebe,
+\emph{Matrices of nonnegative integer rank two},
+preprint, \href{https://arxiv.org/abs/2602.05957v2}{arXiv:2602.05957v2} (2026).
+\bibitem{GP} D.~A. Gregory and N.~J. Pullman,
+\emph{Semiring rank: Boolean rank and nonnegative rank factorizations},
+J. Combin. Inform. System Sci. \textbf{8} (1983), 223--233.
+\bibitem{MV} H.~L. Montgomery and R.~C. Vaughan,
+\emph{Multiplicative Number Theory I. Classical Theory},
+Cambridge University Press, 2007, \S11.3.
+\href{https://doi.org/10.1017/CBO9780511618314.013}{doi:10.1017/CBO9780511618314.013}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,7 @@
+Eq 1.2 c=0..30  rank2=15  rank3=16
+Prop 8.1 c=0..60  rank2=56  rank3=5
+Prop 6.3 c=0..30  rank2=17  rank3=14
+Ex 8.5 second c=0..40  rank2=20  rank3=21
+Sec 11 step 4 c=0..11  rank2=9  rank3=3
+Sec 11 step 1 c=0..40  rank2=31  rank3=10
+Tests 217, distinct matrices 206, disagreements 0

@@ -1,0 +1,31 @@
+--- 
++++ 
+@@ -43,2 +43,4 @@
+-\keywords{Nonnegative integer rank, factor rank, matrix factorization, lattice bases, natural density}
+-\hypersetup{pdftitle={Exceptional growth and sharp dimensions for nonnegative integer rank under shifts},pdfauthor={Jennifer Voitle}}
++\subjclass[2020]{Primary 15A23. Secondary 15B36, 11N25}
++\keywords{Nonnegative integer rank, factor rank, matrix factorization, lattices, density}
++\hypersetup{pdftitle={Exceptional growth and sharp dimensions for nonnegative integer rank under shifts},pdfauthor={Jennifer Voitle},
++pdfkeywords={Nonnegative integer rank, factor rank, matrix factorization, lattice bases, natural density}}
+@@ -63 +65 @@
+-\vspace{-10.2pt}
++\vspace{-14pt}
+@@ -1074 +1076,2 @@
+-In particular every such family has a logarithmic sample. Restrict to
++For each such family, allowing $N$ to range over all sufficiently large
++integers, we can choose a progression with logarithmic growth. Restrict to
+@@ -1419 +1422,3 @@
+-In the glued lattice of Lemma~\ref{lem:switch}, when $h=r-1$, the final basis step only requires $s\tr(K\cap W_a)=\Z$. Indeed use the proof of
++Repeat the lattice construction in the proof of Lemma~\ref{lem:switch}
++up to the final choice of basis. Here $h=r-1$, so it suffices that
++$s\tr(K\cap W_a)=\Z$. Indeed use the proof of
+@@ -1742 +1747,2 @@
+-This includes all the primorials. For $m=2$ take $G=(1)$.
++The case $m=3$ is unnecessary since we need only $m=2$ and products
++of at least two distinct primes. For $m=2$ take $G=(1)$.
+@@ -1825 +1831,4 @@
+-Sections~\ref{sec:sym}--\ref{sec:face}. These were AI-assisted checks.
++Sections~\ref{sec:sym}--\ref{sec:face}. In a final review of the full draft
++on 16 December 2026, Fable reported using separately written code to check
++the order-three examples by exhaustive search over finite ranges of shifts.
++These were AI-assisted checks.
