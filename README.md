@@ -5,7 +5,7 @@ AI systems were used extensively in this research; each paper carries a full dis
 
 | Paper | Preprint | Folder |
 |---|---|---|
-| Exceptional growth and sharp dimensions for nonnegative integer rank under shifts (16 December 2026) | Hexagon (identifier to be added) | [nonnegative-integer-rank-shifts](nonnegative-integer-rank-shifts/) |
+| Exceptional growth and sharp dimensions for nonnegative integer rank under shifts (16 December 2026) | [hexagon:2612.02963](https://hexagonmath.org/2612.02963) | [nonnegative-integer-rank-shifts](nonnegative-integer-rank-shifts/) |
 
 ## Citing
 

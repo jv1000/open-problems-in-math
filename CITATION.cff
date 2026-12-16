@@ -12,3 +12,15 @@ keywords:
   - nonnegative integer rank
   - matrix factorization
   - verification
+preferred-citation:
+  type: article
+  title: "Exceptional growth and sharp dimensions for nonnegative integer rank under shifts"
+  authors:
+    - family-names: Voitle
+      given-names: Jennifer
+  year: 2026
+  status: preprint
+  identifiers:
+    - type: other
+      value: "hexagon:2612.02963"
+  url: "https://hexagonmath.org/2612.02963"

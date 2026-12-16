@@ -2,7 +2,7 @@
 
 Supporting material for the preprint
 
-> Jennifer Voitle, *Exceptional growth and sharp dimensions for nonnegative integer rank under shifts*, preprint, 16 December 2026. Hexagon (identifier to be added).
+> Jennifer Voitle, *Exceptional growth and sharp dimensions for nonnegative integer rank under shifts*, preprint, 16 December 2026, [hexagon:2612.02963](https://hexagonmath.org/2612.02963).
 
 The proofs in the paper do not depend on this code. It is an independent finite cross-check of the order-three examples: a C++17 program that computes the nonnegative integer rank of each matrix by exhaustive search and compares it with the rule stated in the paper (217 tests on 206 distinct matrices, 0 disagreements).
 
