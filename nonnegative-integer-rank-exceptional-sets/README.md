@@ -1,6 +1,6 @@
 # Exact exceptional sets for nonnegative integer rank under symmetric shifts
 
-Jennifer Voitle · 21 December 2026 (revision 4) · Computational supplement
+Jennifer Voitle · 21 December 2026 (revision 4) · Computational supplement for [hexagon:2612.05429](https://hexagonmath.org/2612.05429)
 
 The manuscript source is in `src/main.tex`. Build and verification instructions appear in `REPRODUCE.md`. Review history and AI contributions appear in `CONTRIBUTIONS.md`. The main paper contains the mathematical arguments. The supplement contains the finite checks and certificates.
 
