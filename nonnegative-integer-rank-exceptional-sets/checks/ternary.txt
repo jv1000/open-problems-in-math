@@ -1,0 +1,13 @@
+F24 rho 11 class 1 singletons 12 largest construction start 64 pairs (labels, cutoff and power) []
+F24 block, cutoff 31 first power of 4 for this certificate 64
+F24 block, cutoff 31 first power of 4 for this certificate 64
+F24 block, cutoff 31 first power of 4 for this certificate 64
+new Gram rho 4 class 2 singletons 12 largest construction start 512 pairs (labels, cutoff and power) [(1, 2, (11, 32))]
+negative rho 2 class 1 singletons 12 largest construction start 1024 pairs (labels, cutoff and power) [(2, 1, (13, 16))]
+shear rho 23 class 1 singletons 24 largest construction start 256 pairs (labels, cutoff and power) []
+new Gram rho 4 class 2 singletons 24 largest construction start 2048 pairs (labels, cutoff and power) [(1, 2, (23, 32))]
+negative rho 2 class 1 singletons 24 largest construction start 4096 pairs (labels, cutoff and power) [(2, 1, (37, 64))]
+m = 12, index 6, facet gcd 2, minimum correction -451, N = 1024, minimum right entry 191
+determinant 6, m = 12 product verified at 1048576
+determinant 6, m = 24 product verified at 1048576
+determinant 6, m = 48 product verified at 1048576

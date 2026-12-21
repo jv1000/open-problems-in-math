@@ -1,0 +1,4 @@
+sign -1 graphs 2116 eligible for short point 42 least graph threshold 49
+distinct points 320 first powers and counts [(81, 195), (243, 89), (729, 36)]
+sign 1 graphs 2116 eligible for short point 281 least graph threshold 11
+distinct points 320 first powers and counts [(3, 34), (9, 35), (27, 212), (81, 39)]

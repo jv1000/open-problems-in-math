@@ -1,0 +1,12 @@
+Original height six, powers 4^k at k = 3..80 verified
+F18 rho 12 min perturbation entry -28
+unit 5 tree sufficient from P = 173 circulant Q = 35
+unit 1 tree sufficient from P = 121 circulant Q = 28
+F19 rho 18 min perturbation entry -15
+unit 5 tree sufficient from P = 131 circulant Q = 16
+unit 1 tree sufficient from P = 91 circulant Q = 15
+F16 and odd repair, full unit classes with Q=1: 186
+Chain certificates and their lifts: 276 primes [2, 3, 5, 7]
+Order 32: sign -1 rho 420 H 8299 P0 497970 Q0 7907 safe cutoff 3937448790
+Order 32: sign 1 rho 450 H 880770 P0 52846230 Q0 686700 safe cutoff 36289506141000
+Corrected paths and circulants verified: [296, 296]

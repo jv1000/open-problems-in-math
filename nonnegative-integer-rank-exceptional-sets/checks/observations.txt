@@ -1,0 +1,7 @@
+Six states, N=30. First draw has 9 outcomes, second has 20.
++ encoder [[4, 3, 2], [3, 4, 2], [2, 2, 5], [1, 3, 5], [2, 5, 2], [6, 1, 2]]
++ decoder [[4, 3, 3, 2, 2, 6], [3, 4, 3, 4, 5, 1], [3, 3, 4, 4, 3, 3]]
+- encoder [[4, 3, 1, 1], [3, 4, 1, 1], [2, 2, 4, 1], [5, 3, 0, 1], [4, 1, 3, 1], [0, 5, 3, 1]]
+- decoder [[4, 3, 3, 5, 4, 1], [3, 4, 3, 3, 1, 6], [3, 3, 4, 3, 3, 4], [3, 3, 4, 0, 9, 1]]
+Matched both diagonal blocks through power 30 and 21844 observable words of lengths 1 to 7.
+Exact product, row total, reflection and minor tests passed for 30 parameter pairs.

@@ -1,0 +1,7 @@
+Equal visible columns: True r: 2 word laws to length 4: 1 traces: 1
+Equal visible columns: True r: 8 word laws to length 4: 1 traces: 7
+Equal visible columns: False r: 8 word laws to length 4: 7 traces: 7
+Difference indices 3 and 1 for m=1,...,50.
+X+ 6 labeled, 1 up to renaming
+X- 0 labeled, 0 up to renaming
+Three messages for X-/180 with draw sizes 9,60 confirmed.

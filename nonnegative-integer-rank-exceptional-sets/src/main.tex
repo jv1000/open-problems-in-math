@@ -1,0 +1,3869 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,booktabs}
+\usepackage[letterpaper,textwidth=6.15in,textheight=9in,centering,headsep=17pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{143E62}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfusetitle,bookmarksnumbered=true]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\rk}{\operatorname{rank}_{\N}}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\bvec}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\density}{\operatorname{dens}}
+\newcommand{\smallprime}{\ell}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\GL}{\operatorname{GL}}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\raggedbottom
+\title[Exact exceptional sets under shifts]{Exact exceptional sets for nonnegative integer rank\\
+under symmetric shifts}
+\author{Jennifer Voitle}
+\makeatletter
+\let\IEPMsetauthors\@setauthors
+\renewcommand{\@setauthors}{\vspace{-4pt}\IEPMsetauthors\vspace{-6pt}}
+\makeatother
+\dedicatory{Independent Researcher, IEPM}
+\date{21 December 2026 (revision 4)}
+\thanks{Computational certificates accompany this paper. AI systems were used for discovery, proofs, writing and checking. See the disclosure at the end.}
+\subjclass[2020]{Primary 15A23. Secondary 15B36, 11N25}
+\keywords{Nonnegative integer rank, prime powers, symmetric matrices, integral lattices, Markov chains, exact channel simulation}
+\hypersetup{pdftitle={Exact exceptional sets for nonnegative integer rank under symmetric shifts},pdfauthor={Jennifer Voitle}}
+\begin{document}
+\begin{abstract}
+For a symmetric integral matrix $W$, we study the integers $N$ at
+which $NJ+W$ has nonnegative integer rank greater than ordinary rank,
+where $J$ is the all-ones matrix.
+At order four we give integral Gram examples with exceptional sets
+eventually equal to the powers of three, five and 29. For every
+$m\ge4$ a construction with zero on a facet realizes, at order
+$m+2$, the integers supported on the
+primes dividing $m$, up to finitely many terms. We determine how
+moving one point affects this construction.
+
+For $W=YGY^{\mathsf T}$, suppose $G$ is symmetric, integral and
+unimodular of order $k\ge2$, the rows of $Y$ generate $\Z^k$ and
+zero lies in the interior of their convex hull. We give a finite test
+for eventual equality of two such rank sequences.
+When they disagree infinitely often, the disagreement count through
+$x$ is asymptotic to a positive constant times $x$, $x/\log x$ or
+$\log x$. All three scales occur at order four. Two examples agree
+from $5658$ onward and disagree at $5657$. In another pair an
+integral change of coordinates $X_D=UX_CU\tr$ preserves all signed
+products, yet one forced negative entry separates the nonnegative
+integer ranks of $X_C$ and $X_D$ for infinitely many parameters.
+
+We also construct pairs of stationary Markov chains with the same
+spectrum and the same law for every observed word when three states
+share a label. With fixed private uniform draws, exact simulation of
+one transition from a known state requires three messages for one
+chain and four for the other.
+\end{abstract}
+\maketitle
+\vspace{-15pt}
+\section{Introduction}
+Let $\N=\{0,1,\ldots\}$. The \emph{nonnegative integer rank} $\rk X$ is the
+least inner dimension, or \emph{width}, of a product $X=AB$ over $\N$.
+We allow independent factors even when $X$ is symmetric. Write
+$\rank X$ for ordinary rank and $J$ for the all-ones matrix. We study
+\[
+                X_N=NJ+W,\qquad N=N_0+c,\quad c\in\N,
+\]
+where $W$ is symmetric and integral and $X_N$ is nonnegative.
+Call $N$ \emph{exceptional} if $\rk X_N>\rank X_N$. In our main
+examples the order is $r+1$ and the ordinary rank is $r$, so
+exceptionality is equivalent to nonnegative integer rank $r+1$.
+Throughout, $N$ denotes the parameter before translating by $N_0$.
+
+\subsection*{What can an observer infer?}
+Suppose a detector reports the same symbol for three states of a
+Markov chain. Even if we know the probability of every finite record
+it can produce, can we determine the cost of simulating the underlying
+chain? Consider an encoder that knows the current state and sends a
+single message to a decoder that must sample the next state exactly.
+Each has an independent uniform draw of prescribed size.
+
+Counting the encoder's choices and the decoder's outputs gives two
+nonnegative integer matrices. Their product records the number of
+draw pairs producing each transition, and their inner dimension counts
+the available messages. The fixed draw sizes also prescribe row sums.
+In Appendix~\ref{sec:observations} we exhibit chains for which a rank
+obstruction changes the minimum number of messages even though every
+observed word has the same probability in both chains.
+
+\subsection*{An example with a sharp starting point}
+For the matrix
+\[
+       W=\bvec{85&-13&70&2\\-13&2&-11&0\\70&-11&65&-6\\2&0&-6&8},
+\]
+the ordinary rank is three throughout $N\ge13$. From $N=440$ onward,
+the exceptional integers are exactly the powers of 29. The cutoff is
+sharp because $439$ is exceptional.
+
+Theorem~\ref{thm:29} proves the rule for $N\ge699$.
+Proposition~\ref{prop:439} settles the remaining interval $13\le N\le698$.
+Two consecutive multiples of 29 illustrate why divisibility alone
+does not suffice. We have
+\[
+    \rk X_{841}=4,\qquad \rk X_{870}=3
+    \qquad(841=29^2,\quad 870=29\cdot30).
+\]
+Starting at $N_0=841$ translates the result into a rule for shifts. Subtracting
+$841$ from $29^2,29^3,29^4$ gives the first three exceptional shifts
+$c=0,23\,548,706\,440$.
+
+\subsection*{Main results}
+A leading term for the count can miss infinitely many exceptions.
+For instance, removing the powers of two from $\{2^i3^j:i,j\ge0\}$
+leaves the leading term unchanged. We ask which individual integers occur.
+
+Write $R_m(N)$ for the largest divisor of $N$ coprime to $m$.
+We say that $N$ is \emph{supported on $m$} if $R_m(N)=1$, that is,
+if every prime divisor of $N$ divides $m$. This includes $N=1$.
+
+\emph{Prescribing the exceptional integers.}
+At order four, a second integral Gram example has exactly the positive
+powers of three as exceptions throughout $N\ge2$
+(Theorem~\ref{thm:threefour}). For every $m\ge4$ we construct
+two families of order $m+2$, one indefinite and one with an integral
+Gram perturbation. In both families, for all sufficiently large $N$,
+\[
+              \rk X_N=m+2\quad\Longleftrightarrow\quad R_m(N)=1 .
+\]
+Some of the allowed primes may have exponent zero
+(Theorem~\ref{thm:exact}). For $m=6$ the least starts in our two
+order-eight examples are $48$ and $32$, respectively
+(Section~\ref{sec:finite}). The order-32 starts in
+Section~\ref{sec:seed32} are sufficient bounds.
+
+\emph{Changing one point.}
+The general construction appends a point to a fixed configuration
+containing a simplex. Moving that point can change the rank on infinitely
+many powers of one prime, even when the form and the gcd test are fixed.
+For instance, at $m=30$ the two choices in Section~\ref{sec:rescue} give
+ranks $31$ and $32$ at the same $N=25^k$ for all sufficiently large $k$
+(Theorems~\ref{thm:rescue} and~\ref{thm:power}).
+
+\emph{Where the change can occur.}
+On supported integers with two sufficiently large, distinct prime-power
+parts, the higher rank occurs exactly when $\gcd(m,1+\rho N)=1$,
+where $\rho$ depends only on the base form. Apart from finitely many
+inputs, deviations on the supported set lie on finitely many sequences
+$N=Az^k$. On each sequence the rank is eventually periodic in $k$
+(Theorem~\ref{thm:rays}). Thus changing the point affects the count
+through $x$ by at most $O(\log x)$ on this set
+(Corollary~\ref{cor:corr}). The finite test of Theorem~\ref{thm:catalog}
+has an odd cycle description at complementary modulus two
+(Theorem~\ref{thm:cycle}). At modulus three, in the intermediate case,
+every singleton subset works eventually and at most one pair does
+(Theorem~\ref{thm:sub3}).
+
+\emph{Comparing two sequences.}
+When zero lies in the interior of the convex hull we can use two
+strictly positive directions. Under the integral span and unimodularity
+hypotheses in Section~\ref{sec:interior}, the rank agrees with a
+computable periodic function apart from finitely many terms and two
+kinds of families. These are fixed multiples of primes in residue
+classes and fixed multiples of prime powers with periodic exponents
+(Theorem~\ref{thm:description}). This gives a decision procedure for
+eventual agreement and, in the affirmative case, the last disagreement
+(Theorem~\ref{thm:compare}).
+
+Sections~\ref{sec:oneentry}--\ref{sec:ten} illustrate the distinction
+between signed and nonnegative products. The least difference-lattice
+index realizing the powers of five in the planar interior setting
+with unimodular form and at least four distinct points is ten.
+At this index the example in Theorem~\ref{thm:minimum} has least
+start $114$. Proposition~\ref{prop:twentyfive} gives a second example
+of index 25. Appendix~\ref{sec:tables} gives a terminating construction
+of the table of minimal pairs under a two-sided positivity hypothesis,
+also for rectangular matrices.
+
+\emph{Recovering a transition matrix.}
+Theorem~\ref{thm:sensors} also explains the role of the number of
+states that share a label. For two pooled states we determine exactly
+when words of length at most four suffice to recover the matrix
+without spectral data. In the remaining case its trace suffices.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llrl@{}}
+\toprule
+Order-four example & Eventual exceptions & Least start & Result\\
+\midrule
+Boundary triangle & powers of $3$ & $2$ & Theorem~\ref{thm:threefour}\\
+Index $10$ & powers of $5$ & $114$ & Theorem~\ref{thm:minimum}\\
+Index $25$ & powers of $5$ & $5658$ & Proposition~\ref{prop:twentyfive}\\
+Index $29$ & powers of $29$ & $440$ & Proposition~\ref{prop:439}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here the least start is taken in the entrywise nonnegative domain
+of the given matrix, with no change of origin.
+
+\subsection*{Context and dependence on earlier work}
+For real nonnegative factors the corresponding minimum width is
+the nonnegative rank studied by Cohen and Rothblum~\cite{CR}.
+Requiring integral factors can increase that width. Gouveia and
+Wiebe~\cite{GWslack} identify the nonnegative integer rank of a
+positive affine semigroup's slack matrix with its minimum lift size.
+Their later paper gives a shifted family $tJ+ww\tr$ with
+$w=(1,0,-1)\tr$ and $t\ge1$ whose ordinary and nonnegative integer
+ranks remain two and three, respectively~\cite[Example 2.4]{GW}.
+We ask which parameters are exceptional when that pattern varies.
+
+Two results of the companion preprint~\cite{I} give context.
+First, among
+strictly positive symmetric integral inputs with consecutive shifts,
+the least order for an exceptional count asymptotic to
+$C(\log x)^j$, $C>0$, is $m_j+2$, where $m_j$ is the product of the
+first $j$ primes ($j\ge1$)~\cite[Theorem 11.1]{I}. Hence the order-four
+examples and the constructions at $m=m_j$ for $j\ge2$ attain the
+minimum. The powers of two occur at order four by
+\cite[Corollary 13.3]{I}. Second, the original height-$m$ construction
+has a counting formula, recalled at the end of Section~\ref{sec:face}.
+The proofs of the exceptional sets in Sections~\ref{sec:29}
+and~\ref{sec:threefour} do not require these minimum-order bounds.
+
+The cofactor question in \cite[\S14]{I} motivates
+Theorem~\ref{thm:exact}. In the original construction, even the
+parameters divisible by all primes of $m$ can have several exceptional
+cofactors. For $m=6$, Proposition~\ref{prop:f15} forces higher rank at
+$5\cdot6^k$ for all sufficiently large $k$, since it requires
+$p\ge6$ while $p\mid5$ in any lower-rank product. The new construction
+gives lower rank there and higher rank on the entire supported tail.
+
+\subsection*{Guide to the proofs}
+Sections~\ref{sec:29} and~\ref{sec:threefour} treat powers of 29 and
+three directly. Sections~4--13 study a simplex facet and the effect of
+moving one point. Sections~14--18 develop the interior comparison
+and return to order four for powers of five. Readers interested in
+simulation can go directly to Appendix~\ref{sec:observations}, which
+uses Lemma~\ref{lem:dir} for the lower bound.
+
+\section{An order-four Gram matrix for powers of 29}\label{sec:29}
+\begin{theorem}\label{thm:29}
+Let
+\[
+ Y=\bvec{-7&6\\1&-1\\-4&7\\-2&-2},\qquad W=YY\tr,\qquad X_N=NJ+W.
+\]
+For every integer $N\ge699$,
+\[
+ \rank X_N=3,\qquad
+ \rk X_N=\begin{cases}4&N=29^k,\\3&\text{otherwise}.\end{cases}
+\]
+Every positive power of $29$ is exceptional. Proposition~\ref{prop:439}
+settles every smaller admissible input. The order is minimal for
+symmetric inputs with consecutive
+shifts and logarithmic exceptional growth.
+\end{theorem}
+\begin{proof}
+Write $y_i\tr$ for the rows of $Y$. The first three rows of
+$[\1\ Y]$ have determinant 29. They satisfy
+$3y_1+25y_2+y_3=0$ in the last two coordinates, and
+$y_4=y_1+y_2-y_3$. The least entry of $X_N$ is $N-13$.
+The Gram representation gives the ordinary rank whenever $N>0$.
+
+\emph{Exclusion at powers.}
+Suppose $N=29^k$, $k\ge1$, and $X_N=AB$ at width three. Write
+$A_i$ for row $i$ and $B_i$ for column $i$ of the respective factors.
+The weighted sums
+\[
+ 3A_1+25A_2+A_3=g t\tr,\qquad
+ 3B_1+25B_2+B_3=f s
+\]
+define primitive integral $t,s$ with $g,f>0$. Both vectors are strictly
+positive. Indeed the leading three-by-three block of $X_N$ is
+invertible, so no coordinate vanishes throughout either leading block
+of factors. Multiplication gives
+\begin{gather*}
+ As=p\1,\qquad t\tr B=q\1\tr,\qquad p=29N/f,\qquad q=29N/g,\\
+ h=t\tr s,\qquad gh=29p,\qquad fh=29q,\qquad pq=hN .
+\end{gather*}
+Thus $p,q$ are powers of 29, allowing exponent zero. The identity
+$h=pq/N$ makes the integer $h$ a power of 29 as well. Since
+$h\ge3$, it follows that $29\mid h$. Modulo 29 the first two rows of $Y$
+form an invertible matrix $M$. Since $29\mid N$, the corresponding
+principal minor of $X_N\equiv YY\tr$ is $(\det M)^2\ne0$ in $\F_{29}$,
+and the two columns of $Y$ give the matching upper bound. If $29$ divided both
+$p$ and $q$, then both factors would have rank two modulo 29 by
+primitivity. The image of $B$ would be $t^\perp$, containing the
+nonzero kernel vector $s$ of $A$. The product would have rank at
+most one. Thus $p=1$ or $q=1$. In the first case the four distinct
+rows of $A$ must be coordinate rows, as $s$ is strictly positive.
+There are only three. Transpose for the second case. Distinctness
+follows from the four distinct $y_i$ and full column rank of $Y$.
+
+\emph{Products away from powers.}
+Write $N=PQ$, with $Q$ the full power of 29 in $N$ and $P>1$.
+For each nonzero residue of $P$ we give three initial products.
+An initial product at $(p,q)$ has
+\begin{equation}\label{eq:seed29}
+ AB=pqJ+W,\qquad As=p\1,\quad t\tr B=29q\1\tr,\quad t\tr s=29,
+ \qquad A,B\ge0,\quad s,t>0
+\end{equation}
+over the integers. Replacing $A$ by $A+j\1 t\tr$ and $B$ by
+$B+l s\1\tr$ gives the product at $(p+29j,q+l)$ for all $j,l\in\N$.
+The three rows of the table use the smallest $p\ge p_0$ in the chosen
+residue.
+\[
+\begin{array}{c|rr|l}
+ &p_0&q&\text{range used}\\\hline
+ {\rm I}&699&1&Q=1\\
+ {\rm II}&15&29&Q=29\\
+ {\rm III}&2&841&Q\ge841
+\end{array}
+\]
+In row II the hypothesis $N\ge699$ gives $P\ge25$.
+In every row $P\ge p_0$, so the least eligible $p$ in the class of
+$P$ satisfies $p\le P$. We may therefore take $j=(P-p)/29$
+and $l=Q-q$, both nonnegative. Here are the complete data to check
+the 84 identities, using only inverses of order three.
+Within each block below the first line lists the indices for residues
+$1,\ldots,14$, and the second line those for $15,\ldots,28$.
+\[
+\setlength{\arraycolsep}{3.3pt}
+\begin{array}{c|rrrrrrrrrrrrrr}
+ {\rm I}&1&9&2&8&1&2&2&3&1&2&6&3&1&2\\
+          &6&3&1&4&1&3&1&4&5&3&7&4&5&2\\
+ {\rm II}&2&1&5&1&23&10&6&8&23&4&1&3&3&12\\
+          &2&22&23&23&20&1&19&7&4&1&24&21&28&24\\
+ {\rm III}&2&1&2&1&15&15&1&2&15&2&1&1&1&1\\
+           &2&2&2&15&1&1&1&5&1&1&15&1&15&1
+\end{array}
+\]
+In row I, use the indicated index in the following list of quadruples,
+numbered from one, reading each row from left to right and the rows from top to bottom.
+\[
+\begin{array}{rrr}
+(-1,0,0,-1)&(-1,-1,0,1)&(-2,-1,-1,-1)\\
+(-1,-1,-1,0)&(-1,1,0,-1)&(-2,-1,1,0)\\
+(-1,0,0,1)&(-3,-2,-2,-1)&(-5,-3,2,1)
+\end{array}
+\]
+For a quadruple $(a,b,c,d)$ form $L$ with rows $(a,b),(c,d)$ and
+$(-a-c,-b-d)$. Take $t=\1_3$, $s$ the componentwise least
+nonnegative residues of $pL(-7,-8)\tr$ modulo 29, and
+$B=s\1\tr+LY\tr$. Put $X=pqJ+W$ and
+$A=X_{:,1:3}(B_{:,1:3})^{-1}$.
+
+In rows II and III take $s=\1_3$. For index $i$ use the row pair
+\[
+ (x,y)=\begin{cases}
+ ((-1,0,1),(i-1,-1,2-i))&1\le i\le14,\\
+ ((-1,1,0),(i-15,14-i,1))&15\le i\le28 .
+ \end{cases}
+\]
+Take $t\tr$ to be the least nonnegative residues of
+$p^{-1}(3x+25y)$ modulo 29 and $u=(pt\tr-3x-25y)/29$.
+Use rows $u+x,u+y,u,u+x+y$ for $A$, and
+$B=(A_{1:3,:})^{-1}X_{1:3,:}$.
+
+For clarity, the finite verification of~\eqref{eq:seed29} for each
+of the three lines gives 28 nonsingular systems, 28 integral
+nonnegative products and 28 valid direction pairs. One can check
+each inverse by replacing the appropriate column of the system
+matrix by the right-hand side and dividing the determinant by the
+original determinant. The fourth row or column follows from the
+displayed affine relation. The program \texttt{prime29.py} in the
+supplement also checks the full products and both increments.
+The minimum order follows from~\cite[Theorem 11.1]{I}, since the count
+for a fixed start is $\log x/\log29+O(1)$.
+\end{proof}
+
+
+\begin{proposition}[Complete exceptional set for the 29 example]\label{prop:439}
+For every $N\ge13$, the integer rank is four precisely when $N$ is a
+positive power of $29$ or belongs to the following set of $51$ integers.
+\[
+\begin{gathered}
+ 13\text{--}24,\ 26,27,31,33,37,41,43,47,49,51,53,57,59,61,67,69,71,73,\\
+ 87,89,93,103,107,109,113,127,149,157,163,167,169,211,223,227,263,281,379,397,439.
+\end{gathered}
+\]
+In particular $440$ is the least start for the pure powers rule.
+A width-three product with $h=29^2$ exists precisely for
+$N\equiv10\pmod{29}$ in this domain.
+\end{proposition}
+\begin{proof}
+We first reduce the search for an obstruction to small systems of
+order three. Take $s,t,p,q,h,f,g$ as in Theorem~\ref{thm:29}.
+Their definitions, positivity and identities hold for arbitrary
+$N\ge13$ at width three. Distinctness of the rows gives $p,q>1$.
+
+\emph{The two possible pairings.}
+Subtract row three from the first two rows of $A$, and column
+three from the first two columns of $B$. The resulting difference
+matrices multiply to a matrix of determinant $29^2$, since the
+two differences of the $y_i$ have determinant of absolute value 29.
+Their signed maximal minors are integral multiples of $s$ and $t$
+respectively, by primitivity. Cauchy--Binet gives $h\mid29^2$.
+Thus $h=29$ or $29^2$.
+
+The leading two-by-two minor of $X_N$ is $113N+1$. It vanishes
+modulo 29 exactly when $N\equiv10$. Otherwise the modular rank is
+two since the leading three-by-three determinant is $29^2N$ and
+the fourth row and column are determined by the first three.
+As in Theorem~\ref{thm:29}, the two weights $p,q$ cannot then both
+be divisible by 29. This excludes $h=29^2$ by $gh=29p$, $fh=29q$.
+
+Conversely every $N\ge13$ in the residue $10$ is $39+29j$ for
+$j\in\N$. Use
+\[
+ A_0=\bvec{7&18&5\\2&2&35\\7&13&7\\2&7&33},\qquad
+ B=\bvec{10&3&13&0\\3&0&1&2\\0&1&0&1},\qquad
+ t=\bvec{2\\3\\23},\quad s=\bvec{118\\10\\25}.
+\]
+Here $A_0B=X_{39}$, $t\tr B=29\1\tr$ and $t\tr s=841$.
+For $A=A_0+j\1 t\tr$ the weighted sums defining the directions
+are $Nt\tr$ and $s$. Hence $AB=X_N$ with the stated pairing.
+
+\emph{A finite test outside this residue.}
+Now $h=29$. Since $pq=29N$, transpose as necessary to obtain
+\[
+        p=P>1,\quad (P,29)=1,\quad q=29Q,\quad PQ=N.
+\]
+Then $g=P$, $f=29Q$ and each entry of $s,t$ is between 1 and 27.
+Write $A',B'$ for the leading square blocks of order three.
+The row space of $X_N$ and the weighted mean give
+$B=Qs\1\tr+L Y\tr$. The first two $y_i$ form an integral basis,
+so $L$ is integral. As $t\tr[s\ L]=(29,0,0)$ and $t$ is primitive,
+$29\mid\det[s\ L]$. Thus $29^2Q\mid\det B'$.
+From $A's=P\1$ and primitivity, $P\mid\det A'$.
+The product of the two determinants is $29^2N$, so
+\[
+                |\det A'|=P,\qquad |\det B'|=29^2Q .
+\]
+Comparing coefficients gives $AL=Y$. For $v=(-7,-8)\tr$ we have
+$Yv\equiv\1\pmod{29}$. Inverting $A'$ modulo 29 now gives
+$s\equiv PLv\pmod{29}$.
+
+Each column of $A$ and row of $B$ has the form $(a,b,c,a+b-c)$
+up to transposition. We enumerate the following candidates.
+\begin{itemize}
+\item If $P\le13$, take columns of $A$ with entries in $[0,P]$
+and $3a+25b+c=Pu$ for $1\le u\le27$. The bound follows from
+$As=P\1$, and $u$ is the corresponding coordinate of $t$.
+\item Otherwise take rows of $B$ with entries in $[0,29Q]$ and
+$3a+25b+c=29Qu$ for $1\le u\le27$. Here $u$ is the coordinate
+of $s$. Keep the row only if $u\equiv P(-7x-8y)\pmod{29}$ with
+\[
+       x=-(a-Qu)-6(b-Qu),\qquad y=-(a-Qu)-7(b-Qu).
+\]
+Indeed $(x,y)$ is its row of $L$.
+\end{itemize}
+For each unordered triple require the indicated absolute determinant
+on the first three coordinates. Solve the other factor using that
+block and reject if any entry is negative or nonintegral. This is
+exhaustive since the order of the inner coordinates is immaterial.
+
+\emph{Finite verification.}
+All 51 displayed integers are outside the residue 10.
+Trying every split above on these integers gives the following totals
+in \texttt{complete29.py}. In the second row $Q\le3$ throughout.
+\[
+\begin{array}{lrrrr}
+\toprule
+ &\text{splits}&\text{triples}&\text{correct determinant}&\text{completions}\\
+\midrule
+ A\text{ columns}&39&2\,564\,202&86\,185&0\\
+ B\text{ rows}&53&3\,979\,846&95\,243&0\\
+\bottomrule
+\end{array}
+\]
+At $439$ alone the row test leaves 13 rows and 57 determinant
+survivors. As a cross-check, dropping the congruence on $L$ and
+keeping only the range and divisibility of the weighted sum by 29
+leaves 622 rows. The separate check \texttt{alternate439.cpp}
+tries all $39\,913\,740$ triples and rules out all $38\,417\,112$
+nonsingular ones.
+
+A further check, \texttt{small\_side29.cpp}, covers all 51 listed
+values using the reduction to $h=29$ and the linear identities.
+Orient the product so that $2\le p\le q$. Then $p\mid29N$ and
+$p^2\le29N$. Each column of $A$ has the form $(a,b,c,a+b-c)\tr$
+with entries in $[0,p]$ and $p\mid 3a+25b+c$, since $g=p$.
+For each of the 93 choices of $(N,p)$,
+consider triples of columns and solve for $B$ when the leading
+block is nonsingular. One may discard a pair if the four
+Cramer numerators for the third coefficient have both signs, since
+they share a denominator. No triple gives a nonnegative integral $B$.
+This check uses neither the prescribed value of $|\det A'|$ nor
+the congruence on $L$.
+
+For the positive certificates, the interval $13\le N\le439$
+contains 375 inputs outside the list and the power $29$.
+The product at 39 covers 14 of these. Another 29 products are given
+in \texttt{extra29.json}. The remaining 332 use the initial products
+of Theorem~\ref{thm:29}. For every positive integer split $N=PQ$ with $P>1$ and
+$\gcd(P,29)=1$, try all
+three products at $P\bmod29$, allowing negative increments
+$j=(P-p)/29$, $l=Q-q$ whenever the updated factors are nonnegative.
+The identity is polynomial in the increments. Here $(p,q)$ denotes
+the seed parameters of~\eqref{eq:seed29}.
+The same procedure on $440\le N\le698$ covers all but $443$,
+for which the factors are
+\[
+ \bvec{15&17&30\\33&15&13\\16&17&28\\32&15&15},
+ \qquad
+ \bvec{5&4&1&8\\9&20&24&5\\10&1&3&8}.
+\]
+The checks \texttt{complete29.py} and \texttt{boundary29.py}
+multiply out all 634 products. Theorem~\ref{thm:29} covers the
+remaining inputs.
+\end{proof}
+
+\subsection*{Why width three fails at 439}
+The smallest entry of $X_{439}$ is $426$. Why should three components
+still be insufficient? In fact, we can meet either constraint on the
+factors separately. We can keep both factors nonnegative if we allow
+fractions, and we can keep both integral if we allow negative entries.
+It is the simultaneous requirement that costs a fourth component.
+
+\emph{An integer midpoint.}
+For three consecutive shifts we can keep the same left factor. Put
+\[
+ C=\bvec{0&1&1\\1&0&1\\1&1&0\\0&0&2},\qquad
+ D_{438}=\bvec{205&221&211&215\\303&206&292&217\\220&219&216&223}.
+\]
+Direct multiplication gives $CD_{438}=X_{438}$. Each row of $C$
+sums to two. Hence, with $J_{3,4}$ the all-ones matrix of the indicated size,
+\[
+ D_N=D_{438}+\tfrac{N-438}{2}J_{3,4},\qquad CD_N=X_N.
+\]
+The first three rows of $C$ have determinant two, so this right factor
+is unique for the chosen $C$. Moving from $438$ to $440$ adds one to
+every entry of $D_{438}$. Halfway there, all twelve entries are
+half-integers, although the product is integral.
+
+\begin{figure}[!ht]
+\centering
+\definecolor{midorange}{HTML}{B54A13}
+\definecolor{gridgray}{HTML}{A0B3C3}
+\setlength{\unitlength}{1pt}
+\begin{picture}(428,137)
+\small\sffamily
+\color{gridgray}\linethickness{0.55pt}
+\put(37,26){\line(1,0){119}}\put(37,110){\line(1,0){119}}
+\put(54,10){\line(0,1){116}}\put(138,10){\line(0,1){116}}
+\put(54,110){\circle*{4}}\put(138,26){\circle*{4}}
+\color{ink}
+\put(32,26){\makebox(0,0)[r]{221}}\put(32,110){\makebox(0,0)[r]{222}}
+\put(54,4){\makebox(0,0){205}}\put(138,4){\makebox(0,0){206}}
+\put(4,132){\makebox(0,0)[l]{$(D_N)_{12}$}}
+\put(164,4){\makebox(0,0)[l]{$(D_N)_{11}$}}
+\linethickness{1.1pt}\put(54,26){\line(1,1){84}}
+\put(54,26){\circle*{8}}\put(138,110){\circle*{8}}
+\put(65,17){\makebox(0,0)[l]{438}}\put(127,119){\makebox(0,0)[r]{440}}
+\color{midorange}\put(96,68){\circle*{11}}\color{white}\put(96,68){\circle*{6}}
+\color{midorange}\put(107,65){\makebox(0,0)[l]{\bfseries 439}}
+\color{ink}\put(205,2){\makebox(223,132)[c]{\normalfont\small
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$N$ & Entries of $D_N$ & $\rk X_N$\\
+\midrule
+$438$ & Integers & $3$\\[3pt]
+\textcolor{midorange}{$439$} & Half-integers & \textcolor{midorange}{$4$}\\[3pt]
+$440$ & Integers & $3$\\
+\bottomrule
+\end{tabular}}}
+\end{picture}
+\caption{Two entries of the unique right factor for fixed $C$.
+The open circle lies halfway between lattice points. This rules out
+$C$ at $439$. Proposition~\ref{prop:439} rules out every other
+width-three choice as well.}\label{fig:mid439}
+\end{figure}
+
+Thus even on this line of positive symmetric matrices of ordinary
+rank three, the integer midpoint of two matrices of nonnegative
+integer rank three can have nonnegative integer rank four.
+An interpolation of feasible solutions would miss the extra component.
+
+\emph{Why the powers of 29 are different.}
+At $439$ there is one admissible arithmetic split, and we still have
+to check its geometry. At $N=29^k$ with $k\ge1$ there is no split to
+check. The proof of Theorem~\ref{thm:29} forces one of the two
+weighted sums to equal one, leaving only three coordinate vectors
+for four distinct rows or columns. Increasing $k$ never removes this
+obstruction.
+
+\emph{Geometry over the reals.}
+Adding $NJ$ translates all rows by the same vector, so every row
+difference stays fixed. To see how much room a nonnegative real
+factorization has, take the triangle with vertices
+\[
+ z_1=(-7,-2),\qquad z_2=(7,-2),\qquad z_3=(-7,12).
+\]
+Each $y_i$ lies in it, since its coordinates satisfy $x\ge-7$,
+$y\ge-2$ and $x+y\le5$. For $y_i=(x,y)$ its barycentric coordinates are
+\[
+ (\lambda_{i1},\lambda_{i2},\lambda_{i3})
+   =\tfrac1{14}(5-x-y,\ x+7,\ y+2).
+\]
+They are nonnegative and sum to one. Since $y_i=\sum_h\lambda_{ih}z_h$,
+\[
+ (X_{439})_{ij}=\sum_{h=1}^3\lambda_{ih}(439+z_h\cdot y_j).
+\]
+Each $439+z_h\cdot y_j$ is positive since $|z_h\cdot y_j|\le 7(7+12)<439$. The three vertices thus give
+three common row patterns, and each target row is a convex combination
+of them. The coefficients need not be integers.
+
+\emph{What integrality changes.}
+The original triangle has the asymmetric balance
+$3y_1+25y_2+y_3=0$. Its weights sum to $29$, the same number that
+enters the constraint $pq=29N$ above. Since $439$ is prime and
+$439\equiv4\pmod{29}$, the only possible split after transposition
+is $P=439$, $Q=1$. In particular $q=29$ bounds every entry of $B$.
+Primality restricts the search to this split. The geometry of the
+rows then determines whether the complementary coefficients can
+all be nonnegative.
+
+\emph{How close is the best candidate?}
+Let $\mathcal B$ consist of the $57$ determinant survivors at $439$,
+one per unordered triple. For $N_j=439+29j$ and $B\in\mathcal B$,
+let $A_j(B)$ be the unique solution of $A_j(B)B=X_{N_j}$, obtained
+from the first three columns. The fourth column follows by the same
+linear relation on both sides. For $0\le j\le3$ all these solutions
+are integral. We measure the worst coefficient in the best solution by
+\[
+ \mu_j=\max_{B\in\mathcal B}\ \min_{i,h}(A_j(B))_{ih}.
+\]
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$N_j$ & 439 & 468 & 497 & 526\\
+\midrule
+Best minimum entry $\mu_j$ & $-3$ & $-2$ & $-1$ & $0$\\
+Feasible triples in $\mathcal B$ & 0 & 0 & 0 & 1\\
+Nonnegative integer rank of $X_{N_j}$ & 4 & 3 & 3 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+One triple attains all four maxima. At $j=0$ it gives
+\[
+ A_0(B)=\bvec{16&48&-3\\15&10&18\\16&45&-2\\15&13&17},
+ \qquad B=\bvec{8&27&26&9\\9&0&2&7\\12&2&1&13}.
+\]
+Each column of $B$ sums to $29$. Adding one to every entry of
+$A_0(B)$ therefore adds $29$ to every entry of the product. After
+three steps the smallest coefficient reaches zero.
+
+\emph{Why the distinction matters for optimization.}
+At $439$ the search is exhaustive, so $\mu_0=-3$ certifies infeasibility
+at width three. At $468=2\cdot234$ and $497=7\cdot71$ the displayed
+splits already give feasible products outside $\mathcal B$.
+An optimizer that kept only the original triples would therefore
+overestimate the required width at both parameters. The margin
+measures feasibility within a specified family. To use a negative margin as a certificate for the full problem,
+one must also rule out solutions outside that family.
+The supplement's \texttt{margin29.py} checks the table and both
+alternative products by exact arithmetic.
+
+\section{Exactly the powers of three at order four}\label{sec:threefour}
+
+Here the origin lies on an edge of the convex hull. This permits a
+zero in a primitive direction, so the argument at powers needs one
+additional step. Three formulas suffice for all the remaining inputs.
+
+\begin{theorem}\label{thm:threefour}
+Let
+\[
+ Y=\bvec{2&0\\-1&0\\1&1\\0&2},\qquad
+ X_N=NJ+YY\tr,\qquad
+ M=X_3=\bvec{7&1&5&3\\1&4&2&3\\5&2&5&5\\3&3&5&7}.
+\]
+For every integer $N\ge2$, the ordinary rank is three and
+\[
+ \rk X_N=\begin{cases}
+ 4& N=3^k,\quad k\ge1,\\
+ 3&\text{otherwise}.
+ \end{cases}
+\]
+Thus the positively started sequence $M+cJ$, $c\ge0$, has
+$E(x)=\lfloor\log_3(x+3)\rfloor$ for $x\ge0$. Its order is least
+possible among symmetric consecutive examples, even if the integral
+Gram condition is dropped.
+\end{theorem}
+\begin{proof}
+Write $x,d$ for the two columns of $Y$. The first three rows of
+$[\1\ Y]$ have determinant $-3$, so the rank assertion follows from
+the Gram representation with diagonal weights $N,1,1$. The least
+entry is $N-2$.
+
+\emph{Three constructions.} Write $N=PQ$ where $Q$ is the full
+power of three in $N$. Suppose $P>1$. In the following table the
+left triple is row $i$ of $A$ and the right triple lists column $j$
+of $B$. Use $(x,d)=(x_i,d_i)$ on the left and $(x_j,d_j)$ on the
+right. Residues of $P$ are modulo three.
+\[
+\begin{array}{c|c|c}
+ &A_{i:}&B_{:j}\tr\\\hline
+ P\equiv2&
+ ((P+2x-d)/3,(P-x-d)/3,d)&(Q+x,2Q-x,Q+d)\\[2pt]
+ P\equiv1,\ Q\ge3&
+ ((P+x-2d)/3,(P-2x-2d)/3,d)&(2Q+x,Q-x,2Q+d)
+\end{array}
+\]
+All $x_i+d_i\equiv2\pmod3$. The four listed points give
+nonnegative entries at the minimal parameters $(2,1)$ and $(4,3)$,
+respectively, and each entry is nondecreasing in its parameter.
+In either row the first two entries of $A_{i:}$ differ by $x_i$,
+the last is $d_i$, and the coefficient of $Q$ in the product is $P$.
+Thus $AB=X_N$.
+
+For $Q=1$, $P\equiv1$, use
+\[
+ A=\bvec{0&1&2\\2&0&1\\1&1&1\\2&1&0},\qquad
+ B=\frac13\left(NJ+\bvec{-4&2&-1&2\\8&-4&8&8\\2&-1&-1&-4}\right).
+\]
+Here $N\ge4$ and all entries of the correction matrix are $-1$
+modulo three. Its product on the left by $A$ is $3YY\tr$, and the
+row sums of $A$ are three. This covers the last case.
+
+\emph{Obstruction.} Let $N=3^k$, $k\ge1$, and suppose $X_N=AB$
+has width three. Write $A_i$ for its left rows and $B_j$ for its
+right columns. The factors have full rank and are affine functions
+of the labels, since the column and row spaces are those given by
+$[\1\ Y]$. Write
+\[
+ A_1+2A_2=g t\tr,\quad B_1+2B_2=f s,\qquad
+ As=p\1,\quad t\tr B=q\1\tr,
+\]
+where $t,s$ are primitive nonnegative integral columns. The last
+two identities follow by averaging at zero, with $p=3N/f$ and
+$q=3N/g$ positive integers. For $h=t\tr s$ this gives
+$gh=3p$, $fh=3q$ and $pq=hN$.
+In particular $h$ is a positive power of three or one.
+
+If $3\mid h$, the two integers $p,q$ cannot both be divisible by three. Indeed modulo three
+$X_N\equiv YY\tr$ has rank at most two, and rows one and three of
+$Y$ form a matrix $M$ with $\det M=2$, so the corresponding principal
+minor $(\det M)^2$ is nonzero. If both vanished,
+$As=0$, $t\tr B=0$, and both factors would have rank two.
+The image of $B$ would then be $t^\perp$,
+contain the nonzero vector $s$, and lose a dimension under $A$.
+This is impossible. In particular $9\nmid h$, since $9\mid h$
+forces $3\mid p,q$.
+
+If $t_j=0$, the corresponding column of $A$ vanishes at the
+first two points. Affineness forces it to be a positive integral
+multiple of $d$, since $d_3=1$. The same applies to a zero of $s$
+and a row of $B$. Each direction has at most one zero by independence.
+The two zeros cannot occur together. Indeed put $Z=[\1\ Y]$,
+$A=ZL$, $B=RZ\tr$, so $LR=\operatorname{diag}(N,1,1)$.
+The corresponding entry of $R(LR)^{-1}L=I$ would be the product of
+the two positive multipliers. Hence their indices would coincide and
+both multipliers would be one. Deleting that coordinate would give
+width two for $NJ+xx\tr$.
+
+To exclude this last possibility, its factors would be
+$\1 a\tr+xu\tr$ and $b\1\tr+v x\tr$ by their spaces.
+Evaluation at $x=0,1$ makes the coefficients integral. The entries
+of $a,b$ are strictly positive, since $0$ is interior to the range of
+$x$ and no affine component is identically zero. Comparing coefficients
+gives $u\tr b=a\tr v=0$ and $u\tr v=1$. Both $u,v$ have opposite
+nonzero signs in their two coordinates. Their dot product, if positive,
+is at least two.
+
+It follows that $h\ge2$, hence $h=3$. Thus at least one of $p,q$
+equals one, since both are powers of three. If $s,t$ are positive,
+this forces four distinct rows or columns to be coordinate vectors
+of length three, impossible. Otherwise transpose to put the zero in
+$t$, at position $j$, so $s>0$. Say $A_{:j}=c d$. The average
+$\bar B=(B_1+2B_2)/3=(q/3)s$ satisfies
+$A(B_4-\bar B)=2d$, so $B_4-\bar B=(2/c)e_j$. Thus
+$3\mid q s_i$ for $i\ne j$. If $3\nmid q$, both positive $s_i$
+off $j$ would be at least three, contrary to $h=3$. Hence $3\mid q$,
+so $p=1$, again impossible since $s>0$. The four rows are distinct
+because the labels are distinct and $Z$ has full column rank.
+
+The count follows directly. Infinitely many powers with unbounded
+successive gaps preclude eventual periodicity. Minimality follows from
+\cite[Theorem 11.1]{I}.
+\end{proof}
+
+\begin{remark}
+The positivity qualification in the unit-row argument matters.
+For the four rows $(3,0),(3,1),(-2,0),(-2,1)$ of $Y$,
+write $x,d$ for its columns. Then
+\[
+ NJ+YY\tr=
+ \bvec{1&0&0\\1&0&1\\0&1&0\\0&1&1}
+ \bvec{N\1\tr+3x\tr\\ N\1\tr-2x\tr\\ d\tr}
+ \qquad(N\ge6).
+\]
+The left factor sends $(1,1,0)\tr$ to $\1$ but has four distinct
+rows. In particular this rectangle gives no obstruction at powers
+of five.
+\end{remark}
+
+\section{A simplex and one additional point}\label{sec:face}
+We collect the notation shared by the constructions and the tests.
+The counting convention at the end of this section connects them
+to the growth results of the companion paper.
+
+\smallskip
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}p{.253\linewidth}p{.688\linewidth}@{}}
+\toprule
+Symbol & Meaning in Sections~\ref{sec:face}--\ref{sec:ternary}\\
+\midrule
+$m,\ n=m-1$ & Number of facet points and their coordinate dimension.\\
+$r=m+1$ & Ordinary rank. The matrix has order $r+1=m+2$.\\
+$N=N_0+c$ & Matrix parameter. The shift is $c$.\\
+$U,\ *$ & Last base label and appended label.\\
+$G,\sigma, F$ & Unimodular form on the facet, height sign and full form.\\
+$\lambda, T$ & Affine coefficients of the appended point and the matrix adjoining its row.\\
+$H_N, X_N$ & Base matrix and full matrix $T H_N T\tr$.\\
+$\gamma,\rho,\delta_N$ & $G^{-1}\1$, $\1\tr\gamma+\sigma$ and $\gcd(m,1+\rho N)$.\\
+$s,t,p,q,h$ & Primitive directions, their constant values in the two factors and the pairing $h=t\tr s$.\\
+$R_m(N)$ & Largest divisor of $N$ coprime to $m$. It is one on supported integers.\\
+$D_m(x),E(x),B_m$ & Leading term for the supported count, exceptional count and its multiplier when defined.\\
+$Z_0, M, \xi$ & Full power of a chosen prime $z$ in $m$, complementary modulus $m/Z_0$ and a representative of $N$ modulo the indicated modulus.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\smallskip
+
+Fix $m\ge4$, $n=m-1$ and $r=m+1$. Let $G$ be a symmetric integral
+unimodular matrix of size $n$, $\sigma\in\{-1,1\}$ and
+$F=\operatorname{diag}(G,\sigma)$. Take the $r$ base points
+\[
+ v_i=(e_i,0)\ (1\le i\le n),\qquad v_m=(-\1,0),\qquad v_U=(0,1).
+\]
+We regard them as columns, with $U$ the last base label.
+Let $V$ have rows $v_i\tr$. Append a point $v_*=(y_*,d_*)\ne v_U$
+with integral entries, $d_*\ge1$ and
+$\1\tr y_*+d_*\equiv1\pmod m$. Its affine coefficients
+$\lambda=(c_1,\ldots,c_m,d_*)\tr$ are integral, since
+\[
+ c_m=(1-d_*-\1\tr y_*)/m,\quad c_i=(y_*)_i+c_m\quad(i<m).
+\]
+Conversely every such integral column of sum one and last entry
+at least one, other than the unit column at $U$, gives an admissible
+point. Write
+\begin{equation}\label{eq:general}
+ T=\binom{I_r}{\lambda\tr},\qquad H_N=NJ+VFV\tr,\qquad
+ X_N=T H_N T\tr=NJ+W.
+\end{equation}
+Use $v_i=(y_i,d_i)$ for all labels. Set
+$\gamma=G^{-1}\1$, $\rho=\1\tr\gamma+\sigma$ and
+$\delta_N=\gcd(m,1+\rho N)$. We consider $N>0$ and make assertions
+about $\rk X_N$ only in the nonnegative domain.
+The first $m$ points, called the facet points, have average zero.
+The matrix $[\1\ V]$ has absolute determinant $m$, by subtracting
+row $U$ from the others and adding the first $n$ differences to the
+last. Thus $H_N$ is invertible and $X_N$ has rank $r$.
+
+\begin{lemma}[Restrictions on a product]\label{lem:base}
+For any width-$r$ product $X_N=AB$ over $\N$ there are primitive
+$s,t\in\N^r$ with $As=p\1$, $t\tr B=q\1\tr$, $h=t\tr s$ and
+\begin{equation}\label{eq:packet}
+ pq=hN,\qquad m\le h,\qquad p,q\mid mN,\qquad
+ \gcd(p,q,h)\mid1+\rho N,\qquad h\mid m\delta_N .
+\end{equation}
+The two directions together have at most one zero coordinate.
+If $t_j=0$, then $A_{:j}=c d$ for an integer $c>0$, with $d$ the
+height column, and
+\begin{equation}\label{eq:atU}
+ B_{:U}=(N/p)s+(\sigma/c)e_j .
+\end{equation}
+The transposed assertion holds when $s_j=0$.
+If $\delta_N=1$, then after transposing and permuting inner coordinates
+we have
+\begin{equation}\label{eq:normal}
+ h=m,\quad t=(\1_m,0)\tr,\quad s=(\1_m,b)\tr,\quad b>0,\quad
+ p\mid N,\quad p>1,\quad (p,m)=1,\quad q=mN/p ,
+\end{equation}
+using block notation for the two columns. In particular every supported
+$N$ with $\delta_N=1$ is exceptional.
+\end{lemma}
+\begin{proof}
+Put $Z=T[\1\ V]$. The full-rank spaces give
+\[
+ A=ZL,\qquad B=RZ\tr,\qquad LR=\operatorname{diag}(N,F)=D_N
+\]
+with invertible rational $L,R$. The first row of $L$ and first
+column of $R$ are averages over the facet rows and columns of the
+factors. They are nonnegative and pair to $N>0$. Let $t\tr$ and
+$s$ be their respective primitive integral directions. Put
+\[
+        h=t\tr s,\qquad p=L_{1:}s,\qquad q=t\tr R_{:1}.
+\]
+Then $h>0$, $L_{1:}=(p/h)t\tr$ and $R_{:1}=(q/h)s$, so $pq=hN$.
+The other rows of $L$ annihilate $s$ and the other columns of $R$
+are annihilated by $t\tr$. Hence $As=p\1$ and $t\tr B=q\1\tr$,
+which show that $p,q$ are positive integers.
+
+Subtract the row at $U$ from the facet rows of $A$, and the column
+at $U$ from the facet columns of $B$. The resulting matrices multiply
+to a matrix of absolute determinant $m^2$ by the difference determinant
+above and unimodularity of $F$. The vectors of signed maximal minors
+of the first matrix and of the transpose of the second are integral
+multiples of $s$ and $t$, by primitivity. Cauchy--Binet therefore
+gives $h\mid m^2$.
+
+Choose integral $u,v$ with $u\tr s=t\tr v=1$. Write
+\[
+ u\tr L^{-1}=(1/p,z\tr),\qquad R^{-1}v=(1/q,{z'}\tr)\tr .
+\]
+The initial entries follow from $Ls=pe_1$ and $t\tr R=qe_1\tr$.
+Evaluating $u\tr B$ and $Av$ at the coordinate units gives
+$Fz=\eta-(N/p)\1$ and $Fz'=\eta'-(N/q)\1$ with integral $\eta,\eta'$.
+Evaluation at $(-\1,0)$ gives $p,q\mid mN$, or $h\mid mq,mp$.
+Now
+\[
+ u\tr v=1/h+(\eta-(N/p)\1)\tr F^{-1}(\eta'-(N/q)\1).
+\]
+Multiply by $h$ and use $pq=hN$ to get
+$\gcd(p,q,h)\mid 1+\rho N$. At any prime the excess valuation of
+$h$ over $m$, if positive, is bounded by the valuations of $m,p,q,h$
+because $h\mid m^2,mp,mq$. Hence $h\mid m\delta_N$.
+
+If $t_j=0$, the corresponding column of $A$ vanishes on the facet.
+Affineness and independence make it a positive multiple $c d$, with
+$c$ integral by evaluation at $U$. Since
+$A(B_{:U}-(N/p)s)=\sigma d$, injectivity gives~\eqref{eq:atU}.
+Independence allows at most one zero per direction. If both directions
+had a zero, the corresponding entry of $R D_N^{-1}L=I$ would be
+$\sigma$ times the product of the two positive multipliers. This
+forces the positive sign, equal indices and both multipliers one.
+Deleting this coordinate leaves a width-$m$ product for
+$(N+y_i\tr G y_j)_{ij}$. Its two factors have the form
+$[\1\ Y]L'$ and $R'[\1\ Y]\tr$ with $Y$ the horizontal coordinates
+and $L'R'=\operatorname{diag}(N,G)$. The matrices $L',R'$ are integral
+by evaluation at zero and the units. Their constant row and column
+are strictly positive since zero is interior to the horizontal simplex.
+Thus the two primitive directions have pairing at least $m$. Yet the
+same maximal-minor argument at zero and the units makes this pairing
+divide $|\det G|=1$, a contradiction.
+
+Consequently $h\ge m$. When $\delta_N=1$, equality holds, with exactly
+one zero and every other coordinate product one. Orient as
+in~\eqref{eq:normal}. Now~\eqref{eq:atU} gives $p\mid N$ and hence
+$m\mid q$. The gcd condition forces $(p,m)=1$. If $p=1$, positivity
+of $s$ forces $r+1$ distinct rows of $A$ to be coordinate rows of
+length $r$. The rows are distinct since the points are distinct and
+$D_N Z\tr$ has full row rank. This proves the lemma.
+\end{proof}
+
+\begin{proposition}[Structure at a zero]\label{prop:defect}
+Suppose $t_j=0$ in Lemma~\ref{lem:base}. Move $j$ to the last
+position and write $A_{:j}=c d$. Then
+\[
+ \frac{p}{\gcd(p,N)}=c,\qquad c\mid\delta_N,\qquad
+ h=mc,\qquad t=\binom{\1_m}{0},\qquad
+ s=\binom{c\1_m}{b},\quad b>0,\quad (b,c)=1 .
+\]
+In fact $p=cP$, $q=mQ$, where $PQ=N$, $P>1$, $(P,m)=1$.
+Consequently both directions are strictly positive in every
+width-$r$ product at a supported $N$. For each $m\ge4$, every
+divisor $c$ of $m$ occurs for infinitely many $N$ with a fixed
+integral Gram perturbation.
+\end{proposition}
+\begin{proof}
+The least common denominator of $(N/p)s$ is $p/\gcd(p,N)$ by
+primitivity. By~\eqref{eq:atU} it is also the denominator of
+$\sigma/c$, namely $c$. Thus $c\mid m$ since $p\mid mN$.
+Write $p=cP$, $N=PQ$ with $(Q,c)=1$. Off the last position,
+integrality in~\eqref{eq:atU} gives $s=(cu,b)$ in block notation
+with $u\in\Z_{>0}^m$, $b>0$ and $(b,c)=1$.
+Write $A_U=(x,c)$. Then $P=xu+b$ by $A_Us=p$.
+
+Let $R$ be the first $m$ rows and columns of $A$, and $E$ the
+matrix of horizontal facet rows. The leading base block of $A$
+is invertible and has last column $c e_U$, so $R$ is invertible.
+We have $Ru=P\1$. Thus any common divisor of the entries of $u$
+divides $P$ and hence $b$, so $u$ is primitive and $P\mid\det R$.
+Subtract column $U$ of $B$ from its first $m-1$ columns and retain
+the first $m$ rows, obtaining an integral matrix $L$. Then
+\[
+             R[\,u\ L\,]=[\,P\1\ EG\,],\qquad
+             |\det R|\,|\det[\,u\ L\,]|=Pm.
+\]
+Write $t=(t',0)$ in blocks. The relation $(t')\tr L=0$ and
+primitivity make the signed maximal minors of $L$ a nonzero
+integral multiple of $t'$. Consequently
+\[
+       m\le (t')\tr u\le |\det[\,u\ L\,]|\le m .
+\]
+All coordinates of $t'$ and $u$ are therefore one. This gives
+$h=mc$ and $q=mQ$. Now $c\mid\gcd(p,q,h)$ since $c\mid m$.
+By~\eqref{eq:packet}, $c\mid\delta_N$. Also $\gcd(P,m)$ divides
+both $N$ and $1+\rho N$, so $(P,m)=1$.
+
+If $P=1$, then $P=xu+b$ forces $x=0$ and $b=1$. Row $U$ of $X_N$ would be divisible
+by $c$, forcing $c=1$ from the entries $N,N+\sigma$. This gives
+$p=1$, impossible by the distinct-row argument since $s>0$.
+Thus $P>1$. A supported $N$ has no such divisor. Transposing
+rules out a zero in the other direction as well.
+
+Take $\sigma=1$, $D=I_n+e_1e_n\tr$, $G=D\tr D$ and
+$v_*=(e_1-e_2,1)$. Let $Y$ contain all horizontal rows, $E$ its first
+$m$ rows and $d$ the height column. Put $R=J_m-I_m$ and
+$x=(\1_{m-2}\tr,0,0)$. For any $Q\ge m+2$ with $c\mid Q+1$, take
+$N=(m-1)Q$ and
+\[
+ A=\left[\begin{array}{c|c}
+ R & \mathbf 0_m\\ x & c\\ x+R_1-R_2 & c
+ \end{array}\right],
+ \qquad B=\bvec{QJ-EGY\tr\\
+  (Q\1\tr+d\tr+\1\tr Y\tr)/c}.
+\]
+The numerator in the last row is $Q+1$ modulo $m$.
+The entries of $EGY\tr$ have absolute value at most
+$\1\tr G\1=m+2$ because $G$ is entrywise nonnegative. Thus both
+factors are integral and nonnegative. The identities $RE=-E$ and
+$xEG=\1\tr$ give $AB=NJ+YGY\tr+dd\tr$. With
+$s=(c\1_m\tr,1)\tr$, $t=(\1_m\tr,0)\tr$ the parameters are
+$p=c(m-1)$, $q=mQ$ and $h=mc$. In particular $(m,c,Q)=(4,2,7)$
+gives a positive matrix of order six with $p=6$ and $N=21$.
+\end{proof}
+
+In particular $p\mid N$ at a zero of $t$ holds exactly when
+$c=1$, equivalently $h=m$. The example above shows why the pairing
+hypothesis matters. The strict positivity on supported inputs will
+also remove a potential unbounded column in Section~\ref{sec:rays}.
+
+\subsection*{Realizing the weights}
+We record two constructions for use below. For any $\gamma$ with
+$\gamma_1=1$, put $D=\1\tr\gamma$, $V_0=[\gamma,e_2,\ldots,e_n]$ and
+\[
+ D_0=\bvec{D&\1\tr\\\1&\operatorname{diag}(0,1,\ldots,1)},\qquad
+ G=V_0^{-\mathsf T}D_0V_0^{-1}.
+\]
+Expansion in the second row gives $\det D_0=-1$ and the first column
+gives $G\gamma=\1$. For a Gram form suppose instead that $\gamma$ is
+primitive and $v\in\Z^n$ is primitive of squared length $D$. There
+exists a unimodular $U_0$ with $U_0\gamma=v$ and $U_0\tr v=\1$.
+Indeed any pair of a primitive functional and primitive vector of
+pairing $D$ can be put in the same normal form in dimension at least
+three. Put the functional first, reduce the vector to $(D,g,0,\ldots,0)$
+by operations on the tail, and use $\gcd(D,g)=1$ to make the third
+coordinate one by additions. Clear the second and interchange the
+two tail coordinates. Apply this to $(\1\tr,\gamma)$ and $(v\tr,v)$.
+Then $G=U_0\tr U_0$ gives $G\gamma=\1$.
+
+For the original weights $w=(1,2,\ldots,m-1)\tr$ use
+$v=(k,k-1,1,\ldots,1)$ with $k-1$ ones when $m=2k$, or
+$v=(k,k,1,\ldots,1)$ with $k$ ones when $m=2k+1$. Pad with zeros
+to length $m-1$. These have squared length $m(m-1)/2$.
+
+\subsection*{Counting convention}
+The following normalization is used in Propositions~\ref{prop:f15}
+and~\ref{prop:odd} and in Theorem~\ref{thm:exact}.
+For $j$ distinct prime divisors of $m$ set
+\[
+ D_m(x)=\frac{(\log x)^j}{j!\prod_{\ell\mid m,\ \ell\ {\rm prime}}\log\ell}.
+\]
+The supported integers through $x$ number
+$D_m(x)+O_m((1+\log x)^{j-1})$. Indeed the nonnegative exponent tuples
+lie in a simplex. The union of their unit cubes contains it and is
+contained in the simplex with $\log x$ increased by the sum of the
+prime logarithms. A fixed coprime cofactor and the requirement that
+all exponents be positive each change the count only by the error term.
+Write $E(x)$ for the number of exceptional parameters through $x$ and
+$B_m$ for the leading multiplier when $E(x)\sim B_m D_m(x)$.
+A fixed translation to shifts does not affect this estimate.
+For the original configuration
+\begin{equation}\label{eq:points}
+           v_*=(e_1,m),\qquad \gamma=w ,
+\end{equation}
+the companion results~\cite[Theorem 13.1 and Corollary 13.3]{I}
+give, for the original negative and Gram constructions,
+\[
+ E(x)=B_m D_m(x)+O_m((1+\log x)^{j-1})
+\]
+with an effectively specified positive integer $B_m$ for each
+construction and fixed positive start. Proposition~\ref{prop:f15}
+uses this existence assertion to bound the multiplier from below.
+
+\section{The last point at height one}\label{sec:oneheight}
+We first isolate a cost of the height-$m$ point in~\eqref{eq:points}.
+The sign of the last term in the form is immaterial for this cost.
+
+\begin{proposition}[Height cost]\label{prop:f15}
+For~\eqref{eq:points} and either sign, if $\delta_N=1$, every
+width-$r$ product oriented as in~\eqref{eq:normal} has $p\ge bm\ge m$.
+In particular $B_m\ge\varphi(m)$.
+\end{proposition}
+\begin{proof}
+The last column of $A$ is a positive integral multiple $c d$.
+Its last entry is $cm$. Hence $A_*s=p\ge bcm$.
+For $N=e\prod_{\ell\mid m,\ \ell\ {\rm prime}}\ell^{i_\ell}$ with
+each $i_\ell>0$ and $(e,m)=1$, we have $\delta_N=1$ and $p\mid e$.
+Thus every $e<m$ coprime to $m$ contributes a full leading term.
+\end{proof}
+
+For the rest of this section fix distinct $a,b\in\{1,\ldots,n\}$.
+We lower the last point and take the following configuration in the
+order $1,\ldots,m,U,*$.
+\begin{equation}\label{eq:short}
+ (e_1,0),\ldots,(e_n,0),\quad(-\1,0),\quad(0,1),\quad(e_a-e_b,1).
+\end{equation}
+Write $Y$ for the matrix with rows $y_i\tr$ alone and $d$ for the column of heights. Define
+\begin{equation}\label{eq:shortX}
+ W=YGY\tr+\sigma dd\tr,\quad X_N=NJ+W,\quad
+ \gamma=G^{-1}\1,\quad \rho=\1\tr\gamma+\sigma,\quad H=\max_i\|Gy_i\|_1 .
+\end{equation}
+Here $N>0$ and we speak of integer rank only for nonnegative $X_N$.
+Put $\delta_N=\gcd(m,1+\rho N)$.
+
+In particular, by Lemma~\ref{lem:base}, a supported $N$ with
+$\delta_N=1$ has the larger rank. We must construct width-$r$
+products for the inputs with a coprime factor greater than one.
+
+\subsection*{Two explicit products}
+We first give a construction that allows $p$ to be small.
+\begin{lemma}[Circulant product]\label{lem:circ}
+For every $N=pQ$, $p>1$, $(p,m)=1$, there is a width-$r$ product when
+$Q\ge Q_0$ for an effective $Q_0$ independent of $p$.
+\end{lemma}
+\begin{proof}
+Here index the $m$ unit vectors $f_0,\ldots,f_{m-1}$ cyclically from
+zero. Make a circulant with rows $\sum_{j=0}^{p-1}f_{i+j}\tr$,
+counting multiplicities. Its row and column sums are $p$. Its determinant
+is $p$, since for a primitive $m$th root $\omega$ the nonconstant
+Fourier eigenvalues have product
+$\prod_{k=1}^{m-1}(\omega^{kp}-1)/(\omega^k-1)=1$.
+Indeed the geometric vectors with entries $\omega^{ki}$ diagonalize
+the cyclic shift and multiplication by $p$ permutes the nonzero residues.
+
+Assign rows zero and one to $a,b$, respectively, then assign the others
+in increasing order of the remaining labels. Call the reordered rows
+$R_i$. For $u=p\bmod m$, $R_a-R_b=f_0\tr-f_u\tr$. Replacing the last
+row $R_m$ by $\1\tr$ divides the determinant by $p$, since the sum of all
+rows is $p\1\tr$. Hence there is an integral $m\times n$ matrix $E$ with
+\[
+ R_i E=e_i\tr G\quad(1\le i\le n),\qquad \1\tr E=0.
+\]
+Then $R_m E=-\1\tr G$, and $E$ depends only on $u$ because increasing
+$p$ by $m$ adds $\1\tr$ to every $R_i$. Use
+\begin{gather*}
+ A_{i:}=(R_i,0)\ (i\le m),\qquad A_{U:}=(f_u\tr,1),\quad A_{*:}=(f_0\tr,1),\\
+ B_{:j}=\binom{Q\1+Ey_j}{(p-1)Q-f_u\tr Ey_j+\sigma d_j}.
+\end{gather*}
+The face rows give $N+y_i\tr Gy_j$, row $U$ gives $N+\sigma d_j$ and
+the last row adds $(R_a-R_b)Ey_j$ to row $U$. Nonnegativity holds
+uniformly by taking $Q_0$ to be the largest, over unit residues $u$,
+of the least positive $Q$ making the displayed column nonnegative
+for all $j$ at the smallest $p>1$ in that residue.
+\end{proof}
+
+For the other product index $f_1,\ldots,f_m$ from one. Write
+$\mathcal L_m=\{z\in\Z^m:\1\tr z=0\}$.
+\begin{lemma}[Large divisor]\label{lem:big}
+Suppose for each unit $P\bmod m$ the columns of an integral matrix
+$E$ form a basis of $\mathcal L_m$, and
+\[
+      E(P\gamma)\equiv\1\pmod m,\qquad E y_i\ge-\1\quad\text{for all }i .
+\]
+Let $L$ bound the coordinate range of a solution of $E\tr x=Gy_i$,
+over all labels and all chosen bases. Then $N=PQ$ has width $r$ whenever
+$(P,m)=1$, $P\ge m(1+L)$ and $Q\ge1$.
+\end{lemma}
+\begin{proof}
+Let $\tau$ be the representative of $P$ in $[1,m-1]$. Set
+\begin{equation}\label{eq:largex}
+ A_{i:}=(x_i\tr,d_i),\quad E\tr x_i=Gy_i,\quad\1\tr x_i=P-\tau d_i,
+ \qquad B_{:j}=\binom{Q\1+Ey_j}{\tau Q+\sigma d_j}.
+\end{equation}
+An integral solution of the difference equations exists because
+the columns of $E$ together with $f_m$ form an integral basis of
+$\Z^m$. It is unique up to an integer constant. Its sum is congruent to
+$P\gamma\tr Gy_i=P\1\tr y_i\equiv P-\tau d_i\bmod m$, so the
+constant can be chosen as required. Since $d_i\in\{0,1\}$ and
+$\tau\le m-1$, the mean $(P-\tau d_i)/m$ is at least $L+1/m$.
+The coordinate range is at most $L$, so even the least entry is positive.
+Both factors are nonnegative and multiplication gives~\eqref{eq:shortX}.
+\end{proof}
+
+In particular, setting $P=R_m(N)$ uses one of the two products at every
+nonsupported $N\ge m(1+L)Q_0$. Every $N$ divisible by all primes of
+$m$ has $\delta_N=1$. Consequently these bases give $B_m=1$ by the
+same simplex count as before. This argument is independent of the sign.
+
+\begin{proposition}[A path basis for both parities]\label{prop:odd}
+Take $\gamma=(1,\ldots,m-1)\tr$, $a=1$, $b=3$. The two products
+give $B_m=1$ for every $m\ge4$.
+\end{proposition}
+\begin{proof}
+Write $D_s=f_s-f_{s+1}$, $\pi(i)=Pi\bmod m$ in $[1,m-1]$.
+The columns $E_i=D_{\pi(i)}$ form a basis, and
+$\sum sD_s\equiv\1\bmod m$. The only possible violation is a $-2$
+in $E_1-E_3$, when $\pi(3)=\pi(1)+1$. This requires $2P\equiv1$,
+impossible for even $m$, by parity. For other pairs of
+distinct labels the obstruction for the unmodified path would be
+$P(b-a)\equiv1\pmod m$. The repair below is for $(1,3)$.
+
+For odd $m$ in that residue, let $u=(m+1)/2$, $v=u+1$. Then
+$\pi(1)=u$, $\pi(3)=v$. Change the columns in slots $u,1,u-1$,
+where the slot is the value of $\pi$, by adding respectively
+$D_v,-D_v,-D_v$. The four slots are distinct. The operations preserve
+the basis and the weighted sum because $u-1-(u-1)=0$.
+Now $E_1-E_3=D_u$, and $E(-\1)=f_m-f_1+D_v$.
+The two columns from which $D_v$ is subtracted are in slots strictly
+below $v-1$. All required entries are at least $-1$. Recovering the
+ordinary path differences changes at most three entries of the permuted
+$Gy_i$ by one copy each of a single entry. Hence the sum of absolute
+differences is at most $4H$, which bounds the range.
+\end{proof}
+
+\subsection*{The two order-eight examples}
+\begin{theorem}[Two order-eight perturbations]\label{thm:fable}
+Use $m=6$, $a=1$, $b=4$ and take respectively
+\[
+ G_-=\bvec{31&1&-3&-4&0\\1&0&0&0&0\\-3&0&1&0&0\\-4&0&0&1&0\\0&0&0&0&1},
+ \qquad G_+=U_+\tr U_+,\quad
+ U_+=\bvec{0&1&0&0&0\\1&-3&1&1&1\\-2&-1&1&2&2\\-2&1&0&1&1\\-1&-2&1&1&2}.
+\]
+With matching height sign, $X_N$ is positive from $N=29,16$ respectively.
+The ordinary rank is seven. Each $N=2^i3^j$ in the positive domain has integer
+rank eight, and these are all such inputs from $9450,5376$ respectively.
+\end{theorem}
+\begin{proof}
+Direct multiplication gives minimum entries of $W$ equal to $-28,-15$,
+absolute determinants of $G_\pm$ equal to one, and weights
+\[
+ \gamma_-=(1,2,4,5,1)\tr,\quad\gamma_+=(5,4,2,1,5)\tr .
+\]
+Thus $\rho=12,18$ and Lemma~\ref{lem:base} applies at every $N$.
+For sign minus and $P\equiv1$ take
+$E=[D_1,D_2,D_3,D_4,f_6-f_3]$.
+Negate it for sign plus and again for $P\equiv5$. These are tree bases
+since a leaf coordinate can be removed successively using its sole
+incident edge. Directly $E(P\gamma)\equiv\1$ and all $Ey_i\ge-\1$.
+The range is at most $H$ by summing differences along a tree path.
+For clarity the numerical bounds from the displayed matrices are
+\[
+\begin{array}{c|cc|cc}
+ &H&6(1+H)&p=5&p=7\\\hline
+ - &44&270&(35,25)&(28,3)\\
+ + &55&336&(16,7)&(15,8)
+\end{array}
+\]
+The last two columns give the pairs
+\[
+ \left(\max_{i,j}[-(Ey_j)_i],\ \max_j(f_u\tr Ey_j-\sigma d_j)\right)
+\]
+for the circulant of Lemma~\ref{lem:circ} in its specified row order.
+Thus $Q_0=35,16$ suffice, giving the
+stated products of bounds. Section~\ref{sec:finite} treats the prefix.
+\end{proof}
+
+
+\section{Exact support at the symmetric minimum}\label{sec:path}
+\subsection*{Why balanced trees stop working}
+Orient a tree edge from tail to head and use the column
+$f_{\rm head}-f_{\rm tail}$. Its head size is the number of vertices in
+the component of the head after cutting the edge. For this tree basis the
+congruence in Lemma~\ref{lem:big} holds exactly when each head size is
+congruent to $P\gamma_i$. Indeed summing coordinates on that component
+leaves just the coefficient of the cut edge. Conversely the difference
+from $\1$ then has zero sum on every such component and on the whole tree
+modulo $m$. Removing leaves gives the result. For the point $-\1$, the requirement $E(-\1)\ge-\1$ is exactly
+$\deg_{\rm out}-\deg_{\rm in}\ge-1$ at every vertex. Call this
+one-sided balance. Reversing all arrows preserves two-sided balance,
+but the one-sided condition alone is necessary here.
+
+\begin{proposition}\label{prop:tree}
+Let $m=2k$ and suppose some unit $u$ lies in $(m/3,m/2)$. If one-sidedly balanced
+oriented trees realize the prescribed head sizes $P\gamma_i\bmod m$
+for every unit $P$, then $\sum\gamma_i\equiv k\bmod m$. In particular,
+no such family at $m=30$ can realize a weight sum of $1\bmod30$.
+\end{proposition}
+\begin{proof}
+Every leaf at $P$ gives a head size $\pm1\bmod m$, hence
+a cut of smaller size $u$ at $uP$. Root the latter tree at a vertex
+whose removal leaves no component larger than $m/2$. Find such a
+vertex by moving into an oversized component while one exists. The
+next oversized component is strictly smaller, since it cannot point
+back. Cuts of smaller size $u$ now give disjoint rooted subtrees
+of size $u$. There are at most two since $3u>m$. Thus every tree
+is a path.
+
+One-sided balance forbids
+an internal sink. A path is therefore directed throughout or has
+one internal source. In the second case, if the shorter arm has
+length $a\ge1$, the head sizes occurring twice are exactly
+$1,\ldots,a$, with $a\le k-1$. Multiplication by $u$ must map
+this set to itself, since it preserves multiplicities and the
+number of doubled classes. This fails for $a=1$ since $u\ne1$.
+For $a\ge2$ the representative $2u$ lies between $2m/3$ and $m$,
+also impossible. Thus the path is directed and its head sizes
+$1,\ldots,m-1$ sum to $k\bmod m$. At $m=30$ take $u=13$.
+\end{proof}
+
+Without balance the literal head-size question has a positive answer.
+At $m=30$ reverse just the edge of size $7$ on a directed path, changing
+the sum by $16$. For each $P$ reverse the edge of size $7P\bmod30$ and
+relabel the path by multiplication by $P$. This does not supply the
+balanced bases used for the first order-eight example. For primorials $m\ge30$ the proposition
+always applies, since $k$ is odd and $k-2$ is a unit in the indicated
+interval.
+
+\subsection*{A single column addition}
+\begin{theorem}[Exact prescribed support]\label{thm:exact}
+For every $m\ge4$ there are explicit instances of~\eqref{eq:shortX},
+one with negative sign and one with an integral Gram perturbation, satisfying
+\[
+ \rk X_N=
+ \begin{cases}
+ m+2& R_m(N)=1,\\
+ m+1& R_m(N)>1
+ \end{cases}
+ \qquad\text{for all sufficiently large }N .
+\]
+Every supported $N>1$ in the nonnegative domain already has the higher
+rank. If $m$ is composite the examples can have $m\mid\rho$.
+For $m=m_j$, $j\ge2$, these orders attain the minimum in~\cite[Theorem 11.1]{I} and
+\[
+ E(x)=\frac{(\log x)^j}{j!\prod_{\ell\mid m,\ \ell\ {\rm prime}}\log\ell}
+       +O_m((1+\log x)^{j-1}).
+\]
+For $m_1=2$, the analogous order-four example is
+given in~\cite[Corollary 13.3]{I}.
+\end{theorem}
+\begin{proof}
+For the composite choices below, $m\mid\rho$ implies
+$\delta_1=1$. Hence the same higher-rank conclusion includes $N=1$
+whenever it belongs to the nonnegative domain.
+Write $w=(1,\ldots,m-1)\tr$. For an odd prime $m\ge5$ use
+Proposition~\ref{prop:odd}. Every supported $N>1$ is divisible by $m$
+itself, and the two choices of $G$ are supplied by Section~\ref{sec:face}.
+For even $m=2k$ put
+\[
+ b=k,\qquad a=k+\sigma,\qquad
+ \gamma_i=i\ (i\ne b),\qquad
+ \gamma_b=\begin{cases}
+ 1 &\sigma=-1,\\
+ m-1&\sigma=1,\ m\ge6,\\
+ -1&\sigma=1,\ m=4 .
+ \end{cases}
+\]
+For odd composite $m=2k+1$ choose $b$ a proper divisor strictly between
+$1$ and $m$, put $a=1$ for $\sigma=1$ and $a=m-1$ for $\sigma=-1$,
+and take $\gamma=w-a e_b$. Both definitions have
+\[
+  \gamma_b\equiv b-a\bmod m,\qquad
+  \1\tr\gamma+\sigma\equiv0\bmod m .
+\]
+The key choice is that $b$ is a nonunit. For each unit $P$ take the
+permuted path of Proposition~\ref{prop:odd} and set
+\begin{equation}\label{eq:change}
+      E_i=D_{\pi(i)}\quad(i\ne a),\qquad
+      E_a=D_{\pi(a)}+D_{\pi(b)} .
+\end{equation}
+This preserves the basis. The coefficient of $D_{\pi(b)}$ in $E(P\gamma)$
+is $P(\gamma_a+\gamma_b)\equiv Pb$, so the weighted sum is unchanged
+modulo $m$. Each single column is at least $-\1$ and
+$E(e_a-e_b)=D_{\pi(a)}$. Finally $E(-\1)=f_m-f_1-D_{\pi(b)}$
+is at least $-\1$ because $\pi(b)\ne1$. The original path differences
+are recovered by one subtraction, so their absolute sum is at most
+$2H$. Lemmas~\ref{lem:base}, \ref{lem:circ} and~\ref{lem:big}
+give the assertion with $L=2H$.
+
+It remains to realize the weights. For the negative sign replace $w$
+by $\gamma$ and the top left entry of $D_0$ by $\sum\gamma_i$ in the
+construction preceding~\eqref{eq:points}. Since $\gamma_1=1$,
+the same determinant proof gives a symmetric integral unimodular
+$G$ with $G\gamma=\1$. For the positive sign use the primitive pair
+argument in Section~\ref{sec:face}. The required primitive vector $v$
+of squared length $\sum\gamma_i$ is given below, padding by zeros to
+length $m-1$.
+\[
+\begin{array}{c|c|c}
+ m&v\text{ before padding}&\sum\gamma_i\\\hline
+ 4&(1,1,1)&3\\
+ 2k,\ k\ge3&(k,k-1,2,\underbrace{1,\ldots,1}_{2k-6})&2k^2-1\\
+ 2k+1\text{ composite}&(k,k,\underbrace{1,\ldots,1}_{k-1})&2k^2+k-1
+\end{array}
+\]
+The vector in the even row is primitive also at $k=3$ since consecutive
+integers occur. The map $U$ with $U\gamma=v$ and $U\tr v=\1$ gives
+$G=U\tr U$ and Gram rows $((Uy_i)\tr,d_i)$. The same construction of
+$G$ for odd primes uses the original weights and norm in
+Section~\ref{sec:face}.
+
+One may start at
+$N_0=\max(2,1-\min_{i,j}W_{ij},\,m(1+L)Q_0)$ and take $M=X_{N_0}$.
+The equivalence then holds for \emph{every} shift $c\ge0$ at $N=N_0+c$.
+Counting the exponent simplex, deleting the fixed initial segment
+and translating the upper endpoint gives the displayed estimate.
+Infinitely many failures of density zero preclude eventual periodicity.
+\end{proof}
+
+Return to $m=6$ from the introduction. For all sufficiently large
+$N=2^i3^j$, even when one exponent is zero, $\rk X_N=8$.
+Introducing the prime $5$ changes the rank to $\rk X_{5N}=7$.
+
+\begin{example}[Order 32]\label{ex:32}
+Use $m=30$, $b=15$, $a=14$ for the negative sign or $a=16$ for the Gram case.
+Replace the fifteenth entry of $w$ by $1$ or $29$, respectively.
+The sums become $421$ and $449$ and $\rho$ becomes $420$ and $450$.
+Multiplication by any of the eight units fixes slot $15$.
+The column addition~\eqref{eq:change} therefore works in every class.
+For either choice the exceptional integers in the asserted range are
+exactly $N=2^i3^j5^k$ with $i,j,k\ge0$. The coefficient is
+$1/(6\log2\log3\log5)$.
+
+To specify the perturbations uniquely, take the displayed $D_0$
+construction of Section~\ref{sec:face} for the negative sign. For
+the Gram example take $v=(15,14,2,1,\ldots,1,0,0)\tr$ with 24 ones.
+Set column 15 of $U_0$ equal to $e_4$. Match the remaining column
+indices from 2 to 29, omitting 15, in order with the row indices
+from 1 to 29 omitting 4 and 5. For a match $(i,j)$ put
+$(U_0)_{:i}=e_j+(1-v_j)e_4$. Choose column one so that
+$U_0\gamma=v$. Then $U_0\tr v=\1$ and $|\det U_0|=1$, the latter
+by replacing the first column by $v$ and expanding at row five.
+Use $G=U_0\tr U_0$.
+
+The two original examples start at $N_0=1\,782\,636\,975$ and
+$2\,117\,791\,475$ respectively. To verify these starts, proceed as follows. For each unit $u$, solve~\eqref{eq:largex}
+at $Q=1$ and the smallest $P>1$ in the class, allowing signs.
+Each increase by $30$ adds one to every core entry of $A$ and leaves
+$B$ unchanged. Write $P_u$ for the first such $P$ with nonnegative core
+and $Q_u$ for the bound of Lemma~\ref{lem:circ} in that class.
+The two constructions cover every nonsupported $N$ above
+$\max_u(P_u-30)(Q_u-1)$ by taking $P=R_m(N)$. The entries, bases,
+thresholds and products at these endpoints are checked by
+\texttt{order32.py}. Section~\ref{sec:seed32} improves both sufficient bounds.
+\end{example}
+
+
+\section{Changing the height at fixed gcd}\label{sec:rescue}
+\subsection*{A converse at height one}
+For a prime $\ell\mid m$, the divisibility condition $\ell\mid\delta_N$
+is equivalent to $\rho N\equiv-1\pmod\ell$. The next theorem shows
+when these congruences decide the rank on supported integers.
+
+\begin{theorem}\label{thm:rescue}
+Use the specific last point $v_*=v_U+v_a-v_b$ of
+\eqref{eq:short}--\eqref{eq:shortX}, so $A_*=A_U+A_a-A_b$ in
+every width-$r$ product by its column space. All sufficiently
+large $N$ with $\delta_N>1$, including nonsupported $N$, have
+integer rank $r$. Consequently on
+supported integers we obtain the eventual equivalence
+\[
+           \rk X_N=r+1\quad\Longleftrightarrow\quad\delta_N=1 .
+\]
+No hypothesis on bases in Lemma~\ref{lem:big} is required.
+\end{theorem}
+\begin{proof}
+Fix a prime $\ell\mid\delta_N$ and work first in $\Z/\ell\Z$.
+Both $\rho$ and $N$ are units. Use the first $r$ labels, omitting $*$.
+Put $t=(\sigma\rho)^{-1}$ and choose
+\[
+ \beta_U=t,\qquad \beta_i=t\sigma\gamma_i+z\ (1\le i\le n),\qquad
+ \beta_m=z,\qquad z\ \text{chosen so that }\beta_b=-t .
+\]
+The sum of the $\beta_i$ is $t(1+\sigma\1\tr\gamma)=1$, since
+$\ell\mid m$. The corresponding sum of $y_i$ with these coefficients
+is $t\sigma\gamma$. In column $j$ the sum is
+$N+t\sigma(\1\tr y_j+d_j)\equiv N+\rho^{-1}=0\bmod\ell$,
+so $\beta\tr X_{1:r,:}=0\bmod\ell$.
+Here and below $1:r$ denotes all the base labels including $U$.
+
+We build a nonnegative integral square matrix $C$ of order $r$ with
+row sums $\ell$, determinant of absolute value $\ell$, and
+$\beta\tr C=0\bmod\ell$. Its rows $C_i$ must in addition satisfy
+$C_U+C_a-C_b\ge0$. Order the labels $i_1,\ldots,i_r$ starting with
+$U,b,a$. Define
+\[
+ s_h=\left[\sum_{j\le h}\beta_{i_j}-1\right]_\ell,\quad 1\le h<r ,
+\]
+where brackets take representatives from $0$ to $\ell-1$.
+Sort these numbers increasingly, breaking ties by \emph{decreasing}
+$h$. Write $z_1,\ldots,z_{r-1}$ for the sorted list, $z_0=0,z_r=\ell$,
+and $\pi(h)$ for the position of $s_h$. With
+$D_i=f_i-f_{i+1}$ now of length $r$, take
+\[
+ C_{i_1}=(z_1-z_0,\ldots,z_r-z_{r-1}),\qquad
+ C_{i_{h+1}}=C_{i_h}+D_{\pi(h)}\tr .
+\]
+Each internal coordinate is incremented and decremented once. If its
+initial gap is zero the increment comes first by the tie convention.
+The first coordinate can only increase and the last starts at least
+one. Thus all rows are nonnegative. Taking successive differences gives
+a basis of the sum-zero lattice together with a row of sum $\ell$,
+so $|\det C|=\ell$. Also
+\[
+ \beta\tr C\equiv C_{i_1}-\sum_{h<r}s_h D_{\pi(h)}\tr
+             =\ell f_r\tr\equiv0\pmod\ell .
+\]
+Finally $s_2=\ell-1$, whereas $s_1\ne\ell-1$ since $t\ne0$.
+Thus $2$ is the smallest index attaining the maximum. Decreasing
+index order within the tie places it last, giving $\pi(2)=r-1$, so that $C_a-C_b=D_{r-1}\tr$.
+The last coordinate of $C_U$ is one. This proves the extra inequality,
+including when $\ell=2$.
+
+Append $C_U+C_a-C_b$ to $C$ to form $A$. Set
+\[
+ B=C^{-1}X_{1:r,:}=(N/\ell)J+C^{-1}W_{1:r,:}.
+\]
+The columns of $C$ generate a lattice of index $\ell$ in $\Z^r$,
+contained in the congruence kernel of $\beta\tr$. That kernel has
+index $\ell$ as well since $\beta_U\ne0$. Hence $B$ is integral.
+The formula for the appended row gives $AB=X_N$. Taking
+$N\ge\ell\max(0,-\min(C^{-1}W_{1:r,:}))$ suffices for nonnegativity.
+There are finitely many choices of $\ell$ and the data for each are
+fixed. Apply Lemma~\ref{lem:base} for the opposite implication.
+\end{proof}
+
+\subsection*{A lattice for two independently growing factors}
+The following construction allows two coprime parts of $m$ to be
+assigned to opposite sides of a product. It will also handle the case
+where a prime power can be divided between the two sides.
+
+\begin{lemma}[Splitting the parameter]\label{lem:twofactor}
+Fix the data in~\eqref{eq:general}. Write $N=N_1N_2$ with positive
+integer factors. Suppose that
+\[
+ ab\mid m,\qquad (aN_1,b)=(a,N_2)=1,\qquad
+ d\mid b,\qquad d\mid 1+\rho N,\qquad h=abd>m
+\]
+for positive integers $a,b,d$. If both $N_1,N_2$ are sufficiently
+large, then $\rk X_N=r$. The threshold is effective and depends
+only on the fixed data.
+\end{lemma}
+\begin{proof}
+Set $A_0=aN_1$, $p=dA_0$, $q=bN_2$ and $D=(1+\rho N)/d$,
+so $pq=hN$. Write $g=F^{-1}\1$.
+In $\Q\times\Q^m$ take the lattice
+\begin{equation}\label{eq:split}
+ K=\{(u,v):u\in\Z,\ k=v+(q/h)u g\in\Z^m,\quad
+                 A_0\1\tr k\equiv Du\pmod b\}.
+\end{equation}
+This is a full lattice by the invertible rational coordinate change
+$(u,v)\mapsto(u,k)$ and the finite-index congruence.
+The functional $s(u,v)=u$ is primitive since $A_0$ is invertible
+modulo $b$ and the sum of $k$ can be chosen freely.
+We claim that $t=(h,0)$ is primitive in $K$.
+For an axis vector $(u,0)$, integrality of $k$ is equivalent to
+$ad\mid N_2u$ since $g$ is primitive. The congruence then reduces to
+\[
+ A_0\1\tr k-Du=(\rho N/d-D)u=-u/d\equiv0\pmod b .
+\]
+Thus $bd\mid u$. Writing $u=bdl$, integrality of $k$ gives
+$a\mid N_2 b l$, so $a\mid l$ by the two coprimality conditions.
+Conversely $u=h$ works. Hence $s(t)=h\ge r$.
+
+For every label $i$, the vector $a_i=(p,v_i)$ lies in $K$, since
+$k=v_i+Ng$ and $\1\tr v_i\equiv1\pmod m$. Likewise
+$b_j=(q/h,Fv_j)$ lies in its dual, as
+\[
+ (u,v)\cdot b_j=k\tr Fv_j+(q/h)u(1-\1\tr v_j)
+\]
+is integral by $ad\mid m$. Their pairings give $X_N$.
+
+In rank $r\ge3$ a primitive functional and vector of pairing $h\ge r$
+admit a basis with both strictly positive. Use the normal form of
+Section~\ref{sec:face} and make the $r-1$ tail coordinates all one.
+Adding the first basis vector to each of the others gives functional
+values one and vector coordinates $(h-r+1,1,\ldots,1)$.
+Use this basis of $K$. The coordinates of $a_i$ and the evaluations
+of $b_j$ are integral. Their growing terms are $(p/h)t$ and
+$(q/h)s$ in these coordinates. They eventually dominate the fixed
+tails $(0,v_i)$ and $(0,Fv_j)$.
+There are only finitely many lattices to consider. In~\eqref{eq:split}
+one needs $A_0,D$ modulo $b$ and $q$ modulo $hb$.
+A basis can be found by integer elimination on the congruence and the
+indicated rational change of coordinates. Comparing the finitely many
+tails with their positive slopes gives a uniform effective threshold.
+\end{proof}
+
+\subsection*{The point at height \texorpdfstring{$m$}{m}}
+Keep the point $v_*=(e_1,m)$ of~\eqref{eq:points} but allow either
+sign and any symmetric integral unimodular $G$ in the general setup.
+\par
+\begin{theorem}\label{thm:power}
+Let $z$ be a prime of $m$, $z^\nu\parallel m$. For $N=z^k$ with
+$k$ sufficiently large, the original height-$m$ points satisfy
+\[
+             \rk X_N=r\quad\Longleftrightarrow\quad
+             \delta_N>z^\nu .
+\]
+Necessity holds throughout the nonnegative domain for $k\ge1$.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{lem:base}. If $\delta_N=1$ the divisor obstruction
+already excludes width $r$. Assume $\delta_N>1$. Since
+$z\nmid\delta_N$, we have $m/z^\nu\ge2$.
+The row at the last point of~\eqref{eq:points} is
+$A_*=m A_U-\sum_{i=2}^m A_i$, by the affine coordinates. Every coordinate
+vanishing on $A_U$ must vanish on all $A_i$ for $2\le i\le m$.
+These $m$ rows including $A_U$ are independent, as a subset of the
+first $m+1$ rows. Thus $A_U$ has at least $m$ positive entries and
+$p=A_U s\ge m-1$. By transposition $q\ge m-1$ too.
+
+If $z\nmid h$, then $h\le m\delta_N/z^\nu$. If $z\mid h$, the gcd
+restriction shows at least one of $p,q$ is prime to $z$.
+By the integrality of $mN/p$ and $mN/q$, that factor
+divides $m/z^\nu$. If $\delta_N<z^\nu$,
+the common upper bound $m\delta_N/z^\nu$ is at most
+$m-m/z^\nu\le m-2$, a contradiction in either case. Equality of
+$\delta_N$ and $z^\nu$ is impossible since $z\nmid\delta_N$.
+
+Conversely put $M=m/z^\nu$, $d=\delta_N>z^\nu$.
+In Lemma~\ref{lem:twofactor} use $a=1$, $b=M$,
+$N_1=z^{\lfloor k/2\rfloor}$ and $N_2=z^{\lceil k/2\rceil}$.
+Here $d\mid M$, $(N_1,M)=1$ and $Md>m$.
+Both factors grow, proving sufficiency.
+\end{proof}
+
+\begin{example}[Same form and discriminant, different ranks]
+Use $m=30$, $\gamma=w$ and the negative sign in Section~\ref{sec:face}.
+Then $\rho=434$ and $\delta_{25^k}=3$ for every $k\ge1$. Hence the input from~\eqref{eq:points} has integer rank $32$ on these powers whenever the
+input is nonnegative, by Theorem~\ref{thm:power}. Replacing only the
+last point by $(e_1-e_3,1)$ gives rank $31$ for every sufficiently
+large one by Theorem~\ref{thm:rescue}. The same congruence, form and
+index therefore do not suffice for a test across the two families.
+\end{example}
+
+\subsection*{A finite start at height six}
+\begin{proposition}\label{prop:64}
+Take the particular $G$ of Section~\ref{sec:face} with $m=6$, the
+original height-six point and negative sign. Every $N=4^k$ for
+$k\ge3$ has integer rank seven. For $k=0,1,2$ there is a negative entry.
+\end{proposition}
+\begin{proof}
+Here $\rho=14$ and the smallest entry of the perturbation is $-29$.
+At $N=64$ take
+\[
+\setlength{\arraycolsep}{3pt}
+ A=\bvec{6&5&4&0&1&0&8\\3&3&3&2&3&3&2\\5&2&2&2&1&5&0\\
+ 1&3&4&2&6&2&2\\1&3&3&3&4&2&3\\0&0&0&7&1&4&1\\
+ 3&2&2&3&3&3&2\\8&1&0&2&3&2&4},
+\qquad B=\bvec{8&2&1&4&1&0&2&4\\5&2&1&3&3&2&2&1\\0&2&2&5&1&6&4&8\\
+ 4&4&3&8&4&9&5&2\\4&3&3&2&3&1&2&0\\0&7&9&2&8&6&6&4\\
+ 3&4&5&0&4&0&3&5}.
+\]
+Direct multiplication gives $AB=X_{64}$ and $\1\tr B=24\1\tr$.
+For $k\ge3$, $4^k\equiv64\bmod24$ by induction. Replace $A$ by
+$A+((4^k-64)/24)J$. The ordinary rank supplies the reverse inequality.
+\end{proof}
+The earlier tail proof used a pairing of nine for $k\ge11$.
+The displayed certificate also marks every $N\ge64$ in the same class
+modulo $24$. For $N=3^j$ or $N=2^i$ with $i$ odd
+the gcd is one and width seven is excluded in the nonnegative domain.
+
+
+\section{All last points on a prime-power sequence}\label{sec:catalog}
+Return to the arbitrary admissible point and notation
+of~\eqref{eq:general}. First we give a restriction that applies
+at every $N$.
+
+\begin{proposition}[Sign bound]\label{prop:f22}
+Put $a=\#\{i:c_i>0\}$ and $b=\#\{i:c_i<0\}$. Every width-$r$
+product satisfies
+\[
+              \min(p,q)\ge \kappa_*:=\frac{a+b}{1+a}.
+\]
+For supported $N$ the stronger bound
+$\min(p,q)\ge (1+a+b)/(1+a)$ holds.
+\end{proposition}
+\begin{proof}
+Write $C$ for the first $r$ rows of $A$. The invertible base forces
+$C$ invertible and $A_*=\lambda\tr C$. A coordinate vanishing on
+$C_U$ and all positive-coefficient facet rows must vanish on all
+negative-coefficient rows too. The union of the former supports thus
+contains $1+a+b$ independent rows in its coordinate space, and has
+size at least $1+a+b$. At most one coordinate of $s$ can vanish.
+Summing $C_i s=p$ over $U$ and the positive rows gives
+$(1+a)p\ge a+b$. For supported $N$, Proposition~\ref{prop:defect}
+gives $s>0$, retaining the additional unit in the support count.
+Transpose to get the other bound.
+\end{proof}
+
+\subsection*{A finite decision independent of the exponent}
+Let $z\mid m$ be prime, $Z_0=z^\nu\parallel m$, $M=m/Z_0$ and
+$N=z^k$, $k\ge1$. Thus $\delta_N\mid M$ and $\delta_N\ne Z_0$.
+A class $\xi=N\bmod M$ determines $\delta_N=\gcd(M,1+\rho \xi)$.
+
+\begin{theorem}[Finite list of last points]\label{thm:catalog}
+Fix $m,z,G,\sigma$. Consider a class $\xi$ attained by the powers.
+\begin{enumerate}
+\item If $\delta_N=1$, the rank over $\N$ is $r+1$ throughout
+the nonnegative domain.
+\item If $\delta_N>Z_0$, each fixed admissible last point gives
+rank $r$ for all sufficiently large powers in the class.
+\item If $1<\delta_N<Z_0$, form the following finite list, once
+for the class and independently of the last point. Take all invertible
+$C\in\{0,\ldots,M\}^{r\times r}$ for which
+\begin{equation}\label{eq:list}
+      w=M C^{-1}\1\in\Z_{>0}^r,\qquad C^{-1}H_\xi\in\Z^{r\times r}.
+\end{equation}
+Use any integer representative of $\xi$ in $H_\xi$. Then rank $r$
+occurs eventually exactly for the points satisfying
+\begin{equation}\label{eq:lasttest}
+                 \lambda\tr C\ge0\quad\text{for some listed }C .
+\end{equation}
+For an exact decision at a specified $N$ require also
+$C^{-1}H_N T\tr\ge0$ for the same $C$. The set of last points
+passing~\eqref{eq:lasttest} is finite. All other admissible points
+have rank $r+1$ throughout the nonnegative domain in this class.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For $\delta_N=1$ the base argument forces $h=m$, exactly one zero,
+and after transposition $p\mid N$, $q=mN/p$, $s>0$. Thus
+$\gcd(p,m)=1$ by~\eqref{eq:packet}, impossible since $p>1$.
+
+For $\delta_N>Z_0$, the sufficiency argument in
+Theorem~\ref{thm:power} uses only the assumptions of
+Lemma~\ref{lem:twofactor}. It works for every fixed last point.
+The threshold may depend on that point.
+
+Now suppose $1<\delta_N<Z_0$ and width $r$ occurs. If $z\nmid h$
+then $h\mid M\delta_N<m$, a contradiction. Thus $z\mid h$, and
+since $z\nmid1+\rho N$, at least one of $p,q$ is prime to $z$.
+Transpose to choose $p$. Then $p\mid M$ since $p\mid mN$, so $p\le M<m$.
+
+By Proposition~\ref{prop:defect} both directions are strictly positive
+since $N$ is supported on $m$. Thus $p>1$ by distinctness of the rows.
+Write $C=A_{1:r,:}$. Then $Cs=p\1$ and $s$ is positive integral.
+Every entry of $C$ is at most $p$, and $w=(M/p)s$ is positive
+integral. Full rank forces
+\[
+                 A=TC,\qquad B=C^{-1}H_N T\tr .
+\]
+The base columns of $B$ give the integrality condition
+in~\eqref{eq:list} because $C^{-1}(H_N-H_\xi)=((N-\xi)/M)w\1\tr$.
+The appended row gives~\eqref{eq:lasttest}.
+
+Conversely these same formulas give integral factors whose product
+is $X_N$ for every such $C$. The left factor is nonnegative by the
+test. The right factor equals
+\[
+             C^{-1}H_\xi T\tr+\frac{N-\xi}{M}w\1\tr
+\]
+since $T\1=\1$. All entries increase strictly with $N$, giving both
+the exact test and the eventual assertion. Finally $u=\lambda\tr C$
+is a nonnegative integral row with $u w=M$. There are only finitely
+many such rows, and each determines $\lambda\tr=uC^{-1}$ uniquely.
+This also gives a direct enumeration of the entire list of points.
+\end{proof}
+
+Before any tests, a direct enumeration considers $(M+1)^{r^2}$
+matrices. Even for $M=2$ and $r=7$ this gives $3^{49}$ candidates.
+The graph criterion of Section~\ref{sec:graph} avoids this enumeration.
+Section~\ref{sec:ternary} gives a direct test for subset points at $M=3$.
+
+\begin{corollary}\label{cor:subset}
+In the intermediate case of Theorem~\ref{thm:catalog}, width $r$
+requires
+\[
+                1+a+b\le(1+a)M.
+\]
+For the points $v_*=(|S|+1)v_U-\sum_{i\in S}v_i$ with
+$\varnothing\ne S\subseteq\{1,\ldots,m\}$, the exact eventual
+answer is the union, over the list~\eqref{eq:list}, of the families
+\[
+       \left\{ S:\ \sum_{i\in S}C_{ij}\le(|S|+1)C_{Uj}
+                     \text{ for every }j\right\}.
+\]
+In particular $|S|\le M-1$. The eventual answer on powers is
+periodic in $k$, with period dividing the multiplicative order of
+$z$ modulo $M$ when $M>1$.
+\end{corollary}
+\begin{proof}
+Apply the supported bound of Proposition~\ref{prop:f22} with $p\le M$. The subset
+test is~\eqref{eq:lasttest}. The period follows from dependence of
+the eventual answer on $z^k\bmod M$ and the finiteness of classes.
+\end{proof}
+
+\begin{corollary}[An obstruction from the sizes of the coefficients]\label{cor:scale}
+In the same intermediate case, take $d_*=1$ and
+$(c_1,\ldots,c_m)=L b\tr$ for a nonzero integral column $b$ of
+sum zero and $L\ge1$ integral. Width $r$ requires $L\le M-1$.
+\end{corollary}
+\begin{proof}
+The row $D=\sum_{i=1}^m b_i C_i$ is nonzero by independence, with
+$Ds=0$. Hence it has a negative entry, say at $j$.
+Then $C_U+L D\ge0$ forces $C_{Uj}\ge L$. Since $C_U s=p\le M$,
+equality $L=M$ would give $C_U=M e_j\tr$. Every entry of row $U$
+of $X_N$ would be divisible by $M>1$, impossible since its facet
+entries are $N$, prime to $M$.
+\end{proof}
+
+\begin{remark}[A coset description]\label{rem:coset}
+For the row $b_j\tr$ of $C^{-1}V$ and the weights in~\eqref{eq:list},
+integrality of $C^{-1}H_\xi$ is equivalent to
+\[
+ b_j\in -(\xi w_j/M)F^{-1}\1+\Z^m\quad\text{for every }j.
+\]
+Indeed the unit columns of $V\tr$ give these conditions by
+unimodularity of $F$. The remaining column then follows since
+$M\mid m$.
+\end{remark}
+
+\subsection*{Which column lattices can occur?}
+The test~\eqref{eq:list} can be expressed in terms of a weighted row
+sum, two congruences and a determinant. For a column $x$ indexed by
+the base labels write
+\[
+ f(x)=\sum_{i=1}^m x_i,\qquad
+ \widehat x=(x_1,\ldots,x_{m-1},x_U)\tr,\qquad
+ g=F^{-1}\1=(\gamma\tr,\sigma)\tr .
+\]
+In this subsection $\xi$ denotes the residue of $N$ as
+in Theorem~\ref{thm:catalog}. Every permutation matrix satisfies
+\eqref{eq:list}, but none can satisfy~\eqref{eq:lasttest} since
+an admissible $\lambda$ has a negative coordinate. We separate
+this trivial lattice from the others.
+
+\begin{theorem}[Column lattices]\label{thm:columns}
+In the intermediate case of Theorem~\ref{thm:catalog}, a nonnegative
+integral matrix $C$ of order $r$ other than a permutation matrix is
+listed if and only if there are integers $p,l,\alpha$ with
+\[
+ p>1,\quad p\mid M,\qquad l\mid m,\quad 1\le l<p,\qquad
+ (m/l)\alpha\equiv1+\xi\rho\pmod p
+\]
+such that $Cs=p\1$ for a positive integral $s$, $|\det C|=pl$
+and each column $x$ of $C$ satisfies
+\begin{equation}\label{eq:char}
+ l\mid f(x),\qquad \alpha f(x)/l-\xi g\tr\widehat x\equiv0\pmod p .
+\end{equation}
+In particular $|\det C|\le M(M-1)$. The second index $l$ divides
+$m$ and may have a prime factor absent from $M$, as in
+Example~\ref{ex:six}.
+\end{theorem}
+\begin{proof}
+Let $\Lambda=C\Z^r$ and $L=\Lambda+\Z\1$. The order $p$ of $\1$
+modulo $\Lambda$ divides $M$ by the weight condition. Thus
+$s=pC^{-1}\1$ is positive integral. If $p=1$, the rows of $C$
+are distinct units, which we excluded. Each column of $H_\xi$ lies
+in $\Lambda$, so $L$ contains $VFv_i$ for every base point.
+Since the $v_i$ include the coordinate units and $F$ is unimodular,
+$L$ contains $V\Z^m=\ker f$. Hence $L=\{x:l\mid f(x)\}$ for
+some $l\mid m$, as $f(\1)=m$. Multiplication of indices gives
+$|\det C|=pl$.
+
+No column of $C$ can be supported only at $U$. Indeed $\xi\1+\sigma e_U$
+lies in $\Lambda$ and $(\xi,p)=1$, so $e_U$ has order $p$ modulo
+$\Lambda$. A column $k e_U$ would have $p\mid k$, hence $k=p$
+by $Cs=p\1$. Every other entry in row $U$ would vanish, forcing
+$p\mid \xi$ in row $U$ of $H_\xi$. Thus every column has facet sum at
+least $l$. Summing the first $m$ rows of $Cs=p\1$ gives
+$mp\ge l\sum_j s_j\ge l(m+1)$, proving $l<p$.
+
+Identify $L/\Lambda$ with $\Z/p\Z$ by sending $\1$ to one.
+The quotient map $\phi$ satisfies $\phi(VF e_j)=-\xi$ for every $j$,
+so $\phi(Vu)=-\xi g\tr u$. Since $x=V\widehat x+f(x)e_m$, putting
+$\alpha=\phi(l e_m)$ gives~\eqref{eq:char} on $\Lambda$.
+Evaluation at $\1$ gives the asserted congruence for $\alpha$.
+
+Conversely the expression in~\eqref{eq:char} defines a homomorphism
+on $L$ taking $\1$ to one. Its kernel has index $pl$ in $\Z^r$,
+so it equals the column lattice of $C$ by the determinant condition.
+For every base label $i$ the column $\xi\1+VFv_i$ maps to
+$\xi(1-\1\tr v_i)\equiv0\pmod p$ since $p\mid m$. This proves the
+integrality test. The weights are $(M/p)s$, and $Cs=p\1$ bounds
+every entry of $C$ by $p$.
+\end{proof}
+
+
+\section{Supported integers with several prime factors}\label{sec:rays}
+The finite list for pure powers leaves a question about the other
+parts of the exponent space. For example, when $m=30$ we can let
+the exponents of two and five both grow, or hold the exponent of two
+fixed while the exponent of five tends to infinity. These two limits
+require different arguments.
+
+\begin{theorem}[Reduction to finitely many sequences]\label{thm:rays}
+Fix $m,G,\sigma$ and an admissible last point in~\eqref{eq:general}.
+There is an effective $L$ with the following properties.
+\begin{enumerate}
+\item For any $N$ supported on $m$ with two distinct prime-power
+parts exceeding $L$,
+\[
+                 \rk X_N=r+1\quad\Longleftrightarrow\quad \delta_N=1 .
+\]
+Here the prime-power part at $z$ is $z^{v_z(N)}$.
+\item Up to finitely many integers, every departure from this
+equivalence on supported inputs occurs on one of finitely many
+sequences $N=A z^k$ with $z\mid m$ prime and $(A,z)=1$.
+On each such sequence the rank is eventually periodic in $k$,
+with period dividing the order of $z$ modulo $M=m/z^{v_z(m)}$,
+interpreted as one for $M=1$. Its eventual values and a sufficient
+start can be computed by a finite procedure.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The case $\delta_N=1$ follows from Lemma~\ref{lem:base}.
+Otherwise choose one large prime-power part as $N_1$, and put
+$N_2=N/N_1$. Take $a$ to be the full part of $m$ at that prime,
+$b=m/a$, $d=\delta_N$. Then $d\mid b$ because $(d,N)=1$,
+and the two coprimality conditions in Lemma~\ref{lem:twofactor}
+hold by construction. Here $abd=md>m$, and both $N_1,N_2$ exceed
+the bound in that lemma. This proves the first assertion. If at most
+one prime-power part exceeds $L$, all the other parts have only
+finitely many choices. Their product is $A$.
+
+Fix one resulting $A,z$, let $Z_0=z^{v_z(m)}$ and $M=m/Z_0$.
+Consider $k\ge1$ in a fixed residue class of $z^k$ modulo $M$.
+Then $\delta_N\mid M$ is fixed. For $\delta_N>Z_0$, use
+Lemma~\ref{lem:twofactor} with $a=1$, $b=M$, $d=\delta_N$,
+$N_1=z^{\lfloor k/2\rfloor}$ and $N_2=A z^{\lceil k/2\rceil}$.
+Equality of $\delta_N$ and $Z_0$ is impossible.
+
+It remains to consider $1<\delta_N<Z_0$. Put $D=MA$ and choose
+$1\le \xi\le D$ representing $N$ modulo $D$. The class of $z^k$
+modulo $M$ determines $\xi$. As in Theorem~\ref{thm:catalog},
+$z\mid h$ and we may transpose a putative product to obtain
+$z\nmid p$. Thus $p\mid D$. By Proposition~\ref{prop:defect}, both directions
+are positive, even when $A>1$. Let $C$ be the first $r$ rows of
+the left factor. Then $Cs=p\1$ with $s>0$. Both $C$ and $s$ have
+entries bounded by $p$ because $C$ has no zero column.
+
+Equivalently, use the same finite list as in~\eqref{eq:list} with
+$D$ in place of $M$. Enumerate invertible $C\in\{0,\ldots,D\}^{r\times r}$
+with
+\begin{equation}\label{eq:strip}
+      TC\ge0,\qquad w=D C^{-1}\1\in\Z_{>0}^r,\qquad
+      B_\xi=C^{-1}H_\xi T\tr\ \text{integral}.
+\end{equation}
+Indeed $w=(D/p)s$ for an actual product. Necessity of integrality
+and the converse construction both follow from
+\[
+         B_N=C^{-1}H_N T\tr=B_\xi+((N-\xi)/D)w\1\tr .
+\]
+For each listed $C$, the matrices $TC$ and $B_N$ give a product
+as soon as $B_N\ge0$. All slopes are strictly positive, so this
+inequality yields an explicit sufficient start. Requiring it at a
+specified $N$ also gives an exact test in this intermediate class.
+An empty list rules out width $r$ throughout the class. This proves
+the second assertion.
+\end{proof}
+
+Here the initial search in the intermediate case has
+$(MA+1)^{r^2}$ candidates for each fixed cofactor $A$ and residue
+class. This bound establishes finiteness and can be very large.
+
+Along each sequence $N=Az^k$ with $k\ge1$, the prime support of $N$
+is fixed. The residue of $z^k$ modulo $M$ determines the eventual
+rank on that sequence. We can therefore count exceptions by residue
+classes of the exponent.
+
+\begin{corollary}[Size of the correction]\label{cor:corr}
+Let $E_{\rm supp}(x)$ count supported exceptions, and let $D(x)$
+count supported $N\le x$ with $\delta_N=1$. There are computable
+nonnegative rational numbers $\alpha_z$ such that
+\[
+ E_{\rm supp}(x)=D(x)+
+       \sum_{z\mid m,\ z\ {\rm prime}}\alpha_z\frac{\log x}{\log z}+O(1).
+\]
+In particular changing the last point with the base fixed changes
+the supported count by at most $O(\log x)$.
+\end{corollary}
+\begin{proof}
+The gcd-one inputs always contribute when admissible.
+On a remaining sequence $A z^k$ count the fraction of exponent
+classes in one eventual period giving an exception with $\delta_N>1$.
+Multiply this fraction by $\log x/\log z$ with a bounded error.
+For fixed $z$ the sequences have distinct $z$-free parts. Sequences
+for distinct primes intersect only in a bounded set, since each
+unbounded term has exactly one part above $L$. Summation gives the
+formula.
+\end{proof}
+
+\begin{example}
+In the order-32 comparison of Section~\ref{sec:rescue} with
+$\rho=434$, consider $N=4^i25^j$ for $i,j\ge1$. Here $\delta_N=3$
+since $N\equiv1\pmod3$. For each fixed admissible last point,
+sufficiently large $i$ and $j$ give rank 31 by
+Theorem~\ref{thm:rays}. On the edge $i=0$, the two points of the
+comparison have different eventual ranks. This shows why one cannot
+replace the two size conditions by a bound on $N$ alone.
+\end{example}
+
+\section{The graph at complementary modulus two}\label{sec:graph}
+
+Suppose $M=2$ and $\delta_N=2<Z_0$ in
+Theorem~\ref{thm:catalog}. Thus $m=2z^\nu$ with $z$ an odd prime,
+$N=z^k$ and $\rho$ odd. Set $\gamma=G^{-1}\1$ and extend its list
+of entries by $\gamma_m=0$. There is a much smaller test than
+enumerating all matrices in~\eqref{eq:list}.
+
+\begin{theorem}[Odd cycle criterion]\label{thm:cycle}
+Consider $r$ named rows, one for each base label, and $r$ vertices
+representing the inner coordinates. Use some labels for separate
+unit rows, each at its own isolated vertex. On the remaining vertices
+take a connected simple graph with just one cycle, of odd length.
+Use the remaining labels bijectively on the edges. Each edge gives
+the row with ones at its two endpoints and zeros elsewhere. Require
+the cycle labels to be
+\begin{equation}\label{eq:cycle}
+       \{U\}\ \cup\ \{i\le m:\gamma_i+\epsilon\equiv1\pmod2\}
+                \qquad (\epsilon=0\text{ or }1).
+\end{equation}
+These and the permutation matrices are precisely the matrices $C$
+in~\eqref{eq:list}.
+Consequently the last point works eventually if and only if for
+one such graph the sum of the affine coefficients at each vertex
+is nonnegative, counting a unit row at its own vertex.
+\end{theorem}
+\begin{proof}
+Let $w=2C^{-1}\1$. Invertibility and $Cw=2\1$ show that each
+$w_i$ is one or two. A column of weight two occurs in exactly one
+row, a unit row. A remaining row cannot be twice a unit, since then
+the corresponding row of $H_N$ would be even. Row $U$ contains $N$.
+Every facet row contains $N$ in column $U$. Hence all remaining rows
+are edges between distinct weight-one vertices. Repetition is
+impossible. If there are no edges, $C$ is a
+permutation matrix. Such matrices pass~\eqref{eq:list} but
+$\lambda\tr C\ge0$ would force $\lambda$ to be a coordinate
+column, excluded by the distinctness and height conditions.
+Assume henceforth that an edge occurs.
+
+For the incidence matrix criterion used next, see
+\cite[Lemma 2.18 and its proof]{Bapat}. We include the argument to
+track the arithmetic restrictions on the edge labels.
+Each connected edge component has as many edges as vertices, by
+invertibility on the component. Removing a spanning tree therefore
+leaves one extra edge. The resulting cycle is odd, since a bipartite
+component has a nonzero alternating null vector. Deleting leaves
+by determinant expansion reduces the absolute determinant to that
+of an odd cycle, which is two by the two possible cyclic matchings.
+
+Let $a$ be the indicator of the labels on one such cycle. Then
+$a\tr C=0\bmod2$ and $a\tr\1=1\bmod2$, whence $a\tr H_N=0\bmod2$.
+The columns of $V\tr$ include all coordinate units. Thus
+$VF V\tr a=\1\bmod2$ forces $V\tr a=F^{-1}\1\bmod2$.
+Conversely this equality gives the required zero since
+$V\1=\1\bmod2$. In particular $a_U=1$ and
+$a_i-a_m=\gamma_i\bmod2$ for $i<m$. Every cycle contains the label
+$U$, so there is just one edge component.
+
+Conversely, either prescribed cycle set has odd size since
+$\sum_{i<m}\gamma_i$ and $m$ are even. A graph as in the statement
+has determinant of absolute value two and satisfies the weight
+condition. Its column lattice is contained in the kernel of the
+single parity check $a\tr$, and both have index two. Thus
+$a\tr H_N=0\bmod2$ gives $C^{-1}H_N$ integral.
+The vertex sums are exactly the entries of $\lambda\tr C$.
+\end{proof}
+
+\begin{corollary}\label{cor:nos}
+When $M=2$ and $\delta_N=2$, no nonempty $S$ in
+Corollary~\ref{cor:subset} gives width $r$, at any admissible power.
+\end{corollary}
+\begin{proof}
+Each $C_i$ with $i\in S$ would be supported on the endpoints of
+edge $U$. A unit row is on an isolated vertex, and another edge
+on these two endpoints is impossible.
+\end{proof}
+
+\begin{corollary}[Height and coefficients]\label{cor:twoheight}
+Under the same hypotheses every last point giving width $r$ has
+$d_*=1$ and $|c_i|\le2$ for all facet labels.
+\end{corollary}
+\begin{proof}
+Write $u=\lambda\tr C$. The equality $uw=2$ excludes a unit at
+an isolated vertex, since that would reproduce a base row. Thus
+$u=f_a\tr+f_b\tr$ for two vertices in the edge component, possibly
+equal. Express a single unit at a cycle vertex as one half of the
+alternating sum of the incident cycle rows taken around the odd
+cycle, with both end signs positive. A unit off the cycle is its
+first path edge minus the unit at the next vertex towards the cycle.
+Iterating gives coefficients of absolute value at most one off the
+cycle and one half on it. Adding the two expressions and using
+uniqueness yields the bound two, improved to one on the cycle.
+Edge $U$ is on the cycle and $d_*\ge1$.
+\end{proof}
+
+
+\subsection*{A comparison at the first admissible power}
+Take $m=6$, $z=3$, $\sigma=-1$ and
+\[
+   G=\bvec{47&1&-2&-3&-5\\1&0&0&0&0\\-2&0&1&0&0\\
+                       -3&0&0&1&0\\-5&0&0&0&1}.
+\]
+Its determinant is $-1$, $\gamma=(1,2,3,4,6)\tr$, $\rho=15$,
+and $\delta_N=2$ on every positive power of three. The middle row of the table tests what
+happens if even the signs and positions of the coefficients are fixed.
+All heights here are one.
+\[
+\begin{array}{l|c|r|c|c}
+ y_*&\kappa_*&\min(X_N-NJ)&\text{first admissible }3^k&\rk X_{3^k}\\\hline
+ e_1-e_2&1&-38&81&7\\
+ 2(e_1-e_2)&1&-74&81&8\\
+ 4e_1-e_2-e_3-e_4-e_5&5/2&-158&243&8
+\end{array}
+\]
+The ranks apply at every admissible power. For the last row use Proposition~\ref{prop:f22}
+and $p\le2$ after orientation. For the second use
+Corollary~\ref{cor:scale}. For the first take
+\[
+ C_i=f_i\tr+f_{j_i}\tr,\qquad
+ (j_1,\ldots,j_7)=(4,4,4,6,7,5,2)
+\]
+with $f_i$ the seven coordinate columns. Use $A=TC$,
+$B=C^{-1}H_N T\tr$. The extra row is $f_1\tr+f_7\tr$.
+The cycle labels are $2,4,6,5,U$, as allowed by~\eqref{eq:cycle}.
+For direct verification, the matrix $2B-NJ$ is
+\[
+ \bvec{63&1&-3&-5&-7&-49&-1&61\\
+ -29&-1&1&1&3&25&-1&-29\\
+ -35&-1&3&1&3&29&-1&-35\\
+ 31&1&-1&-1&-3&-27&1&31\\
+ -39&-1&1&1&5&33&1&-37\\
+ -37&-1&1&3&3&31&-1&-37\\
+ 29&1&-1&-1&-3&-25&-1&27}.
+\]
+This proves sufficiency for every odd $N\ge49$, including the first admissible power. The exhaustive graph check
+is separate. Up to vertex names it tests 2116 graphs. Respectively
+42, zero and zero pass the vertex test. Fourteen of the first group
+already work at $81$.
+
+\subsection*{The same distinction for integral Gram matrices}
+\begin{proposition}\label{prop:twogram}
+For every $m=2z^\nu$ with $z$ an odd prime and $\nu\ge1$, take
+$D=I_{m-1}+e_1 e_2\tr$, $G=D\tr D$ and $\sigma=1$.
+Use $v_*=(L(e_1-e_2),1)$ with $L$ a positive integer.
+On powers $N=z^k$, $k\ge1$, all $L\ge2$ give rank $m+2$
+whenever the matrix is nonnegative. For $L=1$ the rank is $m+1$
+at every such power $N\ge m+5$.
+\end{proposition}
+\begin{proof}
+Here $\gamma=\1-e_2$, $\rho=m-1$ and $\delta_N=2$, so the
+higher ranks follow from Corollary~\ref{cor:scale}. For $L=1$ use
+\[
+ C_2=f_U\tr+f_2\tr,\quad C_U=f_U\tr+f_m\tr,\quad
+ C_i=f_i\tr+f_2\tr\quad (i\le m,\ i\ne2).
+\]
+The cycle is $2,m,U$ and the added row is $f_1\tr+f_m\tr$.
+Take $A=TC$ and $B=C^{-1}H_N T\tr$. To check the bound put
+$R=VFV\tr T\tr$, $K=2B-NJ$. Then
+\[
+ K_2=R_2+R_m-R_U,\qquad K_U=R_2-R_m+R_U,\qquad
+ K_i=2R_i-K_2\quad(i\le m,\ i\ne2).
+\]
+For $i\in\{1,\ldots,m-1\}$ the facet block of $R$ on those
+indices is $G$ with leading block $\left(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\right)$
+and remaining identity. The first $m-1$ entries of row $m$ are
+$(-2,-3,-1,\ldots,-1)$, $R_{mm}=m+2$ and $R_{m*}=1$.
+Row $U$ is zero on the facet and one at $U,*$. Thus $K_2$ is
+$-1$ except for $m-1$ in column $m$. Row $K_U$ reaches $-m-5$
+there. For $i\ne2,U$ the bound follows from $R_i\ge-3$ and
+$K_2\le m-1$. All entries of $K$ are odd by the cycle criterion.
+This proves the stated product.
+\end{proof}
+
+\subsection*{Two complete enumerations at order eight}
+For $m=6$ each of the preceding two forms gives 2116 graphs up to
+vertex names. For either form there are exactly 320 admissible last
+points that ever give rank seven on powers of three. Their first
+powers with rank seven are distributed as follows.
+\[
+\begin{array}{l|rrrrrrr}
+ &3&9&27&81&243&729&\text{total}\\\hline
+ \text{Indefinite}&0&0&0&195&89&36&320\\
+ \text{Gram}&34&35&212&39&0&0&320
+\end{array}
+\]
+For the Gram form and $y_*=e_1-e_2$, $d_*=1$, exactly 281 graphs
+pass the vertex test. The least odd parameter for these graph
+products is 11. The input is nonnegative from 3, so the rank is
+eight at $3,9$ and seven at every power of three from $27$.
+
+Here are details of the finite check in \texttt{census.py}.
+Start the cycle order at $U$ and identify reversals. Name each
+cycle vertex by its outgoing edge. Each remaining label names
+either an isolated vertex or a vertex together with its edge to
+a parent. Reject parent chains ending at an isolated vertex or
+cycling outside the given cycle. These choices recover every graph,
+since the path to its cycle is unique for every nonisolated vertex
+off the cycle. For each graph enumerate the unordered pairs with
+repetition in Corollary~\ref{cor:twoheight}. Retain $uC^{-1}$ if it
+is integral, has positive last entry and differs from the unit at
+$U$. Its sum is automatically one. For each retained row form
+$K=2C^{-1}VFV\tr T\tr$. The least eligible power for that graph is
+the first $3^k$, $k\ge1$, with $3^k w_i+K_{ij}\ge0$ at every entry.
+Keep the smallest such power for each distinct row across all graphs.
+Integrality follows from the cycle criterion.
+
+
+\section{A finite decision for the two early segments}\label{sec:finite}
+The following reduction is exact for arbitrary $m$ in the height-one
+family when $\delta_N=1$. It lets us distinguish a failure of the two
+constructions in Section~\ref{sec:oneheight} from nonexistence of a
+factorization.
+
+\begin{theorem}[Finite normal form]\label{thm:finite}
+Assume $\delta_N=1$ in~\eqref{eq:shortX}, with last point
+$v_*=v_U+v_a-v_b$ and hence $A_*=A_U+A_a-A_b$ for width $r$.
+To decide width $r$ consider
+every $pQ=N$ with $p>1$ prime to $m$. Seek an integral $m\times n$
+matrix $E$ whose columns are a basis of $\mathcal L_m$ and for which
+\[
+  C=QJ+EY\tr\ge0,\qquad
+  R=[Y_{1:m,:}G\ \ p\1]\,[E\ \ \1]^{-1}\in\N^{m\times m}.
+\]
+Let $x=(R_b-R_a)_+$ be a row, taking positive parts entrywise, and
+put $\mu=p-x\1$. The test accepts if
+\[
+        \mu\ge1,\qquad
+        \mu Q\1\tr+\sigma d\tr-xEY\tr\ge0 .
+\]
+Width $r$ occurs exactly when some test accepts. One can restrict to
+$pE\gamma\equiv\1\bmod m$. All these searches are finite.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:base} orient the factors with $t=(\1,0)$,
+$s=(\1,\mu)$, in column notation. The left factor has core $R$ in
+its first $m$ rows and columns, and its last column is $c d$ with a
+positive integer $c$. The row and column sums of $R$ equal $p$ by
+$As=p\1$ and the average over the facet. The first $m$ rows are
+independent, so $R$ is invertible. Thus the upper block of $B$ is
+$C=QJ+EY\tr$ with $E=R^{-1}Y_{1:m,:}G$. Evaluating on the first $n$
+columns shows $E$ is integral. Also $\1\tr E=0$. Replacing the last
+row of $R$ by $\1\tr$ gives an integral matrix $R'$ mapping $E$ to
+$\binom G0$. Adjoining $f_m$ to $E$ and taking determinants in
+$R'[E\ \ f_m]$ gives absolute determinant one. This proves the basis
+property, and $R'(pE\gamma-\1)\equiv0\bmod m$ proves the congruence.
+
+At column $U$ the last entry of $B$ is $\mu Q+\sigma/c$, by
+multiplying the row at $U$ whose first $m$ entries sum to $p-c\mu$.
+Thus $c=1$. Write $x'$ for those first $m$ entries. The last row has
+core $x'+R_a-R_b$ by affine dependence, hence $x'\ge x$. The last row
+of $B$ is $N\1\tr+\sigma d\tr-x'C$. Decreasing $x'$ to $x$ preserves
+nonnegativity and increases or preserves $\mu=p-x\1$. This gives
+the exact test. Conversely use
+\[
+     A=\begin{pmatrix}R&0\\ x&1\\ x+R_a-R_b&1\end{pmatrix},
+ \qquad B=\binom{C}{\mu Q\1\tr+\sigma d\tr-xEY\tr}.
+\]
+Multiplication gives $X_N$. Each of the first $n$ columns of $C$ sums
+to $mQ$ and determines a column of $E$, proving finiteness.
+\end{proof}
+
+\subsection*{Computer-assisted result and audit trail}
+For the two inputs of Theorem~\ref{thm:fable}, the following lists
+give \emph{all} additional failures in their respective positive
+domains. Here $N$ denotes the unshifted parameter, and the full failure
+set also includes every supported integer in that domain.
+\[
+\begin{array}{c|c|l|c}
+ &\text{domain}&\text{additional }N&\text{exact support from}\\\hline
+ -& N\ge29&29,31,37,41,43,47&48\\
+ +& N\ge16&17,19,20,21,22,23,25,26,29,31&32
+\end{array}
+\]
+This is a finite computation with the preceding theorem. None of the
+infinite-family proofs uses this calculation.
+
+\emph{Positive certificates.} For each sign the file \texttt{seeds.txt}
+gives eight products indexed by the $(p,Q)$ below.
+\[
+\begin{array}{c|cccc|cccc}
+   &\multicolumn{4}{c|}{p\equiv1\bmod6}&\multicolumn{4}{c}{p\equiv5\bmod6}\\
+ -&(7,5)&(13,3)&(19,2)&(61,1)&(5,6)&(11,3)&(17,2)&(53,1)\\
+ +&(7,4)&(13,3)&(19,2)&(37,1)&(5,6)&(11,3)&(17,2)&(41,1)
+\end{array}
+\]
+The files verify $A(\1_6,\mu)\tr=p\1$ in block notation and
+$\1_6\tr B_{1:6,:}=6Q\1\tr$. Increasing $p$ by six adds one to the
+first six entries of every row of $A$. Increasing $Q$ by one adds
+the column $(\1_6,\mu)$ to every column of $B$. These changes
+multiply correctly together. At $N\ge61\cdot6$ the full coprime
+part works immediately when it exceeds one. Trying all splits below
+that bound leaves precisely the two lists.
+
+\emph{Exclusions for $Q=1$.} The test is monotone under the same
+increments, so one need only exclude the greatest remaining $p$ in
+each unit class with $Q=1$. For each row $e$ of $E$ enumerate the
+compositions of $6Q$ into the six entries of the corresponding row
+of $C$ on the facet. Subtract $Q$ from the first five entries to get
+$e$. Check $Q+e_1-e_4\ge0$ and $pe\gamma\equiv1\bmod6$.
+The six rows are distinct since the left kernel of $E$ is spanned
+by $\1$. Choose five rows in lexicographic order, require their
+negative sum to be an available larger sixth row, and test the first
+five rows for absolute determinant one. This minor condition is
+equivalent to the basis condition by projection off the last coordinate.
+The exhaustive counts by sign are
+\[
+\begin{array}{c|r|r|r|r|r}
+ &p&\text{rows}&\text{zero-sum sets}&\text{bases}&\text{accepted}\\\hline
+ -&43&60&12261&1765&0\\
+           &47&66&11835&1557&0\\
+ +&31&66&11835&1557&0\\
+           &29&60&12261&1765&0
+\end{array}
+\]
+
+\emph{Exclusions for $Q>1$.} For the Gram case five splits remain,
+$(5,4)$, $(5,5)$, $(7,3)$, $(11,2)$ and $(13,2)$. For clarity we describe the
+additional pruning in \texttt{early.py}. Combine a possible column $v$
+of $R$, a composition of $p$ into six parts, with a possible row $e$
+of $E$ as above. The necessary compatibility between row $i$ and
+column $j$ is
+\[
+   e_i G^{-1}(6v_{j,1:5}-p\1)=6[\,i=j\,]-1 .
+\]
+Indeed the matrix $E G^{-1}(R_{1:5,:}-pJ/6)$ acts as the identity
+on the columns of $E$ and kills $\1$, so equals $I-J/6$. Append
+$(v_4-v_1)_+,(v_1-v_4)_+$ to $v$ and use the corresponding full row
+of $C$ to form a nonnegative outer product. Partial sums cannot exceed
+$X_N$ entrywise. Recursively select pairs with compatible diagonal and
+cross values, subtracting their products from the remaining matrix.
+Sort the columns by decreasing $(v_1-v_4)_+$ and keep their indices
+strictly increasing, breaking ties by enumeration order. This loses
+nothing because $R$ is invertible and simultaneous internal permutations
+are free. The first positive part must be nonzero since rows one and
+four are distinct with the same sum. No branch reaches six pairs.
+The full supplement includes \texttt{checks/early.py}, the initial products
+in \texttt{checks/seeds.txt} and the node counts in \texttt{checks/early.txt}.
+
+\section{Smaller sufficient starts at order 32}\label{sec:seed32}
+\begin{proposition}[Computer-assisted bound]\label{prop:better}
+For the two perturbations $W$ of Example~\ref{ex:32}, respectively,
+the equivalence
+\[
+ \rk(NJ+W)=32\quad\Longleftrightarrow\quad
+ N=2^i3^j5^k\quad(i,j,k\ge0)
+\]
+holds from $N=6\,087\,934$ for the negative sign and from
+$N=14\,629\,141$ for the Gram case. These are sufficient bounds.
+\end{proposition}
+\begin{proof}
+The supported side follows at once from $30\mid\rho$ and
+Lemma~\ref{lem:base}. For the other side use $P=R_{30}(N)>1$,
+$Q=N/P$ and $u=P\bmod30$. A seed at $(p,q)$, $p\equiv u\bmod30$,
+consists of nonnegative integral factors of width 31 satisfying
+\[
+ A=[R\ d],\qquad B=\binom{C}{v\tr},\qquad
+ AB=pqJ+W,\qquad
+ R\1+b d=p\1,\qquad \1\tr C=30q\1\tr .
+\]
+Here $d$ has thirty zeros and two ones. In type P take $b=u$,
+in type C take $b=p-1$.
+
+First increase $p$ by 30 with $q$ unchanged. For type P add one
+to every entry of $R$. For type C add one only to its first thirty
+rows and add $30q$ to each entry of $v$. The product increases by
+$30qJ$ and the seed identities persist, with the new value of $b$.
+Then increase $q$ by one by adding one to every entry of $C$ and
+$b$ to every entry of $v$. The product increases by $pJ$ at the
+current value of $p$. Thus $(P,Q)$ is covered whenever $P\ge p$
+in the class and $Q\ge q$.
+
+For each residue, list seeds in increasing $p$ with decreasing $q$,
+starting at the smallest $p>1$ and ending with $q=1$.
+Write $s(t)$ for the greatest positive integer at most $t$ supported
+on $2,3,5$. Any uncovered pair is between consecutive seeds
+$(p_i,q_i)$ and $(p_{i+1},q_{i+1})$ in the sense that
+$p_i\le P<p_{i+1}$ and $Q<q_i$. Since $Q$ is supported,
+\[
+                 N\le(p_{i+1}-30)\,s(q_i-1).
+\]
+Here are the maxima of this bound by class and the numbers of seeds.
+\[
+\begin{array}{r|rr|rr}
+ u&\#\,-&\text{negative bound}&\#\,+&\text{Gram bound}\\\hline
+ 1&5&5912190&4&14645340\\
+ 7&4&4586409&4&7675904\\
+ 11&4&3821067&4&5071005\\
+ 13&7&6065000&5&11147868\\
+ 17&8&6085800&5&11689984\\
+ 19&4&4464570&4&7529250\\
+ 23&4&4823361&4&11739136\\
+ 29&5&6087933&4&10271610
+\end{array}
+\]
+The finite certificates are the two \texttt{*\_products.json} files
+in the full supplement's \texttt{checks} directory. The independent checker
+\texttt{verify32.py}
+rebuilds both perturbations using integer arithmetic, verifies each
+of the 75 products and seed identities, and computes all maxima by
+successive trial division by $2,3,5$. For example the Gram class one
+uses $(31,7445)$, $(1441,560)$, $(27151,30)$, $(261781,1)$, and
+$(27151-30)\cdot540=14645340$. This proves the negative bound
+and gives a preliminary Gram bound.
+
+For the Gram case, suppose $N>14\,629\,140$ is still uncovered.
+Only class one remains. Its first and third gaps give bounds at
+most $1411\cdot7444$ and $261751\cdot29$, respectively. In the
+middle gap $P\le27121$ and $Q\le540$. The next smaller supported
+value of $Q$ is 512, and $27091\cdot540=14\,629\,140$.
+Hence $(P,Q)=(27121,540)$ is the only possibility.
+But $27121=37\cdot733$ and the lifting argument never required
+the second parameter to be supported. Use $(37,733\cdot540)$
+with the seed $(7,8406)$ instead. This proves the stated Gram
+bound. Both starts give strictly positive inputs. The check
+\texttt{divisor32.py} also tests all divisors at the remaining
+endpoints. Failure of these seeds to cover an integer would not
+exclude a different product.
+\end{proof}
+
+\begin{remark}
+The certificates use modified path bases and rank-one changes of
+the circulant. The verification needs only the initial products
+and the two increments in the proof.
+\end{remark}
+
+\section{Subset points at complementary modulus three}\label{sec:ternary}
+Suppose $M=3$ and $1<\delta_N<Z_0$. Thus $\delta_N=3$,
+$m=3Z_0\ge12$ and $\xi=N\bmod3$ is a unit.
+Extend $\gamma$ by $\gamma_m=0$ when indexing facet labels.
+Write $\mathcal{R}_i$ for row $i$ of $H_\xi$ and $\mathcal{R}_{ik}$ for its $k$th entry.
+
+\begin{corollary}[A ternary test]\label{cor:ternary}
+For a nonnegative integral $C$ other than a permutation matrix,
+the list~\eqref{eq:list} has the following equivalent description.
+Require $Cs=3\1$ with $s$ positive integral, and
+$|\det C|=3$ or $6$. In the latter case every column must have
+even facet sum. In both cases require, for some $\epsilon\bmod3$,
+\begin{equation}\label{eq:beta3}
+ \beta\tr C\equiv0,\qquad \beta_U=-\xi\sigma,\qquad
+ \beta_i=-\xi\gamma_i+\epsilon\quad(1\le i\le m)\pmod3 .
+\end{equation}
+\end{corollary}
+\begin{proof}
+In Theorem~\ref{thm:columns}, $p=3$ and $l=1$ or $2$.
+For $l=2$ the even column sums on the facet imply that $3m$
+is even by $Cs=3\1$. Hence $l\mid m$ in both cases and $3\mid m/l$.
+The condition on $\alpha$ is automatic and $\epsilon=\alpha/l$
+is arbitrary in the field. This gives~\eqref{eq:beta3}.
+\end{proof}
+
+\begin{theorem}[All subset points for $M=3$]\label{thm:sub3}
+Let $v_*=(|S|+1)v_U-\sum_{i\in S}v_i$ for a nonempty subset
+of the facet labels. Every singleton gives rank $r$ eventually in
+the class. A pair gives rank $r$ eventually if and only if it can
+be ordered $(i,j)$ so that
+\begin{equation}\label{eq:pair}
+                 y_i-y_j\equiv \xi\gamma\pmod3 .
+\end{equation}
+There is at most one such ordered pair. Every other nonempty
+subset gives rank $r+1$ at every admissible power in the class.
+\end{theorem}
+\begin{proof}
+By Corollary~\ref{cor:subset} only sizes one and two can pass.
+Permutation matrices cannot pass~\eqref{eq:lasttest}.
+
+\emph{Singletons.}
+For $S=\{i\}$ choose $\epsilon$ in~\eqref{eq:beta3} so that
+$\beta_i=-t$ where $t=\beta_U\ne0$. The full sum of the labels is
+$-\xi\rho=1\bmod3$, so the remaining $r-2$ labels form a column $b$
+of sum one modulo three. There is a nonnegative integral square
+matrix $R$ on these labels with row sums three, $|\det R|=3$ and
+$b\tr R=0\bmod3$. Indeed, apply the sorted gaps construction in the
+proof of Theorem~\ref{thm:rescue} with $\ell=3$ and any ordering
+of these labels. Up to the verification of the congruence, that
+construction uses only the sum of the labels.
+
+Choose a row with nonzero label and split a column containing a
+positive entry there into two columns by removing one unit at that
+row and placing it in a new column. The two columns have opposite
+nonzero $b$-sums. Order them to have sums $t,-t$, and add a third,
+zero column. On these three columns take
+\[
+                    C_U=(1,1,1),\qquad C_i=(2,0,1)
+\]
+with zeros elsewhere in both rows. Then $\beta\tr C=0\bmod3$.
+Subtracting row $U$ from row $i$, adding the first split column to
+the second, and expanding along the difference row and the zero
+column of the old rows gives $|\det C|=|\det R|=3$.
+All row sums are three, and $2C_U-C_i$ is nonnegative.
+Corollary~\ref{cor:ternary} proves sufficiency.
+
+\emph{Necessity for pairs.}
+Suppose $3C_U-C_i-C_j\ge0$. These three independent rows lie
+on the support of $C_U$. Since $Cs=3\1$, there must be exactly
+three columns there, all of weight one, with $C_U=(1,1,1)$.
+Neither facet row can be a triple unit, since its product with
+$C^{-1}H_\xi$ has entry $\xi$ in column $U$. Thus each is a permutation
+of $(2,1,0)$. Relative to $C_U$ each moves one unit from one
+column to another. The two moves cannot end at the same column
+by the inequality. They cannot start at the same column either,
+since then $C_i+C_j=0\bmod3$ but $\mathcal{R}_{iU}+\mathcal{R}_{jU}=2\xi\ne0\bmod3$.
+Reverse moves violate independence. Hence the moves form a path,
+and we can order the two labels and the columns so that
+\begin{equation}\label{eq:path3}
+  \begin{pmatrix}C_U\\C_i\\C_j\end{pmatrix}_{\rm supp}
+       =\bvec{1&1&1\\2&0&1\\1&2&0}.
+\end{equation}
+Consequently $C_i-C_j\equiv C_U$, so $\mathcal{R}_i-\mathcal{R}_j\equiv \mathcal{R}_U$.
+
+In the coordinate columns of the facet, the last congruence reads
+$G(y_i-y_j)\equiv \xi\1$, equivalent to~\eqref{eq:pair}.
+Conversely~\eqref{eq:pair} implies $\1\tr\gamma=0\bmod3$, since
+all facet coordinate sums are one modulo three. Hence $\xi+\sigma=0$
+modulo three by $1+\xi\rho=0$ there. This gives the column at $U$,
+and the column at $m$ follows from $-(m-1)\equiv1$. Thus the two
+congruences are equivalent.
+
+\emph{Sufficiency and uniqueness.}
+Use the block~\eqref{eq:path3} and a separate unit row and column
+for every other label. The weights are one on the block and three
+elsewhere. Its column lattice is the kernel of
+$x\mapsto x_i-x_j-x_U\bmod3$ since both have index three.
+Thus $C^{-1}H_\xi$ is integral and $3C_U-C_i-C_j=(0,1,2)$ on
+the block. Finally the only linear relations among the $m$ facet
+vectors over the field are multiples of their all-ones relation.
+Two ordered differences that coincide would give a relation
+supported on at most four labels, hence the zero relation.
+This identifies the ordered labels uniquely.
+\end{proof}
+
+\begin{example}[Two heights on one Gram base]\label{ex:F24}
+Take $m=12$, $\sigma=1$, $G=D\tr D$ with $D=I_{11}+e_1e_2\tr$.
+Here $\rho=11$. On $N=4^j$, $j\ge1$, we have $\xi=1$ and
+$\delta_N=3$. No pair works since $\xi+\sigma\ne0\bmod3$.
+For $S=\{2\}$ and $\{m\}$ the two points $(-e_2,2)$ and
+$(\1,2)$ both give rank 13 from $N=64$ on this sequence.
+The same certificate works for $(e_1-e_2,1)$. On the other
+powers $2\cdot4^j$ the rank is 14 whenever defined, since
+$\delta_N=1$.
+
+Indeed take rows $U,2,m$ equal to $(1,1,1),(2,1,0),(2,0,1)$
+on three columns and zero elsewhere. Each remaining row has a
+unit on its own fresh column and has entries $(2,0,0)$ on the
+block for label 1, $(0,1,1)$ otherwise. The determinant has
+absolute value three. For each of the three points $TC\ge0$.
+Direct multiplication gives $K=3C^{-1}VFV\tr T\tr$ with all
+entries $-1\bmod3$ and minimum $-31$ in each case. Hence
+$(NJ+K)/3$ works as the right factor from $N=31$ in this residue,
+giving the claimed power. This is a sufficient start.
+\end{example}
+
+\begin{example}[A pair at the first admissible power]\label{ex:pair}
+Keep $m=12$ and $\sigma=1$, but let the columns of $D$ be
+\[
+ e_1,\quad -e_1+e_2+e_3,\quad e_2,\quad
+ e_1+e_j\quad(4\le j\le11),\qquad G=D\tr D .
+\]
+The matrix $D$ is unimodular, $\gamma=2e_1+e_2$ and $\rho=4$.
+For $N=2\cdot4^j$ we have $\xi=2$ and $\delta_N=3$, with
+$2\gamma\equiv e_1-e_2$. Thus the unique pair is $\{1,2\}$.
+For $v_*=3v_U-v_1-v_2$ the rank is 13 at every admissible
+power in this class, starting at 32. On powers $4^j$ it is 14
+whenever defined.
+
+Indeed $\min W=-9$ in~\eqref{eq:general}. Use~\eqref{eq:path3}
+with separate units as above. Writing $w=3C^{-1}\1$ and
+$K=3C^{-1}VFV\tr T\tr$, direct evaluation gives
+$\max_{a,b}(-K_{ab}/w_a)=11$. Thus
+$(Nw\1\tr+K)/3$ is nonnegative from 11 and integral in the
+class. The short products and both examples are checked in
+\texttt{ternary.py}.
+\end{example}
+
+\begin{example}[Determinant six occurs]\label{ex:six}
+For $m=3\cdot2^\nu$, $\nu\ge2$, both determinants in
+Corollary~\ref{cor:ternary} occur even for the same singleton and
+the same Gram form. Take $D$ with first column $e_1$ and columns
+$e_1+e_j$ for $2\le j<m$, $G=D\tr D$, $\sigma=1$. Then
+$\gamma=e_1$, $\rho=2$, and $N=4^j$, $j\ge1$, gives $\xi=1$ and
+$\delta_N=3$. For $S=\{1\}$ the singleton construction already
+gives determinant of absolute value three.
+
+Write $f_i$ for unit rows of length $m+1$, using the cyclic successor
+$i^+$ on $1,\ldots,m$ and reserving $f_U$ for the extra column.
+Set
+\[
+ C_i=f_i+f_{i^+}+
+ \begin{cases}f_1&i=1,3,\\ f_U&\text{otherwise},\end{cases}
+ \qquad C_U=f_1+2f_2 .
+\]
+Every row sum is three, all facet sums are even, and
+$2(C_1+C_U)\equiv0\pmod3$, as required with $\epsilon=0$.
+To compute the determinant replace row 1 by the alternating sum
+of the facet rows, starting with a plus. This gives $2(f_1-f_U)$.
+After extracting two, eliminate $f_U$ by setting it equal to $f_1$.
+Rows $m,m-1,\ldots,2$ then eliminate the corresponding coordinates
+with unit pivots, alternately giving $-2f_1$ and $f_1$ for their
+classes in the quotient. Thus $f_2=-2f_1$ there and row $U$ gives
+$-3f_1$. The absolute determinant is six. Finally $2C_U-C_1=3f_2$,
+so the same last point works. In particular the bound in
+Theorem~\ref{thm:columns} is sharp for $M=3$.
+
+For a numerical check take $m=12$. The facet column sums are
+$4,2,\ldots,2,10$, with eleven twos. Thus $l=2$ while $p=M=3$.
+Together with the singleton construction and permutations, this
+gives all three possible absolute determinants $6,3,1$ on the
+list for this base. Only $6$ and $3$ occur here for the singleton.
+For $T$ appending the row $2e_U\tr-e_1\tr$, put
+$K=3C^{-1}VFV\tr T\tr$. At this size $\min K=-451$, and each
+entry is $-1\bmod3$. At $N=1024$ the right factor
+$(NJ+K)/3$ has minimum entry $191$. The check \texttt{ternary.py}
+verifies the product over the integers.
+\end{example}
+
+
+\section{Interior configurations and the two constant directions}\label{sec:interior}
+The construction of Sections~\ref{sec:face}--\ref{sec:ternary} puts
+zero on a face. We now put it in the interior. This change forces both
+directions of a nonnegative product to be positive. We will use their
+constant values to decide all sufficiently late ranks.
+
+Start afresh with $k\ge2$, $r=k+1$, and an integral $n\times k$
+matrix $Y$. Its rows $y_i\tr$ generate $\Z^k$, and zero lies in the
+interior of their convex hull. Take a nonsingular symmetric integral
+$k\times k$ matrix $G$. Write
+\[
+ C=[\1\ Y],\qquad X_N=NJ+YGY\tr,\qquad
+ L=\langle y_i-y_j\rangle_{\Z},\qquad d=[\Z^k:L].
+\]
+We call $d$ the difference-lattice index. The matrix $C$ has full column
+rank. Hence $X_N=C\,\operatorname{diag}(N,G)C\tr$ has rank $r$ for every
+positive $N$. We use $\rk$ only in the entrywise nonnegative domain.
+
+The quotient by the difference lattice is cyclic, generated by the
+common image of all $y_i$. Hence there is a column $\alpha$ modulo $d$
+with $Y\alpha=\1\pmod d$. Also there is an integral, possibly signed,
+column $w$ with $Y\tr w=0$ and $\1\tr w=d$. Indeed $dy_1$ is an integral
+sum of differences. Separately, the interior condition gives a strictly
+positive rational combination of all points with mean zero.
+
+\begin{lemma}[Constant directions]\label{lem:dir}
+For a nonnegative integral product $X_N=AB$ of width $r$ there are positive primitive integral columns
+$s,t$ and positive integers $u,v$ such that
+\[
+ As=u\1,\quad t\tr B=v\1\tr,\quad h=t\tr s\ge r,\quad
+ uv=hN,\quad u,v\mid dN,\quad h\mid du,dv,\quad h\mid d^2|\det G|.
+\]
+If the points are distinct and $n>r$ then $u,v>1$.
+\end{lemma}
+\begin{proof}
+Apply the positive combination to the columns and rows of $X_N$.
+Since both factors have rank $r$ and are nonnegative, the corresponding
+averages of the columns of $B$ and rows of $A$ are strictly positive.
+Normalize their directions to $s,t$ and obtain the first two equations.
+The averages are $(N/u)s$ and $(N/v)t\tr$. Pairing gives $uv=hN$.
+The signed combination $w$ now gives $Bw=(dN/u)s$ and
+$w\tr A=(dN/v)t\tr$ by uniqueness. Primitivity proves the divisibilities,
+including $du/h=dN/v$ and $dv/h=dN/u$.
+
+Subtract any fixed row of $A$ from the others and do the same for the
+corresponding column of $B$. Take any $k$ differences on each side.
+Their signed maximal minors are integral multiples of $s$ and $t$,
+respectively, including zero for deficient rank. By Cauchy--Binet, $h$
+divides each product of two corresponding point determinants times
+$\det G$. The gcd of the point determinants is $d$ by the lattice index
+formula. Taking the two selections independently gives the last assertion.
+For distinct points with $n>r$, if $u=1$, each row of $A$ is a coordinate row. There are fewer than $n$,
+whereas $X_N$ has distinct rows by the rank of $YG$. Transpose for $v$.
+\end{proof}
+
+
+\subsection*{Signed products}
+For the rest of this section and the next suppose $|\det G|=1$.
+Choose an integral lift of $\alpha$ above. We have
+$L=\ker(\alpha\tr\bmod d)$, since this kernel has index $d$ and
+contains $L$. Put
+\[
+ \phi(z)=\alpha\tr G^{-1}z,\qquad c_G=\phi(\alpha),\qquad
+ \Delta_N=\gcd(d,1+c_G N).
+\]
+These congruences are independent of the lift since the points generate
+$\Z^k$. The index is taken in the lattice generated by the points. Their
+\emph{differences} need not generate this lattice.
+
+Consider integral products $X_N=AB$ of width $r$ with signs allowed.
+Identify $(A,B)$ and $(AU,U^{-1}B)$ for $U\in\GL_r(\Z)$.
+Let $u,v$ be the least positive integers with $As=u\1$ and
+$t\tr B=v\1\tr$ for integral $s,t$. They exist since the two rational
+spaces contain the constant directions. Minimality makes $s,t$ primitive.
+Set $h=t\tr s$. The numbers $h,u,v$ are invariant under a change of basis.
+
+\begin{theorem}[Signed classes]\label{thm:signed}
+The classes are in bijection with positive integers $a,b,P,Q$ and a
+residue $j\bmod b$ satisfying
+\begin{equation}\label{eq:directions}
+ a,b\mid d,\quad PQ=N,\quad (P,a)=(Q,b)=1,\quad
+             aQj\equiv 1+c_G N\pmod b .
+\end{equation}
+Here $(\,\cdot\,,\,\cdot\,)$ denotes a gcd. For each quadruple meeting
+the divisibility and coprimality requirements the number of classes is
+$(a,b)$ if $(a,b)\mid\Delta_N$, and zero otherwise. Moreover,
+\[
+        (h,u,v)=(ab,bP,aQ),\qquad h\mid d\Delta_N.
+\]
+The largest signed pairing is $d\Delta_N$. Nonnegative factors require
+$h\ge r$.
+\end{theorem}
+\begin{proof}
+Let $e_0=(1,0,\ldots,0)\tr\in\Q^{1+k}$. In the coordinates of $C$ each
+class corresponds to one lattice
+\[
+ \langle (N,Gy_i)\rangle_{\Z}\ \subseteq\ \Lambda\
+ \subseteq\ \{(x,z)\in\Q^{1+k}: x\1+Yz\in\Z^n\}.
+\]
+Indeed the columns of $A$ in those coordinates form a basis of
+$\Lambda$. Conversely a basis gives $A$ and the unique coordinates $B$
+of the left generators. The outer lattice has the description
+\[
+                dx\in\Z,\qquad z+x\alpha\in\Z^k .
+\]
+For necessity apply the signed weights $w$ above and then use
+$Y\alpha\equiv\1\bmod d$ and the integral span of the points.
+Substitution gives sufficiency.
+
+The projection of $\Lambda$ to its first coordinate is $(P/a)\Z$ in
+lowest terms. Thus $a\mid d$ and $P\mid N$. Put $Q=N/P$. The lattice
+$H=\{z:(0,z)\in\Lambda\}$ lies between $GL$ and $\Z^k$. The quotient
+$\Z^k/GL$ is cyclic of order $d$, with quotient map $\phi\bmod d$.
+Hence $H=\ker(\phi\bmod b)$ for a unique $b\mid d$.
+
+Take a lift $(P/a,\beta)$ of the generator, with
+$\beta=z-P\alpha/a$ for integral $z$. Together with $(0,H)$ it generates
+$\Lambda$. The choice of $z$ matters precisely through $j=\phi(z)\bmod b$.
+Every residue is available before checking the left inclusion. That
+inclusion requires
+\[
+          Gy_i-aQ\beta\in H
+             \quad\Longleftrightarrow\quad aQj\equiv1+c_GN\pmod b.
+\]
+It forces $(Q,b)=1$, since a common prime would divide $N$.
+This proves the bijection and the count by the elementary congruence
+criterion.
+
+The order of $\beta$ modulo $\Z^k$ is $a$ by $(P,a)=1$ and the
+primitivity of $\alpha$ modulo $a$. Also
+$Q\phi(a\beta)\equiv1\bmod b$, so the order of $a\beta$ modulo $H$
+is $b$. Thus the order of $\beta$ modulo $H$ is $ab$. The least
+positive axial vector is $bP e_0$, whose coordinates in the lattice
+basis are $s$. The functional $(x,z)\mapsto ax/P$ is primitive on
+$\Lambda$ and takes value $aQ$ on every left generator. Its coordinates
+supply $t$. The generators span the rational space, so any functional
+constant on them is proportional to this one. Hence $v=aQ$ and $h=ab$.
+
+Now $ab=\operatorname{lcm}(a,b)(a,b)$ divides $d\Delta_N$. Equality
+is attained by $a=d$, $b=\Delta_N$, $P=1$, $Q=N$, since
+$(N,\Delta_N)=1$. Lemma~\ref{lem:dir} gives the assertion on signs.
+\end{proof}
+
+\begin{remark}\label{rem:group}
+Modulo $(0,GL)$ the outer lattice has coordinates
+$(dx,\phi(z+x\alpha)\bmod d)$, identifying it with $\Z\oplus\Z/d\Z$.
+The left lattice maps to the subgroup generated by $(dN,1+c_GN)$.
+The two relations $(0,d)$ and $(dN,1+c_GN)$ give Smith invariants
+$\Delta_N,d^2N/\Delta_N$. For integral matrix divisors up to basis change, see
+\cite{Bhowmik}. Explicit subgroup representations for products of
+two cyclic groups appear in \cite[Theorem 1]{HHTW} and
+\cite[Theorem 3.1]{Toth}. The use of
+\eqref{eq:directions} here is to retain the two constant values and
+their pairing when testing nonnegativity.
+\end{remark}
+
+\section{Comparing rank sequences}\label{sec:compare}
+Theorem 9.1 and Corollary 12.3 of \cite{I} already restrict the
+growth of the departures of one sequence from its periodic approximation
+in the symmetric interior case. The finite tests in \cite[\S9]{I}
+and the local transpositions in \cite[Lemma 12.1]{I} also provide a
+qualitative approach to their shape. Here we give explicit moduli,
+a restriction on the possible power families and a computable threshold.
+This information permits comparison even when leading terms coincide.
+Here and in Appendix~\ref{sec:tables}, effectiveness means that the stated
+procedures terminate. We give no bound on their running time.
+
+Keep the hypotheses of Theorem~\ref{thm:signed}. Write $R(N)=\rk X_N$
+and define the periodic function
+\[
+ F(N)=\begin{cases}r&d\Delta_N\ge r,\\r+1&d\Delta_N<r.\end{cases}
+\]
+Here a departure means $R(N)\ne F(N)$. This differs from exceptionality
+when $F(N)=r+1$. We call attainment of width $r$ a success.
+
+\begin{theorem}[Effective description]\label{thm:description}
+Beyond a computable threshold, $R$ takes values in $\{r,r+1\}$.
+All departures have $F(N)=r$ and $R(N)=r+1$. They form a computable
+finite union of families
+\begin{align*}
+ &f p &&(p\text{ prime},\ p\equiv j\bmod d,\ (j,d)=1),\\
+ &f\ell^e &&(\ell\mid d\text{ prime},\ \ell\nmid f,\
+     e\equiv i\bmod M_\ell).
+\end{align*}
+Here $f$ is a fixed positive integer in each family.
+Put $d'=d/\ell^{v_\ell(d)}$ and let $M_\ell$ be the multiplicative
+order of $\ell$ modulo $d'$, with order one for modulus one.
+A power family requires $d'\Delta_N<r\le d\Delta_N$ on that class.
+In particular $d'<r$.
+\end{theorem}
+\begin{proof}
+Factor $YGY\tr$ over the integers at width $k$. Add fixed constants to
+the columns of the first factor and rows of the second to make both
+nonnegative. The difference between $X_N$ and this new product has
+entries $N+x_i+z_j$ with fixed integers $x_i,z_j$. Separate
+$x_i-\min x$ from the remainder. For $N+\min x+\min z\ge0$ this
+is a sum of two nonnegative integral outer products, giving width $r+1$.
+Theorem~\ref{thm:signed} forces the higher rank if $d\Delta_N<r$.
+
+\emph{When both sides are large.}
+For a signed class with $h\ge r$ one can put $s,t$ simultaneously in
+positive coordinates~\cite[Lemma 3.2]{I}. Indeed take the primitive
+functional as first coordinate and write the vector as $(h,z)$.
+By unimodular operations on the tail reduce to $(h,g,0,\ldots)$ with
+$(h,g)=1$. Add a B\'ezout combination of the first two entries to the
+third to make it one. Use this one to make every other tail entry one.
+Subtract the sum of the tail from the first entry. The vector now starts
+with $h-r+1>0$ and the functional has all entries one.
+
+Fix $a,b$ with $ab\ge r$ and the positive representatives $P_0\bmod a$,
+$Q_0\bmod b$ in $[1,a]$, $[1,b]$. Solvability of \eqref{eq:directions}
+depends only on these residues, because the gcds with $a,b$ and
+$PQ\bmod(a,b)$ are fixed. The solution residue $j$ itself may change.
+If soluble, choose one signed product $A_0B_0$ for the representatives,
+with both directions positive. For $P=P_0+ia$, $Q=Q_0+jb$ we have
+\[
+       (A_0+i\1 t\tr)(B_0+j s\1\tr)=X_{PQ}.
+\]
+Here $i,j$ are nonnegative shift counts. Both factors are nonnegative
+for sufficiently large $i,j$. Finite enumeration gives an effective
+$T\ge2$ such that all soluble data with $ab\ge r$ and $P,Q\ge T$
+give width $r$.
+
+\emph{Splitting the parameter.}
+Suppose $N=PQ$, $\gcd(P,Q,d)=1$ and $d\Delta_N\ge r$. Put
+$\delta=\Delta_N$. Write $d/\delta=DE$ by placing the full prime-power
+parts at primes of $P$ in $D$, those at primes of $Q$ in $E$, and
+assigning the rest arbitrarily, with $(D,E)=1$. Set $a=\delta E$,
+$b=\delta D$. Since $(\delta,N)=1$, \eqref{eq:directions} is soluble
+and $ab=d\delta$. Thus both $P,Q\ge T$ suffice.
+
+Group the factors of $N$ as follows. For each prime dividing $d$ keep
+its full power in $N$ together. Leave each occurrence of every other
+prime separate. For $N\ge T^3$, if every group is smaller than $T$,
+accumulate groups until their product first reaches $T$. It is smaller
+than $T^2$, so both sides are large enough. If one group is at least
+$T$, use it alone unless its complement $f$ is smaller than $T$.
+This leaves precisely the two candidate shapes with $1\le f<T$.
+
+\emph{A fixed small side.}
+Fix $P,a,b$ and let $Q$ grow in one residue modulo $b$.
+Any nonnegative product with these data has $As=bP\1$ with positive
+$s$ and $s_i\le ab$. Enumerate such $s$ and all nonnegative full-rank
+integer $A$ with entries at most $bP$. With $Q_0$ the positive
+representative solve
+\[
+       AB_0=X_{PQ_0},\qquad B(Q_0+jb)=B_0+j s\1\tr.
+\]
+Full column rank gives uniqueness where consistent. The displayed
+increment can also be subtracted, so inconsistency or nonintegrality
+cannot disappear. Otherwise a computable $j$ makes $B$ nonnegative.
+A product found in this way certifies success regardless of its actual
+primitive data. Conversely the search includes every product with the
+specified data. The transpose exchanges $a,b$ and $P,Q$ since
+$u/h=P/a$ and $v/h=Q/b$ are reduced.
+
+\emph{Prime families.}
+For $N=fp$ with $p>\max(d,T)$ prime, one side of every split divides $f$.
+Place that side first. For fixed $p\bmod d$ and $P\mid f$ the residue
+of $Q=(f/P)p$ is fixed modulo every $b\mid d$. The fixed-side test now
+decides the entire tail in each class.
+
+\emph{Power families.}
+For $N=f\ell^e$, $e\ge1$, the number $\Delta_N$ is prime to $\ell$
+and constant on each indicated class of exponents. If $d'\Delta_N\ge r$,
+use the splitting argument with divisors of $d'$ instead of $d$, taking
+$P=\ell^{\lfloor e/2\rfloor}$ and $Q=N/P$. Since $\ell\nmid d'$,
+we have $\gcd(P,d')=1$ and hence $\gcd(P,Q,d')=1$. These are legitimate data
+in \eqref{eq:directions} since $\gcd(d',1+c_GN)=\Delta_N$.
+If $d'\Delta_N<r$, every success requires $\ell\mid ab$, since otherwise
+$ab\mid d'\Delta_N$. The prime divides exactly one of $a,b$.
+Orient it into $a$. Now $P\mid f$, $b\mid d'$ and
+$Q=(f/P)\ell^e$ is fixed modulo $b$ on the class. The fixed-side test
+applies and supplies the required threshold.
+\end{proof}
+
+\begin{theorem}[Eventual agreement]\label{thm:compare}
+Given two inputs of Theorem~\ref{thm:signed} with the same parameter $N$,
+one can decide whether their nonnegative integer ranks eventually agree.
+If so, one can return the last disagreement in the common domain, if any.
+Otherwise the number of disagreements through $x$ is asymptotic to one of
+\[
+          \eta x,\qquad C x/\log x,\qquad C\log x
+\]
+with positive computable leading constant. Different dimensions and
+indices are allowed. These are termination statements.
+\end{theorem}
+\begin{proof}
+Compare the functions $F$ modulo the least common multiple $D_0$ of
+the indices. If they differ, the proportion of differing residues gives
+$\eta$, since the two departure sets have density zero by
+Theorem~\ref{thm:description} and the prime number theorem.
+
+If they agree, refine the prime families to reduced classes modulo
+$D_0$ after discarding the finitely many primes dividing $D_0$.
+Refine power families at each base to common periods. Remove duplicates
+before taking the symmetric difference. Beyond an effective cutoff,
+two prime families can intersect only with identical cofactors, as their
+variable primes exceed all cofactors. Power families with distinct bases
+have bounded intersection by comparing valuations. A sufficiently
+large variable prime divides no fixed cofactor or fixed base. At the
+same base the normalized cofactor is unique. Thus after refinement the
+remaining families are disjoint on a computable tail. On equal
+periodic values a departure raises the value by exactly one, so
+this symmetric difference is exactly the disagreement set there.
+
+Each surviving prime class contributes $1/(f\varphi(D_0))$ to the
+coefficient of $x/\log x$ by the prime number theorem in arithmetic
+progressions~\cite[\S11.3]{MV}. If only power families survive, each
+refined exponent class of period $M$ contributes $1/(M\log\ell)$ to
+the coefficient of $\log x$. If none survive, check the finite prefix.
+After removing zero summands from a nonnegative integral product,
+each factor entry is at most the largest entry of the product.
+Trying all widths up to the order therefore suffices at each fixed $N$.
+\end{proof}
+
+\begin{corollary}\label{cor:power}
+Suppose $d=\ell^\nu\ge r$ for a prime $\ell$, with $n>r$ distinct
+points. Every admissible positive power of $\ell$ is exceptional.
+For $N$ divisible by $\ell$, a product of width $r$ propagates to
+every positive multiple of $N$. Consequently the eventual exceptional
+cofactors at $\ell$ form a finite divisor-closed set containing one.
+\end{corollary}
+\begin{proof}
+Suppose $\ell\mid N$. Then $\Delta_N=\gcd(d,1+c_GN)=1$ since
+$d$ is a power of $\ell$. In \eqref{eq:directions} the divisors $a,b$ of
+$d$ are coprime, and $ab\ge r$. Transpose to put $b=1$. Then $u=P>1$
+and $\ell\nmid P$, which excludes a pure power. Adding $j s\1\tr$ to
+$B$ increases the parameter by $jP$, so every multiple is attained.
+The power families in Theorem~\ref{thm:description} have period one
+and bounded cofactors. A fixed multiple
+of a varying prime cannot contain arbitrarily large powers of $\ell$. The divisibility
+assertion follows by contraposition.
+\end{proof}
+
+\section{Classifying the products in a rank-three comparison}\label{sec:oneentry}
+A single negative entry can already arise at rank two.
+As a consequence of \cite[Proposition 11.4]{I}, take
+$u=(-1,1,3)\tr$, $v=(-1,1,5)\tr$ and $N=4p$ for a prime $p\ge5$.
+For $w=u,v$ the matrix $NJ+ww\tr$ has a signed product with rows
+$((p+w_i)/2,(p-w_i)/2)$ and columns $(4+w_j,4-w_j)\tr$.
+The map $I+e_3(e_2-e_1)\tr$ fixes $\1$ and takes $u$ to $v$.
+The transported product has a single negative entry $-1$.
+The criterion in \cite{I} rules out all nonnegative width-two products
+for $v$, since $4p$ has no odd divisor with both factors at least five.
+Below we determine every nonnegative width-three product for the first
+of two planar configurations, including both thresholds.
+
+Start with three points $(1,0),(0,1),(-2,-2)$ in the plane. Choose a fourth point in one of two ways. Let $Y_C$ and $Y_D$ have these points as rows, in order, with
+\[
+ y_{C,4}=(2,4),\qquad y_{D,4}=(3,3),\qquad
+ X_L(N)=NJ_4+Y_LY_L\tr\quad(L=C,D).
+\]
+
+\begin{theorem}\label{thm:oneentry}
+Let $p\ge7$ be prime with $p\equiv2\bmod5$ and put $N=5p$. Both matrices have ordinary rank three. For $p=7,17$, both have nonnegative integer rank four. For every such prime $p\ge37$,
+\[
+                 \rk X_C(5p)=3,\qquad \rk X_D(5p)=4.
+\]
+In the latter range $X_D(5p)$ admits an integer product of width three with exactly one negative entry across both factors. That entry is $-1$.
+Up to inner permutations and transposition, the numbers of
+nonnegative width-three products for C are zero for $p=7,17$,
+one for $p=37,47$ and two for $p\ge67$.
+\end{theorem}
+
+Put $U=I_4+e_4(e_1-e_2)\tr$. This integral matrix has determinant one, fixes the all-ones vector and satisfies $UY_C=Y_D$. Consequently
+\[
+ X_D(N)=U X_C(N)U\tr,\qquad (A,B)\longmapsto (UA,BU\tr)
+\]
+gives a bijection of signed integral products at every width and shift. It preserves equations of the form $As=u\1$ and $t\tr B=v\1\tr$. Dirichlet's theorem then gives infinitely many parameters at which the nonnegative integer ranks differ.
+
+
+\begin{proof}
+In each configuration the first three points have positive weights
+$(2,2,1)$ with zero weighted sum and difference determinant five.
+The last point is an integral affine combination of these three.
+Thus $d=5$ and the hypotheses of Theorem~\ref{thm:signed} hold.
+Write $X=X_L(5p)$ and suppose $X=AB$ has width three over $\N$.
+Here $\Delta_{5p}=1$, so $h=5$. After transposition we have
+$a=5,b=1$. Hence $u=P>1$ is coprime to five and divides $5p$,
+giving $u=p$, $v=25$. Taking $w=(2,2,1,0)\tr$ gives $Bw=25s$.
+
+Write $B=[x\ y\ z\ b]$ in columns. Then $2x+2y+z=25s$, so $z+s$ is even. Modulo five, $\im B\subseteq t^\perp$ and $\operatorname{rank}(AB)=2$. Thus $A$ is injective on this two-dimensional plane. Also $z+s\in t^\perp\bmod5$, since $t\tr(z+s)=25+5=30$. The third column of $X$ is congruent to $-2\1$ since every point has coordinate sum $1\bmod5$. Thus
+\[
+                   A(z+s)\equiv(p-2)\1\equiv0\pmod5.
+\]
+So every entry of $z+s$ is a positive multiple of ten. Their weighted sum with weights $t_i\ge1$ is exactly 30. Therefore
+\[
+              t=\1,\quad z=10\1-s,\quad x+y=13s-5\1,\quad \1\tr s=5.
+\]
+\emph{For D}, the fourth column satisfies $b=x+y-z=14s-15\1$ by the affine relation on the points and full column rank of $A$. Some $s_i=1$ since three positive integers sum to five. This forces $b_i=-1$, a contradiction. The trivial width-four product now gives rank four.
+
+For C the fourth column obeys $b=2y-z$. Write $g_i$ for the coordinate sum of point $i$, so $(g_i)=(1,1,-4,6)$. Adding the first two columns of $X$ and using $x+y=13s-5\1$ gives
+\[
+                        (A\1)_i=(3p-g_i)/5.
+\]
+Up to permutation $s$ is $(1,1,3)\tr$ or $(1,2,2)\tr$. The first choice would make $A(s-\1)$ even entrywise, whereas its first entry is $(2p+1)/5$, an odd integer.
+
+Take $s=(1,2,2)\tr$. Write row $i$ of $A$ as $(L_i,M_i,R_i)$. The two sums $As$ and $A\1$ give
+\[
+             L_i=(p-2g_i)/5,\qquad M_i+R_i=(2p+g_i)/5.
+\]
+Rows one and two have equal first entries and equal sums. Their dot products with $y$ differ by one, so $(M_2-M_1)(y_2-y_3)=1$. Permute the last two inner coordinates so $y_2=y_3+1$. As $y_1+y_2+y_3=25$, $y_1$ is even. Now $2y_1\ge z_1=9$ and $y_1\le x_1+y_1=8$. This leaves $y_1=6$ or $8$, and determines all of $B$.
+
+\emph{The two products.}
+For each row of the display, $A_q B_q=X_C(5q)$ by multiplication.
+\[
+\setlength{\arraycolsep}{4pt}
+\begin{array}{c@{\qquad}c@{\qquad}c}
+\toprule
+q & A_q & B_q\\ \midrule
+32 &
+\begin{pmatrix}6&7&6\\6&8&5\\8&2&10\\4&14&0\end{pmatrix}&
+\begin{pmatrix}2&6&9&3\\11&10&8&12\\12&9&8&10\end{pmatrix}\\[25pt]
+62 &
+\begin{pmatrix}12&14&11\\12&15&10\\14&4&20\\10&26&0\end{pmatrix}&
+\begin{pmatrix}0&8&9&7\\12&9&8&10\\13&8&8&8\end{pmatrix}\\[23pt]
+\bottomrule
+\end{array}
+\]
+The column sums of $B_q$ are 25. Thus the unique left factor for that $B_q$ is
+\[
+              A_q+\frac{p-q}{5}J_{4\times3}.
+\]
+Uniqueness follows from full row rank of $B_q$. Each displayed left factor has minimum zero, so its shift is nonnegative exactly for $p\ge q$. Both choices have $u=p$, $v=25$. Transposition exchanges these unequal values, and the two right factors are distinct even up to row permutations. This proves the class counts.
+
+Finally $UA_q$ has last row $(4,13,1)$ or $(10,25,1)$, and $U$ preserves the shift. Both $B_qU\tr$ have last column $(-1,13,13)\tr$ and keep all earlier columns. This proves the assertion about a single entry. 
+\end{proof}
+
+\begin{remark}
+Both configurations have $F=3$. The prime class in
+Theorem~\ref{thm:oneentry} forces disagreement of order $x/\log x$
+by Theorem~\ref{thm:compare}. In contrast, replacing the four points
+of D by $(1,0),(0,1),(-1,-1),(0,0)$ gives $d=1$ and $F=4$,
+so the disagreement with C has density one.
+\end{remark}
+
+\section{Rigidity at index five}\label{sec:prime}
+Return to the hypotheses of Lemma~\ref{lem:dir} with distinct points.
+We allow a symmetric integral $G$ with any determinant prime to five.
+Here $L$ will denote a matrix of coefficients. Write $\F_5$ for the field of five elements.
+
+\begin{theorem}[Prime classes at index five]\label{thm:main}
+Let $k=2$, $d=5$, $5\nmid\det G$ and $n\ge4$.
+Among primes $p\nmid 5\det G$ with $\rk X_p=3$, at most three nonzero
+residue classes modulo five occur. If $n\ge5$, at most one occurs.
+If three occur, the four points form a parallelogram. The bound three
+is attained, even for $G=I_2$.
+\end{theorem}
+
+Consequently at least one entire reduced class of sufficiently large
+primes is exceptional. Dirichlet's theorem gives infinitely many such
+primes. This rules out a tail consisting only of powers of five.
+
+\begin{proof}
+Over $\F_5$ we have
+\[
+ X_p=Y(G+p\alpha\alpha\tr)Y\tr,\qquad
+ \det(G+p\alpha\alpha\tr)=\det G\,(1+p\alpha\tr G^{-1}\alpha).
+\]
+Call a class regular when this determinant is nonzero. There is at most
+one other class. For a regular prime the rank modulo five is two. Since
+$h\mid 25|\det G|$, $p\nmid h$. Thus one of $u,v$ is divisible by $p$
+and the other, being a divisor of $5p$ greater than one, is five.
+Transpose to put $v=5$. If $u=5p$, then $h=25$ and modulo five
+$\im B\subseteq t^\perp$ while $A$ kills the nonzero $s\in t^\perp$.
+This would give rank at most one. We have proved
+\begin{equation}\label{eq:prime}
+ u=p,\quad v=h=5,\quad B=s\1\tr+LY\tr,\quad AL=YG,\quad t\tr L=0 .
+\end{equation}
+Indeed $B$ has the row space of $X_p$ and the weighted average $s$.
+The matrix $L$ is integral because the $y_i$ generate $\Z^2$.
+
+\emph{Two possible shapes.}
+Permute the three inner coordinates to have $t_1\le t_2\le t_3$.
+From $t\tr s=5$ the possible triples are
+$(1,1,1),(1,1,2),(1,1,3),(1,2,2)$.
+Write a column of $B$ as $(5-t_2x-t_3y,x,y)\tr$.
+The projected points $(x,y)$ are distinct and affinely span the plane.
+Modulo five the row space of $B$ equals that of $X_p$, since both
+have rank two. This space contains $\1\tr$, as $Y\alpha=\1$.
+The first row of $B$ is a combination of the other two modulo five.
+Consequently all projected columns obey one equation
+\[
+ ax+by\equiv1\pmod5,\qquad x,y\ge0,\quad t_2x+t_3y\le5.
+\]
+First enlarge to $x+y\le5$. If $a=0$, $b=0$ or $a=b$, all solutions
+are collinear over $\Q$ or there are none. Otherwise the coefficient
+triple $(0,a,b)$ has distinct entries. Permuting the coordinates
+$(5-x-y,x,y)$ and adding a constant to all coefficients preserves the
+problem. There are two orbits of three-element subsets of $\F_5$ under
+translation, according to whether the two missing residues differ by
+$\pm1$ or $\pm2$. Substitution gives the complete lists
+\[
+\begin{array}{ccc}
+\toprule
+ & (a,b)&\text{ordered points in the projection}\\
+\midrule
+\mathcal A&(2,1)&(1,4),\ (2,2),\ (3,0),\ (0,1)\\
+\mathcal B&(3,2)&(1,4),\ (3,1),\ (0,3),\ (2,0)\\
+\bottomrule
+\end{array}
+\]
+In the triples $(5-x-y,x,y)$ on either list, each coordinate reaches
+at least three somewhere on the list. A weight greater than one would
+therefore delete at least one point. Thus $t=\1$, $n=4$, and after
+permutation the full list is either $\mathcal A$ or $\mathcal B$.
+
+\emph{How many primes can use one shape?}
+Write the projected columns as $z_i=\sigma+M y_i$ using the last two
+coordinates of $s,L$. Both lists contain a triangle of absolute
+difference determinant five. Its preimage has determinant divisible by
+five, so $|\det M|=1$. Put $D=M^{-1}\sigma\pmod5$. Then $LD\equiv s\pmod5$
+because both sides have coordinate sum zero modulo five. Equation
+\eqref{eq:prime} gives $YGD\equiv p\1\pmod5$. Since $Y$ has rank two modulo five,
+\begin{equation}\label{eq:line}
+                  D=pG^{-1}\alpha\pmod5.
+\end{equation}
+Distinct regular prime classes require distinct points on one fixed
+line through zero.
+
+The two shapes are affinely distinct. The first has a midpoint and
+the second is a parallelogram. Fix one embedding $z_i=\sigma+M y_i$.
+Every other embedding into the same ordered set, allowing a permutation
+of the points, is obtained by an integral affine automorphism
+$F(z)=Tz+b$ of that set. Its new vector $D$ is
+\[
+                 D_F=D+M^{-1}T^{-1}b\pmod5.
+\]
+For $\mathcal A$ the midpoint and the point off its line must be fixed.
+The only possible nonidentity map exchanges the endpoints. Its first
+linear row is $(3/5,4/5)$, excluding integrality. Thus at most one
+regular class occurs in this case.
+
+For $\mathcal B$ use the ordered list above. The opposite pairs are
+$14$ and $23$. The eight permutations preserving them are determined by
+the first image and the choice of the next adjacent image. The table
+lists the four integral maps. The other four are their compositions
+with the exchange of vertices 2 and 3, whose linear part has first row
+$(-7/5,-3/5)$. Composition with a unimodular integral affine map
+cannot repair that failure of integrality.
+\[
+\begin{array}{c@{\qquad}c@{\qquad}c@{\qquad}c}
+\toprule
+ F(1)F(2)F(3)F(4)& T & b & T^{-1}b\bmod5\\
+\midrule
+1234&I&(0,0)&(0,0)\\
+2413&U&(-2,7)&(0,3)\\
+3142&-U&(5,-3)&(2,3)\\
+4321&-I&(3,4)&(2,1)\\
+\bottomrule
+\end{array}
+\qquad U=\bvec{1&1\\-2&-1}.
+\]
+No three offsets in the last column are collinear over $\F_5$. Each
+first coordinate occurs twice, with distinct second coordinates.
+Translation and an invertible linear transformation preserve this
+property. Thus the line in \eqref{eq:line} allows at most two regular
+classes. Adding the possible singular class proves the bounds.
+
+\emph{Sharpness.}
+Use the four points $(1,0),(0,1),(-1,-3),(2,4)$ with $G=I_2$. The first three have positive
+weights $(1,3,1)$ summing to five, and the fourth is the sum of the
+first two minus the third. The index is five and $N\ge14$ is admissible.
+For each row of the table, $A B=X_N$ and $t\tr B=5\1\tr$.
+{\small
+\[
+\begin{array}{c@{\quad}c@{\quad}c@{\quad}c}
+\toprule
+N & t\tr & A & B \\
+\midrule
+31 &(1,1,1)&\bvec{6&6&7\\5&6&8\\10&7&0\\1&5&15}&
+\bvec{3&0&2&1\\0&4&3&1\\2&1&0&3}\\[2.8em]
+22 &(1,1,2)&\bvec{4&5&8\\6&5&7\\0&2&15\\10&8&0}&
+\bvec{0&1&0&1\\3&2&1&4\\1&1&2&0}\\[2.8em]
+38 &(1,1,1)&\bvec{7&8&8\\6&8&9\\13&6&3\\0&10&14}&
+\bvec{1&2&3&0\\4&0&1&3\\0&3&1&2}\\
+\bottomrule
+\end{array}
+\]}
+Replacing $A$ by $A+j\1 t\tr$ covers $N+5j$ for every $j\ge0$.
+Thus the classes $1,2,3$ all contain successful primes, and class
+$4$ contains none.
+\end{proof}
+
+\section{Two indices, one eventual rank sequence}\label{sec:ten}
+\begin{theorem}[Minimum index for the powers of five]\label{thm:minimum}
+In the setting of Section~\ref{sec:interior} with $k=2$, $n\ge4$ distinct points and $|\det G|=1$,
+the least difference-lattice index giving an exceptional set eventually
+equal to the powers of five is \textbf{ten}. It is attained with four
+points and $G=I_2$. Specifically, put
+\[
+ Y=\bvec{1&0\\0&1\\-3&-6\\-2&-7},\qquad
+ W=YY\tr=\bvec{1&0&-3&-2\\0&1&-6&-7\\-3&-6&45&48\\-2&-7&48&53}.
+\]
+For $N\ge7$ the ordinary rank is three. The nonnegative integer rank
+is four precisely at the powers of five and the following 32 integers,
+and is three everywhere else in this domain.
+\[
+\begin{gathered}
+7,8,9,10,11,13,14,15,16,19,20,21,23,24,26,28,\\
+29,30,31,33,34,40,41,43,46,50,53,61,73,83,103,113.
+\end{gathered}
+\]
+In particular $114$ is the least start for this matrix.
+\end{theorem}
+\begin{proof}
+\emph{The lower bound.}
+The periodic function $F$ in Theorem~\ref{thm:description} must
+be identically three, since the exceptions have density zero.
+No prime family can occur, by Dirichlet's theorem. Infinitely many
+powers of five must therefore belong to a power family of base five.
+In particular $5\mid d$ and the part of $d$ prime to five is less
+than three. Thus $d=5^a$ or $2\cdot5^a$ with $a\ge1$. The only
+candidate below ten is five. Theorem~\ref{thm:main} excludes it.
+
+\emph{Exclusion at powers of five.}
+For the displayed $Y$, the first three points have positive weights
+$(3,6,1)$ with weighted sum zero. The triangle has absolute difference
+determinant ten and $y_4=y_1+y_3-y_2$, so $d=10$. The two coordinate
+rows generate $\Z^2$. The least entry of $W$ is $-7$.
+
+At every $N$, $X_N$ has rank two modulo two. Modulo five it has rank
+two except when $N\equiv2$. Indeed $Y(1,1)\tr\equiv\1$ modulo both
+primes and the inner determinant is $1+2N$. A width-three product
+would give $h\mid100$. If $4\mid h$, both $u,v$ would be even since
+$h\mid10u,10v$, contradicting the rank modulo two. Likewise $25\mid h$
+is possible only in class 2 modulo five. Thus for $N=5^e$ the pairing is
+5 or 10. Transpose so that $5\nmid u$, using the rank modulo five.
+Since $1<u\mid10N$ we must have $u=2$. Now $uv=hN$ forces $h=10$.
+
+Write $A_i$ for row $i$ of $A$. The weighted relation and the
+parallelogram identity give
+\[
+        3A_1+6A_2+A_3=2t\tr,\qquad A_1+A_3=A_2+A_4 .
+\]
+The first follows from $w=(3,6,1,0)\tr$ in Lemma~\ref{lem:dir}, the
+second from the full row rank of $B$. In particular $A_1$ and $A_3$
+are distinct, congruent modulo two, and have dot product two with
+$s>0$. Each has coordinate sum at most two. An odd coordinate would
+force the two rows to coincide, since the common parity pattern
+would then exhaust all but at most one unit of either sum. Thus $A_1=2e_i\tr$ and $A_3=2e_j\tr$ for $i\ne j$. The parallelogram
+identity now confines all four rows to those same two coordinates,
+contrary to rank three.
+
+\emph{Thirteen initial products.}
+In each row below the three triples give the first three entries
+of the successive rows of $B$. Complete each row by
+$b_4=b_1+b_3-b_2$. With $B'$ the leading block, use
+$A=(X_{N_0})_{:,1:3}(B')^{-1}$. Define $s$ by dividing $Bw$
+by the gcd of its entries. Direct multiplication gives nonnegative
+integral factors, $AB=X_{N_0}$, $As=u\1$, $t\tr B=v\1\tr$ and
+$t\tr s=h$. All inverses here have order three. The file
+\texttt{ten.py} verifies each identity by integer arithmetic.
+\[
+\setlength{\arraycolsep}{4.5pt}
+\begin{array}{rrrrcccl}
+\toprule
+N_0&u&v&h&t\tr&B'_{1,:}&B'_{2,:}&B'_{3,:}\\
+\midrule
+82&205&4&10&(1,1,1)&(1,0,1)&(1,3,3)&(2,1,0)\\
+92&115&4&5&(1,1,1)&(0,1,2)&(1,2,1)&(3,1,1)\\
+71&142&5&10&(1,1,1)&(0,2,3)&(2,3,1)&(3,0,1)\\
+17&85&5&25&(1,1,1)&(0,0,2)&(2,3,2)&(3,2,1)\\
+44&88&5&10&(1,1,1)&(0,1,4)&(2,3,1)&(3,1,0)\\
+133&133&10&10&(1,1,1)&(1,5,7)&(4,3,0)&(5,2,3)\\
+117&390&3&10&(1,1,1)&(0,2,3)&(1,0,0)&(2,1,0)\\
+\midrule
+55&11&50&10&(1,1,4)&(0,1,44)&(6,5,2)&(11,11,1)\\
+65&13&50&10&(1,1,2)&(4,3,20)&(16,15,12)&(15,16,9)\\
+135&27&50&10&(1,1,1)&(14,15,18)&(15,14,21)&(21,21,11)\\
+45&9&50&10&(1,1,2)&(5,4,11)&(27,28,1)&(9,9,19)\\
+75&3&250&10&(1,3,3)&(25,22,43)&(24,23,40)&(51,53,29)\\
+175&7&250&10&(2,3,5)&(27,26,13)&(22,21,58)&(26,27,10)\\
+\bottomrule
+\end{array}
+\]
+For $i,j\ge0$ the product of $A+i\1t\tr$ and $B+j s\1\tr$
+gives the parameter
+\[
+           N_0+iv+ju+ijh=(u+ih)(v+jh)/h.
+\]
+Consider a nonpower $N\ge114$. With $j=0$ the first two rows cover
+the even integers. For odd $N$ coprime to five, the next three rows
+cover residues 1, 2 and 4 modulo five. Class 3 is $3$ modulo ten,
+covered from 133, with $123=117+2\cdot3$ handled separately.
+
+For the remaining odd $N$ write $N=PQ$, with $Q\ge5$ the full power of
+five and $P>1$ odd. The last six rows work whenever $P=u+10i$ and
+$Q=v/10+j$. For $P$ in classes $1,3,7,9$ modulo ten the rows with
+$v=50$ begin at $11,13,27,9$, respectively. The only smaller possibilities
+are $P=3,7,17$. Each requires $Q\ge25$ because $N\ge114$.
+The last two rows cover these possibilities. This proves the infinite tail.
+
+\emph{The finite interval.}
+For $7\le N\le113$ the modular restrictions above leave
+$h\in\{5,10,25,50\}$, the last two only for $N\equiv2\pmod5$.
+Transpose to make $v\le u$. Try every $v\ge2$ with $v^2\le hN$,
+$uv=hN$, $u,v\mid10N$ and $h\mid10u,10v$. The inequality $v>1$ is in Lemma~\ref{lem:dir}.
+Permute inner coordinates to sort the positive primitive triple $t$.
+Try all $t$ with each entry at most $v$ (no row of $B$ vanishes) and all positive primitive $s$ with
+$t\tr s=h$. For each pair $a,b\ge0$ of columns of weight $v$ under $t$,
+the two identities $Bw=(10v/h)s$ and $a+c=b+d'$ force the remaining columns
+\[
+             c=(10v/h)s-3a-6b,\qquad d'=a+c-b.
+\]
+Discard negative columns and singular leading blocks. Solve for $A$
+as in the table and test integrality, signs and the product. The leading
+block is necessarily invertible since the corresponding block of $X_N$
+has determinant $100N$. The program \texttt{initial.cpp} gives 74
+products and 33 exclusions, including $25$. The other exclusions are
+the 32 integers displayed in the statement.
+
+\emph{A second check of 113.}
+Since $113$ is prime and $h\mid100$, transposition puts $113$ in
+$u$ and leaves $v\mid10$. For each $v$ enumerate the first three
+columns independently, with $t$ sorted and primitive. Impose only
+nonnegativity of the forced fourth column before the determinant test.
+The successive counts in \texttt{ten.py} are
+\[
+\begin{array}{rrrrrr}
+\toprule
+ v&\text{triples}&d'\ge0&\text{invertible}&A\text{ integral}&A\ge0\text{ integral}\\
+\midrule
+ 2&307&149&24&0&0\\
+ 5&13\,258&5\,772&3\,128&0&0\\
+ 10&405\,131&167\,495&129\,344&6&0\\
+\bottomrule
+\end{array}
+\]
+Thus $113$ is an exception and the start is sharp.
+\end{proof}
+
+\begin{proposition}[A second realization]\label{prop:twentyfive}
+Let $Z$ have rows $(1,-19),(0,1),(-2,16),(3,-34)$ and set
+$X_N=NJ+ZZ\tr$. The index is 25. For $N\ge5658$ the nonnegative
+integer rank is four exactly at the powers of five and three otherwise.
+The start $5658$ is least.
+\end{proposition}
+\begin{proof}
+The first two points generate $\Z^2$. The first three have difference
+determinant of absolute value 25 and positive weights $(2,22,1)$ with
+weighted sum zero. The last is the first plus the second minus the
+third. The minimum entry of $ZZ\tr$ is $-550$.
+Corollary~\ref{cor:power} excludes every admissible power of five.
+
+\emph{Coverage.}
+The supplement gives 100 products in \texttt{index25/certificates.json}.
+There is one per $q\in\{1,5,25,125,625\}$ and unit residue $j$ modulo
+25. The value $p$ is the least integer congruent to $j$ at least
+$5658,1132,227,46,2$, respectively, except that
+$p(1,7)=5757$ and $p(125,13)=13$. The file \texttt{index25/verify.py}
+checks every entry and the identities
+\[
+ AB=X_{pq},\qquad As=p\1,\qquad t\tr B=25q\1\tr,\qquad t\tr s=25
+\]
+with nonnegative factors and positive directions. Adding $i\1t\tr$ to
+$A$ and $k s\1\tr$ to $B$ gives parameter $(p+25i)(q+k)$.
+
+For a nonpower $N\ge5658$, take $Q$ to be the full power of five
+dividing $N$, $P=N/Q$, $q=\min(Q,625)$ and $j=P\bmod25$.
+Then $Q\ge q$ and $P\ge p(q,j)$ except at $5682,5707,5732$.
+For the two even cases use instead $(P,Q,q)=(2,N/2,625)$.
+For $5707$ use $(13,439,125)$. This completes the coverage.
+
+\emph{Sharpness.}
+Let $m=5657$, prime by trial division through 75. Write
+\[
+ ZZ\tr=YGY\tr,\qquad Y=\bvec{1&0\\0&1\\-2&-22\\3&23},\quad
+ G=\bvec{362&-19\\-19&1},\quad H=G^{-1}\1=\bvec{20\\381}.
+\]
+Here $Y$ is obtained by a unimodular change of coordinates and
+$\alpha=\1$. Since $\Delta_m=\gcd(25,1+401m)=1$, any nonnegative
+product of width three has $h=5$ or 25. In
+Theorem~\ref{thm:signed} orient so $b=1$. Then $u=m$ since $u>1$,
+and $v=h$.
+
+The row space and the mean at zero give $B=s\1\tr+LY\tr$, with
+$L$ integral by the first two points. Thus $AL=YG$ and $t\tr L=0$.
+Let $M$ consist of the first two rows of $A$ followed by $t\tr$,
+and put $R=[s\ L]$. Then
+\[
+ MR=\begin{pmatrix}m&362&-19\\m&-19&1\\h&0&0\end{pmatrix},
+ \qquad |\det M\det R|=h .
+\]
+The cross product of the columns of $L$ is a nonzero integral multiple
+of $t$, so $|\det R|\ge h$. Hence that cross product is $\pm t$ and
+$M$ is unimodular. Since $M(s-mLH)=(0,0,h)\tr$, each row $(c,x,y)$
+of $R$ satisfies $c\equiv m(20x+381y)\pmod h$. Its entries in $B$ are
+\[
+               c+x,\quad c+y,\quad c-2x-22y,\quad c+3x+23y.
+\]
+In particular $-c\le y\le3c/22$ and $c\equiv2y\pmod5$, excluding
+$c=1,2$. Thus $h=25$ and $c\le19$. At $c=3$ we have $y=-1$,
+$7\le x\le12$ and $x\equiv3\pmod5$, forcing $x=8$.
+
+Rank and $t\tr L=0$ require some positive $y$. It is one or two.
+At two the bounds and congruence force $c=19$, leaving two identical
+rows with $c=3$. At one we have $c\ge12$. Thus just one row has
+positive $y$ and its weight in $t$ is one, since $12+12+3>25$. The other two $y$ values
+are $-1$ with weight one, and zero. In the zero row $|x|=1$ by the
+component of the cross product corresponding to the positive row.
+Here $c\equiv15x\pmod{25}$ and $c\le10$, forcing $(10,-1,0)$.
+Since $3+10+12=25$, all weights equal one. The rows of $R$ are
+$(3,8,-1),(10,-1,0),(12,-7,1)$ up to order. The fourth row of
+$AR=[m\1\ YG]$ then forces $(407,-4,373)$ in $A$, a contradiction.
+\end{proof}
+
+The examples of indices ten and 25 therefore agree from $5658$ onward
+and disagree at $5657$. In contrast, either of them and the example
+of Section~\ref{sec:29} disagree at the powers of five and 29 on a
+common tail. Their disagreement count is
+$(1/\log5+1/\log29)\log x+O(1)$. This realizes the third scale of
+Theorem~\ref{thm:compare}.
+
+\section{Conclusions and questions for further work}
+The exceptional set records which shifts require an extra column in
+a nonnegative integer factorization. Its leading growth term alone
+can miss infinitely many such shifts. The comparison theorem instead
+tests eventual agreement and, when the sequences eventually agree,
+locates their last difference if one exists.
+
+\subsection*{What the observed process leaves undetermined}
+For the stationary chains in Theorem~\ref{thm:sensors}(ii), let
+$Z_1,\ldots,Z_t$ denote the reported symbols. Equality of their word
+laws implies equality of the block entropies $H(Z_1,\ldots,Z_t)$
+for every $t$, hence also of the observed entropy rates. The same
+data, even supplemented by the spectrum, leave a one-message gap
+in the minimum alphabet size for exact simulation of a full transition.
+
+The six-state example isolates the effect of randomness. With nine
+equiprobable outcomes at the encoder and twenty at the decoder, the
+two minima are three and four. Increasing the decoder's allowance to
+sixty outcomes makes both minima three without changing either chain.
+The observer sees only the pooled symbols, whereas the simulator must
+sample the next individual state from every starting state. This
+distinction matters when interpreting the gap. It concerns a single
+use of the simulator with specified random draws, and gives no lower
+bound on the bit rate for coding a long observed record.
+
+\subsection*{Open questions}
+Theorem~\ref{thm:compare} gives an effective comparison under the
+interior, lattice and unimodularity assumptions. Can the same three
+disagreement scales be proved for other integral symmetric forms?
+Which disagreement scales occur when zero lies on a proper face?
+
+Which primes can have their powers as the entire eventual exceptional
+set at order four? The examples at three, five and 29 give different
+starts and geometries. For how many primes is there a planar interior
+example whose difference-lattice index equals the prime itself?
+When the index is fixed, what is the least possible start?
+
+Theorem~\ref{thm:rays} confines the dependence on the last point to
+finitely many sequences on the supported set. Which vectors of
+coefficients $(\alpha_z)$ in Corollary~\ref{cor:corr} are attainable?
+At complementary modulus three, can one classify all last points
+beyond subsets without enumerating the matrices of
+Corollary~\ref{cor:ternary}? Which subset sizes and multiplicities
+occur at larger complementary moduli? Beyond the
+supported integers, which fixed coprime cofactors can occur at the
+least order?
+
+For the two explicit order-32 perturbations, the least starts remain
+unknown. Can one prove their optimality with a small set of certificates,
+as in Proposition~\ref{prop:439}?
+
+In Appendix~\ref{sec:observations}, three pooled states suffice for a
+gap of one message. Within the same class of positive symmetric
+matrices, can the gap grow without bound with the order, if the two
+chains have the same observed law and spectrum and use the same
+draw sizes within each pair? Require both simulations to be feasible.
+
+\appendix
+\section{Constructing the entire table}\label{sec:tables}
+The counting proof in \cite[Section 9]{I} retains finitely many minimal
+pairs of constants. Existence of the minimal pairs does not tell us when
+a search for them has finished. For strict interior configurations the
+following argument supplies a stopping rule. Its cost may be large.
+
+\begin{theorem}[Effective table]\label{thm:table}
+Let $W$ be any integral matrix of rank $r-1\ge1$, possibly rectangular.
+Suppose $\lambda\tr W=0$ and $W\mu=0$ for strictly positive rational
+vectors $\lambda,\mu$ of coordinate sum one. There is a terminating
+procedure producing all minimal triples $(h,p,q)$ such that, for
+$N\ge1$ and $X_N=NJ+W\ge0$,
+\[
+ \rk X_N=r\quad\Longleftrightarrow\quad
+ hN=(p+ih)(q+jh)\quad\text{for some listed triple and }i,j\in\N .
+\]
+Minimality is coordinatewise at fixed $h$ and fixed residues of $p,q$
+modulo $h$. Each triple comes with an explicit nonnegative product.
+The list may be empty. Here $p,q$ are the positive constants associated with the primitive directions in the proof.
+\end{theorem}
+\begin{proof}
+The two null relations show that $X_N$ has rank $r$ and that its row and
+column spaces contain the constant directions. As in
+Lemma~\ref{lem:dir}, any width-$r$ product supplies strictly positive
+primitive $s,t$, constants $As=p\1$, $t\tr B=q\1\tr$ and $h=t\tr s$
+with $pq=hN$. Subtract the first row and column as in that lemma.
+The mixed differences of $W$ have rank $r-1$ since the differencing
+maps are injective on its column and row spaces. Choose any nonzero
+minor of that size, of absolute value $\Delta$. Then $h\ge r$ and $h\mid\Delta$.
+Increasing $p$ or $q$ by $h$ amounts to adding $\1t\tr$ to $A$ or
+$s\1\tr$ to $B$ respectively. This proves sufficiency.
+
+\emph{Deciding whether a residue pair occurs.}
+For each such $h$ take representatives $1\le p_0,q_0\le h$ and discard
+the pair unless $h\mid p_0q_0$. Put $N_* =p_0q_0/h$ and
+$X_*=N_*J+W$. A product in the chosen residues can be shifted
+back by subtracting the same increments. This gives an integral,
+possibly signed, product $A_*B_*=X_*$ with the same primitive directions
+and constants $p_0,q_0$. Conversely a signed product with these positive
+directions shifts forward into the nonnegative orthant.
+
+Enumerate the intermediate lattices
+\[
+ \langle\text{columns of }X_*\rangle_{\Z}\subseteq\Lambda
+ \subseteq \operatorname{col}_{\Q}(X_*)\cap\Z^{\#\text{rows}} .
+\]
+The quotient of the outer lattices is finite. Integer row and column
+operations compute it, and all its subgroups can be listed.
+For each $\Lambda$ choose a basis matrix $C$ and write $X_*=CD$.
+Every full-width integral product with this column lattice is of the form
+$CU,U^{-1}D$ for a unimodular integral $U$. Solve uniquely
+\[
+ Ca=p_0\1,\qquad b\tr D=q_0\1\tr .
+\]
+Reject nonintegral or nonprimitive solutions and require $b\tr a=h$.
+These tests are invariant under a basis change. Conversely the positive
+coordinates lemma of \cite[Lemma 3.2]{I} puts this primitive vector
+and primitive functional in simultaneous strictly positive coordinates
+because $h\ge r$. For $r\ge3$ this was proved
+in Theorem~\ref{thm:description}. For $r=2$ take the functional as
+first coordinate, write the vector as $(h,z)$ and reduce $z$ to
+$1,\ldots,h-1$ by a shear using $\gcd(h,z)=1$. Subtract the second
+coordinate from the first to obtain the pair $(h-z,z)$ and the
+functional $(1,1)$. This supplies a signed product and, by forward
+shifts, one nonnegative pair $(p_*,q_*)$.
+
+\emph{Completing the boundary of the table.}
+All other minimal pairs have $p<p_*$ or $q<q_*$. For each smaller
+positive $p$ in the chosen residue put $q=q_0+jh$. Enumerate the
+finitely many positive primitive $s,t$ with pairing $h$ and the
+nonnegative integral matrices $A$ with $As=p\1$. Every entry of $A$
+is at most $p$. Require rank $r$ and solve
+\[
+              AB_0=W+(p q_0/h)J .
+\]
+Discard inconsistent, nonintegral or directionally invalid solutions,
+in particular unless $t\tr B_0=q_0\1\tr$. These tests lose no later
+solution because the unique possible right factor at $j$ is
+$B_0+j s\1\tr$. Take the least $j\ge0$ making it nonnegative. Transpose
+for the other strip. Keep only the undominated pairs. Strict positivity
+is used twice, to bound the fixed side and to restore signs on the other.
+\end{proof}
+
+\clearpage
+\section{Partial observations and exact simulation}\label{sec:observations}
+
+When a report pools several states under one label, can the law of
+the reported histories identify the individual transition probabilities?
+If it cannot, can it still determine how many messages are needed to
+simulate one transition? Lemma~\ref{lem:dir} supplies a lower bound
+that can be invisible even to the full list of eigenvalues.
+
+Let $X$ be a positive symmetric integer matrix of order $n$ with
+constant row sum $D$. By symmetry $T=X/D$ is doubly stochastic.
+We start the chain in its uniform stationary law. The observer sees the name of every
+state except those in one specified set $H$, which all give the same
+symbol. The data consist of the law of every finite observed word,
+the order, the set $H$, the row total $D$ and the spectrum of $X$.
+The simulator must reproduce \emph{every row of the full transition
+matrix}, including transitions involving states in $H$.
+
+Fix $a,b\in\Z_{>0}$ with $ab=D$. An encoder sees the starting state
+and one uniform draw from $a$ possibilities. It sends one of $w$
+messages. A decoder sees the message and an independent uniform draw
+from $b$ possibilities, and outputs the next state. Both maps are
+deterministic given their arguments. Counting the draws assigned
+to each message and each output shows that the least possible $w$ is
+the least width in
+\[
+ X=AB,\qquad A,B\ge0\ \text{integral},\qquad
+ A\1=a\1,\quad B\1=b\1.
+\]
+Conversely, assigning consecutive sets of draw outcomes of the indicated
+sizes realizes every such product. In particular $\rk X$ is a lower
+bound. With arbitrary private randomness the corresponding minimum
+is real nonnegative rank \cite[Proposition 26]{Li}.
+
+Equivalence under changes of hidden coordinates is classical in
+aggregated Markov models \cite{Kienker,BP}. Our reflection below
+uses the same orthogonal block as the switching construction of
+Godsil and McKay \cite[\S2]{GM}. The issue here is whether equivalent
+systems can have different exact widths at fixed $a,b$.
+
+\begin{theorem}\label{thm:sensors}
+\textup{(i)} For $|H|\le2$, the data determine $X$ up to a permutation
+of the pooled states. In fact, keep $n,H,D$ fixed and omit the spectrum.
+For $|H|=2$, let $v_1,v_2$ be the columns of the pooled pair restricted
+to the visible rows. If $v_1\ne v_2$, words of length at most four
+suffice. If $v_1=v_2$, let $r$ be the common row sum within the pooled
+block. Exactly $r-1$ matrices give the same word law, even with words
+of all lengths. The trace of $X$ resolves this ambiguity.
+
+\smallskip
+\noindent\textup{(ii)} For every $m\ge1$ there are infinitely many pairs
+$X_+,X_-$ of order $n=3m+3$ with the same data for $|H|=3$, including
+the spectrum. With common draw sizes $(a,b)$ satisfying $ab=D$,
+the minimum message counts are respectively
+\[
+              \rk X_+=3,\qquad \rk X_-=4.
+\]
+With draw sizes $(a,3b)$ both transition matrices require exactly
+three messages. Each matrix has distinct rows, is positive semidefinite,
+and has ordinary and real nonnegative rank three. The singular values
+agree, as do the diagonal entries of all corresponding powers.
+For $n=6$ one may take $(a,b)=(9,20)$.
+\end{theorem}
+
+The draw sizes count equiprobable outcomes. Tripling the second
+draw space replaces $X_-/D$ by $(3X_-)/(3D)$, leaving every
+transition probability unchanged. The minimum concerns one
+transition from a known starting state.
+
+\begin{proof}
+\emph{At most two pooled states.} Only the case $|H|=2$ needs proof.
+Write
+\[
+ X=\begin{pmatrix}U&V\\V\tr&W\end{pmatrix},\qquad V=[v_1\ v_2],
+\]
+with $W$ of order two. For individually visible states $i,j$ the
+probability of observing $i$ and then $j$ at lag $\ell$ is
+$(X^\ell)_{ij}/(nD^\ell)$. Thus lags one and two give $U$ and
+$U^2+VV\tr$, hence $VV\tr$. The row sums give $s=v_1+v_2=D\1-U\1$. The identity
+\[
+ (v_1-v_2)(v_1-v_2)\tr=2VV\tr-ss\tr
+\]
+recovers the difference up to sign, hence the columns up to exchange.
+Write $r_1,r_2$ for the row sums of $W$, now known by subtraction,
+and $s_0=W_{12}$. The probability of the word $(i,H,H,j)$, multiplied
+by $nD^3$, is the $(i,j)$ entry of
+\[
+ VWV\tr=r_1v_1v_1\tr+r_2v_2v_2\tr
+       -s_0(v_1-v_2)(v_1-v_2)\tr .
+\]
+If the columns differ, a diagonal entry where they differ determines
+$s_0$, hence all of $W$.
+
+Otherwise $r_1=r_2=r$. From either pooled state the probability of
+each next visible label is the same, and the probability of remaining
+pooled is $r/D$. Thus the labels themselves form a Markov chain
+independent of $s_0$. Positivity and integrality give exactly the choices
+$1\le s_0\le r-1$. Each yields a different matrix, unchanged by
+exchanging the pair. For $r=2$ there is just one choice. In general
+$\operatorname{tr}X-\operatorname{tr}U=2r-2s_0$ determines $s_0$.
+This includes $n=2$, with $r=D$ and the visible block empty.
+
+\emph{Construction with three pooled states.}
+Put $k=\max(3,3m-1)$ and choose an integer $q\ge k(k-2)$. Set
+\[
+ N=k(3q+1),\quad D=nN,\quad a=3k,\quad b=(m+1)(3q+1).
+\]
+Use the triples of planar points
+\[
+ P=\bvec{1&0\\0&1\\-1&-1},\qquad
+ R=\bvec{-2&0\\-1&2\\3&-2}.
+\]
+Form $Y_\pm$ by stacking $(1+3j)P$, $0\le j<m$ in increasing
+order, followed by $\pm R$. The last three states form $H$. Let
+\[
+ X_\pm=NJ_n+Y_\pm Y_\pm\tr .
+\]
+The triples are centered and the points within each configuration
+are distinct. The first triple spans the plane. Thus the matrices
+have row sum $D$, distinct rows and rank three. Both are positive
+semidefinite and each entry is at least $N-2k^2>0$.
+The entries of the first row over $H$ are $N-2,N-1,N+3$ for
+$X_+$ and $N+2,N+1,N-3$ for $X_-$. Their multisets differ,
+so no permutation of $H$ gives the other matrix.
+
+\emph{The two difference lattices.}
+In $Y_+$ every row $(x,y)$ has $x+y\equiv1\pmod3$. All
+differences therefore lie in the index-three lattice given by
+$x+y\equiv0\pmod3$. The two differences based at $(1,0)$ in
+the first triangle have determinant of absolute value three, so
+$d(Y_+)=3$. In $Y_-$ the differences from $(1,0)$ to $(0,1)$
+and $(2,0)$ have determinant $-1$, giving $d(Y_-)=1$.
+The same congruence that gives the first index will make the
+three-message decoder integral.
+
+\emph{What the observer sees.}
+Put $S=\operatorname{diag}(I_{n-3},2J_3/3-I_3)$. This orthogonal
+involution fixes $\1$ and sends $Y_+$ to $Y_-$. Consequently
+$X_-=SX_+S$. For each output label $z$, its diagonal indicator
+matrix $E_z$ commutes with $S$. The stationary probability of a word
+$z_0,\ldots,z_l$ is
+\[
+ \frac1n\1\tr E_{z_0}T E_{z_1}\cdots T E_{z_l}\1.
+\]
+Conjugation leaves this scalar unchanged. Moreover $Y_\pm\tr\1=0$,
+so for every $l\ge1$,
+\[
+ X_\pm^l=n^{l-1}N^lJ_n+(Y_\pm Y_\pm\tr)^l.
+\]
+The sign matrix $\Sigma=\operatorname{diag}(I_{n-3},-I_3)$
+conjugates the two Gram matrices, hence also their powers.
+Unlike $S$, it does not fix $\1$. Applying it only to the second
+summand proves agreement of the two diagonal blocks for every power.
+
+\emph{Three messages for the plus sign.}
+Write $(x_i,y_i)$ for the rows of $Y_+$. Set
+\[
+ A_{i:}=(k+x_i,k+y_i,k-x_i-y_i),\qquad
+ B_{:j}=(x_j+t_j,y_j+t_j,t_j)\tr,\qquad
+ t_j=\frac{3q+1-x_j-y_j}{3}.
+\]
+The coordinate sums are $1$ modulo three. Each coordinate has
+absolute value at most $k$, and $x_i+y_i\le k-1$. Each entry of $B$ has the form
+$q+(1+z)/3$ with $z=2x_j-y_j$, $2y_j-x_j$ or $-x_j-y_j$.
+As $z\ge-3k$ and $q\ge k$, all three entries are positive.
+The scalar product is $x_ix_j+y_iy_j+k(x_j+y_j+3t_j)$, as required.
+Centering gives
+$\sum_j t_j=b$. The row sums of $A,B$ are $a,b$.
+
+\emph{Four messages for the minus sign.}
+Use $(x_i,y_i)$ from $Y_-$ instead. All coordinate bounds persist.
+The same three-column formula, now allowing fractions, still works
+over the nonnegative reals. The preceding positivity estimates do not require
+the congruence. Thus both real nonnegative ranks are three.
+Replacing $B$ by $3B$ clears the denominators and gives row
+sums $3b$ while leaving the encoder unchanged. This gives three
+messages at $(a,3b)$ for both signs, optimal by ordinary rank.
+
+For an integral product let $e_j=1$ on the third row of each triple
+and zero elsewhere, and put $u_j=q+e_j$. Take
+\[
+ \begin{aligned}
+ A_{i:}&=(k+x_i,k+y_i,k-1-x_i-y_i,1),\\
+ B_{:j}&=(x_j+u_j,y_j+u_j,u_j,
+                  N-k(x_j+y_j)-(3k-1)u_j)\tr .
+ \end{aligned}
+\]
+The last coordinate is $k+q-k(x_j+y_j)-(3k-1)e_j$.
+When $e_j=0$ it is at least $q-k(k-2)$. Only this estimate
+uses the full lower bound on $q$. When $e_j=1$ 
+$x_j+y_j\le-1$ and the bound is $q-k+1$.
+All other coordinates are nonnegative. Multiplication gives $X_-$.
+Each row of $A$ sums to $a$. As $\sum_j u_j=b$, the first three
+rows of $B$ sum to $b$, and the last sums to $nN-(3k-1)b=b$.
+
+Finally the rows of $Y_-$ generate $\Z^2$ since they include
+both coordinate vectors. The first triangle contains zero in its
+interior, hence so does the full convex hull. Since $d(Y_-)=1$
+and $G=I_2$, Lemma~\ref{lem:dir} would require $h\ge3$ and
+$h\mid1$ for an integral nonnegative product of width three.
+This excludes that width even without prescribed factor row sums.
+The explicit product above supplies the matching upper bound.
+\end{proof}
+
+\begin{example}\label{ex:sensors}
+For $m=1$, $k=q=3$ the draw sizes are $9$ and $20$.
+Each matrix has nonzero eigenvalues $180,13\pm\sqrt{58}$, since
+$Y_\pm\tr Y_\pm=\bvec{16&-7\\-7&10}$. From state 1, both chains
+enter the reported category $H$ with probability $90/180$.
+Conditional on this entry, the probability of landing in state 4
+is $28/90$ for $X_+$ and $32/90$ for $X_-$. No length of reported
+history distinguishes the models. Reporting state 4 separately
+distinguishes them in one transition. With draw sizes $(9,60)$ three messages
+suffice for either chain. The message count says nothing about the
+minimal number of hidden states.
+\end{example}
+
+\section*{Research process and disclosure of AI use}
+Jennifer Voitle directed the investigation, chose questions and
+coordinated the rounds of proof and critical testing. OpenAI's
+ChatGPT (Astra) and Anthropic's Claude (Fable) were used extensively
+for discovery, proofs, computation, literature searches, writing
+and review. AI systems generated much of the text and mathematics.
+The supplement records the contributions and provides verification
+code and data.
+
+The two systems independently obtained the powers-of-three example
+up to isometry and relabeling, the odd cycle criterion and the
+least start $440$ in Proposition~\ref{prop:439}. Fable found the 50 sporadic
+exceptions in the positive domain. Astra checked the list by a
+separate enumeration, added the nonnegative boundary case and
+characterized the larger pairing. Fable gave a lattice proof of the
+zero-direction identities. Astra's determinant proof in
+Proposition~\ref{prop:defect} also excludes zeros on supported inputs.
+Fable checked selected proofs in successive reviews of the manuscript
+and wrote separate verification code. Astra added the second enumeration
+of all 51 sporadic exclusions described in Proposition~\ref{prop:439}. The review by Fable of the 18 December draft covered the main
+proofs subject to the stated imports from the companion paper.
+ChatGPT subsequently proposed the application in
+Appendix~\ref{sec:observations} and supplied its proof and finite tests.
+Claude (Opus~5) reviewed that appendix separately and suggested
+the four-letter recovery argument and the comparison of the two
+lattice indices. ChatGPT checked these suggestions, treated the
+equal-column boundary case and revised the proof. Neon subsequently
+provided a blind AI review of the 20 December draft. ChatGPT checked
+the reported discrepancies against the manuscript, clarified several
+proofs and expanded the discussion of Theorem~\ref{thm:sensors}.
+Neon suggested interpreting the example at $439$ through the interaction
+of arithmetic and geometry. ChatGPT developed the feasibility margin
+and supplied its verification code. At the author's request ChatGPT added the midpoint illustration and its exact check. The manuscript has not undergone
+external peer review.
+
+\begin{thebibliography}{99}
+\bibitem{Bapat} R.~B. Bapat,
+\emph{Graphs and Matrices}, Springer, 2010.
+\href{https://doi.org/10.1007/978-1-84882-981-7}{doi:10.1007/978-1-84882-981-7}.
+\bibitem{Bhowmik} G. Bhowmik,
+\emph{Evaluation of divisor functions of matrices},
+Acta Arith. \textbf{74} (1996), 155--159.
+\href{https://doi.org/10.4064/aa-74-2-155-159}{doi:10.4064/aa-74-2-155-159}.
+\bibitem{BP} W.~J. Bruno and J.~E. Pearson,
+\emph{Transformations that preserve detailed balance in Markov models},
+J. Comput. Biol. \textbf{13} (2006), 1574--1578.
+\href{https://doi.org/10.1089/cmb.2006.13.1574}{doi:10.1089/cmb.2006.13.1574}.
+\bibitem{CR} J.~E. Cohen and U.~G. Rothblum,
+\emph{Nonnegative ranks, decompositions, and factorizations of nonnegative matrices},
+Linear Algebra Appl. \textbf{190} (1993), 149--168.
+\href{https://doi.org/10.1016/0024-3795(93)90224-C}{doi:10.1016/0024-3795(93)90224-C}.
+\bibitem{GM} C.~D. Godsil and B.~D. McKay,
+\emph{Constructing cospectral graphs},
+Aequationes Math. \textbf{25} (1982), 257--268.
+\href{https://doi.org/10.1007/BF02189621}{doi:10.1007/BF02189621}.
+\bibitem{GWslack} J.~Gouveia and A.~Wiebe,
+\emph{A Yannakakis-type theorem for lifts of affine semigroups},
+SIAM J. Appl. Algebra Geom. \textbf{9} (2025), 825--847.
+\href{https://doi.org/10.1137/24M1683470}{doi:10.1137/24M1683470}.
+\bibitem{GW} J.~Gouveia and A.~Wiebe,
+\emph{Matrices of nonnegative integer rank two},
+preprint, \href{https://arxiv.org/abs/2602.05957v2}{arXiv:2602.05957v2} (2026).
+\bibitem{HHTW} M.~Hampejs, N.~Holighaus, L.~T\'oth and C.~Wiesmeyr,
+\emph{Representing and counting the subgroups of the group $\Z_m\times\Z_n$},
+\href{https://arxiv.org/abs/1211.1797}{arXiv:1211.1797}.
+\bibitem{Kienker} P. Kienker,
+\emph{Equivalence of aggregated Markov models of ion-channel gating},
+Proc. R. Soc. Lond. B \textbf{236} (1989), 269--309.
+\href{https://doi.org/10.1098/rspb.1989.0024}{doi:10.1098/rspb.1989.0024}.
+\bibitem{Li} C.~T. Li,
+\emph{Channel Simulation: Theory and Applications to Lossy Compression
+and Differential Privacy},
+\href{https://staff.ie.cuhk.edu.hk/~ctli/channelsim_ctli_accepted.pdf}{author's accepted manuscript}, Proposition 26.
+\bibitem{MV} H.~L. Montgomery and R.~C. Vaughan,
+\emph{Multiplicative Number Theory I. Classical Theory},
+Cambridge University Press, 2007.
+\bibitem{Toth} L.~T\'oth,
+\emph{Subgroups of finite Abelian groups having rank two via Goursat's lemma},
+\href{https://arxiv.org/abs/1312.1485}{arXiv:1312.1485}.
+\bibitem{I} J.~Voitle,
+\emph{Exceptional growth and sharp dimensions for nonnegative integer
+rank under shifts}, \href{https://hexagonmath.org/2612.02963}{Hexagon 2612.02963} (2026).
+\end{thebibliography}
+\end{document}
+

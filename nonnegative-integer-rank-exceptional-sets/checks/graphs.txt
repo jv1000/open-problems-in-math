@@ -1,0 +1,15 @@
+F22 graphs modulo vertex names: 2116
+Compatible graphs (difference, doubled difference, F22 long point, six singleton S): [42, 0, 0, 0, 0, 0, 0, 0, 0]
+Difference graphs with nonnegative product at N=81: 14
+F22 short point certificate, A = [[1, 0, 0, 1, 0, 0, 0], [0, 1, 0, 1, 0, 0, 0], [0, 0, 1, 1, 0, 0, 0], [0, 0, 0, 1, 0, 1, 0], [0, 0, 0, 0, 1, 0, 1], [0, 0, 0, 0, 1, 1, 0], [0, 1, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, 0, 1]]
+2B - NJ = [[63, 1, -3, -5, -7, -49, -1, 61], [-29, -1, 1, 1, 3, 25, -1, -29], [-35, -1, 3, 1, 3, 29, -1, -35], [31, 1, -1, -1, -3, -27, 1, 31], [-39, -1, 1, 1, 5, 33, 1, -37], [-37, -1, 1, 3, 3, 31, -1, -37], [29, 1, -1, -1, -3, -25, -1, 27]]
+All four lifts multiplied out.
+Gram m = 6 minimum of 2B-NJ = -11 three products verified
+Gram m = 10 minimum of 2B-NJ = -15 three products verified
+Gram m = 14 minimum of 2B-NJ = -19 three products verified
+Gram m = 18 minimum of 2B-NJ = -23 three products verified
+Gram m = 22 minimum of 2B-NJ = -27 three products verified
+Gram m = 26 minimum of 2B-NJ = -31 three products verified
+Gram m = 30 minimum of 2B-NJ = -35 three products verified
+Gram m = 50 minimum of 2B-NJ = -55 three products verified
+Gram m = 54 minimum of 2B-NJ = -59 three products verified

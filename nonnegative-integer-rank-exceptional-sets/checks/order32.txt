@@ -1,0 +1,21 @@
+negative rho 420 min W -7517 max W 7907
+residue 1 P at least 214561 or Q at least 7517
+residue 7 P at least 169897 or Q at least 7676
+residue 11 P at least 141551 or Q at least 7645
+residue 13 P at least 127243 or Q at least 7598
+residue 17 P at least 133817 or Q at least 7814
+residue 19 P at least 148849 or Q at least 7759
+residue 23 P at least 178673 or Q at least 7732
+residue 29 P at least 225509 or Q at least 7907
+N0 1782636975 min M 1782629458 rank 31
+gram rho 450 min W -8091 max W 8727
+residue 1 P at least 261781 or Q at least 8091
+residue 7 P at least 195697 or Q at least 8406
+residue 11 P at least 166661 or Q at least 8036
+residue 13 P at least 148213 or Q at least 7977
+residue 17 P at least 140447 or Q at least 8282
+residue 19 P at least 155749 or Q at least 8363
+residue 23 P at least 187973 or Q at least 8432
+residue 29 P at least 242729 or Q at least 8727
+N0 2117791475 min M 2117783384 rank 31
+Odd-modulus exact-support products 148

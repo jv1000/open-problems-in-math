@@ -1,0 +1,18 @@
+unit 1 bound on remaining N 5912190 seeds [(31, 7306), (841, 1609), (1051, 231), (7231, 30), (214561, 1)]
+unit 7 bound on remaining N 4586409 seeds [(7, 7676), (157, 215), (4537, 30), (169897, 1)]
+unit 11 bound on remaining N 3821067 seeds [(11, 7645), (101, 244), (3731, 30), (141551, 1)]
+unit 13 bound on remaining N 6065000 seeds [(13, 7598), (823, 5114), (1243, 3826), (1633, 2630), (2233, 875), (3313, 30), (127243, 1)]
+unit 17 bound on remaining N 6085800 seeds [(17, 7814), (797, 5422), (1157, 4318), (1487, 3306), (1907, 2018), (2897, 504), (3257, 31), (133817, 1)]
+unit 19 bound on remaining N 4464570 seeds [(19, 7759), (139, 262), (3469, 31), (148849, 1)]
+unit 23 bound on remaining N 4823361 seeds [(23, 7732), (263, 231), (7793, 30), (178673, 1)]
+unit 29 bound on remaining N 6087933 seeds [(29, 7695), (809, 2183), (1079, 275), (7589, 30), (225509, 1)]
+negative 41 products. Sufficient N = 6087934
+unit 1 bound on remaining N 14645340 seeds [(31, 7445), (1441, 560), (27151, 30), (261781, 1)]
+unit 7 bound on remaining N 7675904 seeds [(7, 8406), (967, 387), (13117, 30), (195697, 1)]
+unit 11 bound on remaining N 5071005 seeds [(11, 8036), (491, 418), (12551, 30), (166661, 1)]
+unit 13 bound on remaining N 11147868 seeds [(13, 7977), (1453, 2944), (3853, 431), (11203, 30), (148213, 1)]
+unit 17 bound on remaining N 11689984 seeds [(17, 8282), (1457, 2950), (3857, 389), (13997, 31), (140447, 1)]
+unit 19 bound on remaining N 7529250 seeds [(19, 8363), (499, 762), (10069, 31), (155749, 1)]
+unit 23 bound on remaining N 11739136 seeds [(23, 8432), (1463, 314), (15653, 31), (187973, 1)]
+unit 29 bound on remaining N 10271610 seeds [(29, 7461), (1439, 414), (15659, 30), (242729, 1)]
+gram 34 products. Sufficient N = 14645341

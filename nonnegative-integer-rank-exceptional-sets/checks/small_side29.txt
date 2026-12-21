@@ -1,0 +1,5 @@
+Sporadic list: 51 values, 93 smaller-side cases
+Candidate triples before the sign test: 1668175400
+Triples after the sign test: 875311052, nonsingular: 860404419, feasible: 0
+Power control: N=29 excluded at width three
+Positive controls with full products checked: 25 28 30 32 34 440 443 698

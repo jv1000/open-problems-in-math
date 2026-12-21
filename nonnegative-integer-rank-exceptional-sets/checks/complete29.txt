@@ -1,0 +1,6 @@
+N = 13..439. Width three: 375 sporadic exclusions: 51 power: 29
+Products from 39, stored factors, seed lifts: 14 29 332
+Column search: splits, triples, determinant survivors: 39 2564202 86185
+Row search: splits, triples, determinant survivors: 53 3979846 95243
+Nonnegative integral completions of candidate triples: 0
+Sporadic exceptions: 13 14 15 16 17 18 19 20 21 22 23 24 26 27 31 33 37 41 43 47 49 51 53 57 59 61 67 69 71 73 87 89 93 103 107 109 113 127 149 157 163 167 169 211 223 227 263 281 379 397 439

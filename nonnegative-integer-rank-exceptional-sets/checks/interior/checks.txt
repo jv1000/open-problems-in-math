@@ -1,0 +1,15 @@
+Constructive tests by overlapping category
+  products: 5090
+  delta > 1: 1244
+  1 < delta < d: 967
+  d < r: 76
+  both D,E > 1: 1226
+  delta,D,E > 1: 199
+  gcd(delta,d/delta)>1: 272
+  h = r: 127
+  no unit coordinate in alpha: 139
+  P and Q share a prime outside d: 1003
+  index 10: 136
+All 2694 intermediate lattices for 252 small inputs matched the full (h,u,v) distribution.
+Spanning and interior triangles checked at indices 10, 25, 29.
+PASS

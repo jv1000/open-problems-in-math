@@ -1,0 +1,6 @@
+100 base products, 1600 entries, both increments and the mixed term passed.
+Explicit products checked across [5658,15625] for every nonpower and at large endpoints.
+h = 5 admissible unordered row triples []
+h = 25 admissible unordered row triples [[(3, 8, -1), (10, -1, 0), (12, -7, 1)]]
+5657 has a unique candidate up to permutation and transposition. Entry A[4,2] = -4.
+PASS

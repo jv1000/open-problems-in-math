@@ -1,0 +1,13 @@
+Uncovered nonsmooth N after the eight products, sign -1 [29, 31, 37, 41, 43, 47]
+Q=1, sign -1 p 43 candidate rows 60 zero-sum sets 12261 bases 1765 feasible 0
+Q=1, sign -1 p 47 candidate rows 66 zero-sum sets 11835 bases 1557 feasible 0
+All remaining splits excluded for sign -1
+Uncovered nonsmooth N after the eight products, sign 1 [17, 19, 20, 21, 22, 23, 25, 26, 29, 31]
+Q=1, sign 1 p 31 candidate rows 66 zero-sum sets 11835 bases 1557 feasible 0
+Q=1, sign 1 p 29 candidate rows 60 zero-sum sets 12261 bases 1765 feasible 0
+Q>1, sign 1 p 5 Q 4 search nodes by depth [1, 424, 99, 0, 0, 0, 0]
+Q>1, sign 1 p 5 Q 5 search nodes by depth [1, 1534, 1081, 11, 0, 0, 0]
+Q>1, sign 1 p 7 Q 3 search nodes by depth [1, 1021, 392, 4, 0, 0, 0]
+Q>1, sign 1 p 11 Q 2 search nodes by depth [1, 1519, 794, 0, 0, 0, 0]
+Q>1, sign 1 p 13 Q 2 search nodes by depth [1, 3519, 3438, 38, 0, 0, 0]
+All remaining splits excluded for sign 1

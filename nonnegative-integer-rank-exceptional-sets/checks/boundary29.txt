@@ -1,0 +1,2 @@
+N=439. Candidate rows: 13 determinant survivors: 57 nonnegative integral solutions: 0
+N=440 through 698. All 259 products verified.

@@ -1,0 +1,1 @@
+622 rows, 39913740 triples, 38417112 nonsingular, 0 feasible

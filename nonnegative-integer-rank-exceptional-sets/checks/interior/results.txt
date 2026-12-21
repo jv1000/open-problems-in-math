@@ -1,0 +1,6 @@
+Shift identity, threshold and single negative entry checked for base 32
+Shift identity, threshold and single negative entry checked for base 62
+{'direction pairs': 5, 'candidates': 26491, 'integral': 10, 'C ordered with sorted directions': 4}
+C base parameters up to permutation: [32, 62]
+D has no compatible nonnegative fourth column.
+PASS

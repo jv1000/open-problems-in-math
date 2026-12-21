@@ -1,0 +1,13 @@
+N =  2  admissible terms =     7  width three = True
+N =  3  admissible terms =     5  width three = False
+N =  4  admissible terms =    34  width three = True
+N =  5  admissible terms =    11  width three = True
+N =  6  admissible terms =    21  width three = True
+N =  7  admissible terms =    37  width three = True
+N =  8  admissible terms =    55  width three = True
+N =  9  admissible terms =    21  width three = False
+N = 10  admissible terms =   135  width three = True
+N = 11  admissible terms =    37  width three = True
+N = 12  admissible terms =    75  width three = True
+N = 27  admissible terms =   149  width three = False
+Formula checked at 10017 inputs. Every returned pair multiplied out.

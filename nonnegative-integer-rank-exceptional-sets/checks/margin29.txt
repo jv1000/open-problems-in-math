@@ -1,0 +1,7 @@
+Nonnegative rational width three at 439 verified.
+N=439  integral=57  margin=-3  feasible=0
+N=468  integral=57  margin=-2  feasible=0
+N=497  integral=57  margin=-1  feasible=0
+N=526  integral=57  margin=0  feasible=1
+Alternative split P=2, Q=234 verified at 468.
+Alternative split P=7, Q=71 verified at 497.

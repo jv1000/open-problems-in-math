@@ -1,0 +1,4 @@
+438 first two entries: 205 221 product verified
+439 first two entries: 411/2 443/2 product verified
+440 first two entries: 206 222 product verified
+Midpoint verified. For exclusion of all other factors use Proposition 2.2.
